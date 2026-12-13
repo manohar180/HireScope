@@ -292,7 +292,9 @@ export default function Report({ job }: { job: Job }) {
             <span>
               {date(b.window_start)} – {date(b.as_of)}
             </span>
-            <span>{job.synthetic ? "Synthetic demo" : "Adzuna"}</span>
+            <span>
+              {b.provenance === "synthetic" ? "Synthetic demo" : "Adzuna"}
+            </span>
           </div>
         </div>
         <div className="flex gap-2">

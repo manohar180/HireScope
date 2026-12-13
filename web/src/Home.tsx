@@ -50,7 +50,7 @@ export default function Home() {
   const input = useRef<HTMLTextAreaElement>(null);
   function select(e: Example) {
     choose(e);
-    setTarget(e[0] === "large" ? "250" : "8");
+    if (!live()) setTarget(e[0] === "large" ? "250" : "8");
     setText(label(e));
     warn("");
     show(false);

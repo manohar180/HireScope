@@ -87,7 +87,9 @@ def create_app(database=None, *, worker=True):
 
     app = FastAPI(title="HireScope", version="1.0", lifespan=lifespan)
     app.state.db = database
-    origins = os.getenv("FRONTEND_ORIGINS", "http://localhost:5173").split(",")
+    origins = os.getenv("FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(
+        ","
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[s.strip() for s in origins if s.strip() != "*"],
@@ -181,12 +183,14 @@ def create_app(database=None, *, worker=True):
                 raise Problem(
                     403, "live_disabled", "Live research requires an authorised operator."
                 )
-            if not data.original or not data.gemini_calls:
+            if not data.original or data.gemini_calls < 2:
                 raise Problem(
-                    422, "approval_required", "Supply a request and an approved Gemini call limit."
+                    422,
+                    "approval_required",
+                    "Intake and search selection need at least two approved Gemini calls.",
                 )
             if not all(
-                os.getenv(k)
+                os.getenv(k, "").strip()
                 for k in ("GEMINI_MODEL", "GEMINI_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY")
             ):
                 raise Problem(

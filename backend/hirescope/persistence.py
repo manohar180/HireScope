@@ -94,6 +94,19 @@ class Database:
                 (owner, limit, offset),
             ).fetchall()
 
+    def initialize_budget(self, provider: str, amount: int) -> bool:
+        """Only insert a missing ledger. Never replace or replenish an existing balance."""
+        with self.pool.connection() as conn:
+            return bool(
+                conn.execute(
+                    "INSERT INTO budget VALUES (%s,%s) ON CONFLICT DO NOTHING", (provider, amount)
+                ).rowcount
+            )
+
+    def balances(self):
+        with self.pool.connection() as conn:
+            return {r["provider"]: r["remaining"] for r in conn.execute("SELECT * FROM budget")}
+
     def submit(self, owner, key, body, run_id=None, action="create"):
         fingerprint = digest([action, str(run_id), body])
         prefs = self.preferences(owner) if action == "create" else {}
@@ -170,6 +183,13 @@ class Database:
                                     409,
                                     "approval_required",
                                     "Approve a model allowance for analysis recovery.",
+                                )
+                            if not conn.execute(
+                                "SELECT 1 FROM budget WHERE provider='gemini' AND remaining >= %s",
+                                (body["gemini_calls"],),
+                            ).fetchone():
+                                raise Problem(
+                                    409, "budget_exhausted", "Insufficient Gemini allowance."
                                 )
                             payload = {
                                 **row["input"],
@@ -301,17 +321,24 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Initialize the private HireScope schema")
     parser.add_argument("--initial-adzuna", type=int)
     parser.add_argument("--initial-gemini", type=int)
+    parser.add_argument("--show-budgets", action="store_true")
     args = parser.parse_args()
+    if any(
+        not 0 <= n <= 2147483647
+        for n in (args.initial_adzuna, args.initial_gemini)
+        if n is not None
+    ):
+        parser.error("Initial balances must be non-negative 32-bit integers.")
     db = Database(os.environ["DATABASE_URL"])
     with db.pool:
         db.setup()
         db.ready()
         for provider, amount in [("adzuna", args.initial_adzuna), ("gemini", args.initial_gemini)]:
             if amount is not None:
-                with db.pool.connection() as conn:
-                    cursor = conn.execute(
-                        "INSERT INTO budget VALUES (%s,%s) ON CONFLICT DO NOTHING",
-                        (provider, amount),
-                    )
-                    print(provider, "initialized" if cursor.rowcount else "already configured")
+                added = db.initialize_budget(provider, amount)
+                print(provider, "initialized" if added else "already configured")
+        if args.show_budgets:
+            balances = db.balances()
+            for provider in ("adzuna", "gemini"):
+                print(provider, "local allowance:", balances.get(provider, "uninitialized"))
         print("HireScope database ready.")

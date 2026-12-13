@@ -20,7 +20,7 @@ ALIASES = {
     "Kubernetes": "Kubernetes|K8s",
     "Docker": "Docker",
     "SQL": "SQL",
-    "PostgreSQL": "Postgres(?:QL)?",
+    "PostgreSQL": r"Postgres(?:\s?QL)?",
     "Excel": "(?:MS |Microsoft )?Excel",
     "Power BI": "Power\\s?BI",
     "Tableau": "Tableau",
@@ -34,10 +34,14 @@ ALIASES = {
     "Reconciliation": "(?:bank )?reconciliation",
     "Communication": "communication",
     "CPR": "CPR",
+    "Infection Control": "infection control",
+    "GD&T": r"GD\s*&\s*T|geometric dimensioning and tolerancing",
     "Go": "Golang|Go",
     "C": "C",
 }
 KINDS = {
+    "Infection Control": "professional",
+    "GD&T": "professional",
     "CPR": "certification",
     "Communication": "interpersonal",
     "Financial reporting": "professional",
@@ -127,6 +131,14 @@ def title(value: str) -> tuple[str, str]:
     level = re.search(LEVEL_RE, words)
     core = re.sub(LEVEL_RE, " ", words)
     core = re.sub(r"\bsoftware developer\b", "software engineer", core)
+    core = re.sub(r"\b(?:software development engineer|sde|swe)\b", "software engineer", core)
+    core = re.sub(
+        r"\bregistered nurse rn\b|\brn registered nurse\b|^rn$", "registered nurse", core.strip()
+    )
+    core = re.sub(r"\bmech engineer\b", "mechanical engineer", core)
+    core = re.sub(
+        r"\bfull time\b|\bpart time\b|\bpermanent\b|\bhybrid\b|\bon site\b|\bremote\b", " ", core
+    )
     return " ".join(core.split()), level[0] if level else ""
 
 
@@ -310,7 +322,7 @@ def interpret(text: str, exchanges: list[Exchange]) -> HiringRequest:
                 )
     emp = re.search(r"\b(full[- ]time|part[- ]time)\b", source, re.I)
     contract = re.search(r"\b(permanent|contract)\b", source, re.I)
-    cur = re.search(r"\b(INR|USD|CAD|GBP|EUR)\b", source, re.I)
+    cur = re.search(r"\b(INR|USD|CAD|GBP|EUR|AUD|NZD)\b", source, re.I)
     window = re.search(r"(?:last|past)\s+(\d+)\s+days?", source, re.I)
     return HiringRequest(
         occupation=core.title(),
@@ -377,10 +389,28 @@ def classify(p: Posting, r: HiringRequest) -> Decision:
         and p.country == "us"
         and place in {"dallas", "houston", "austin"}
     )
-    if not texas_city and not re.search(rf"\b{re.escape(geo(r.location))}\b", place):
+    area = geo(r.location)
+    if not texas_city and not re.search(rf"\b{re.escape(area)}\b", place):
         return result("irrelevant", "Outside requested geography")
     core, level = title(p.title)
     wanted = title(r.occupation)[0]
+    # Common suffixes describe a speciality or location, not a different job.
+    if core.startswith(wanted + " "):
+        suffix = core.removeprefix(wanted + " ")
+        if geo(suffix) == area or suffix in {
+            "backend",
+            "back end",
+            "frontend",
+            "front end",
+            "full stack",
+            "fullstack",
+            "icu",
+            "emergency department",
+            "critical care",
+            "pediatrics",
+            "paediatrics",
+        }:
+            core = wanted
     if r.seniority and level and level != r.seniority:
         return result("irrelevant", "Explicit seniority mismatch")
     req_emp = r.employment
@@ -421,6 +451,15 @@ def classify(p: Posting, r: HiringRequest) -> Decision:
             return result("uncertain", "Required skill lacks affirmative evidence")
     if wanted == core and (not r.seniority or r.seniority == level):
         return result("confirmed", "Occupation, geography and supplied constraints match")
+    if (wanted, core) in {
+        ("data analyst", "business analyst"),
+        ("data analyst", "data engineer"),
+        ("software engineer", "software test engineer"),
+        ("software engineer", "machine learning engineer"),
+        ("registered nurse", "registered practical nurse"),
+        ("mechanical engineer", "civil engineer"),
+    } or core.startswith(wanted + " assistant"):
+        return result("irrelevant", "Advertised occupation differs")
     other_heads = {
         "recruiter",
         "manager",

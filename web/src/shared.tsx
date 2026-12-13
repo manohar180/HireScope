@@ -258,15 +258,22 @@ export function Consent({ retry = false }: { retry?: boolean }) {
     <div className="flow">
       <label>
         Maximum Gemini calls
-        <input type="number" name="calls" min="1" max="50" required />
+        <input
+          type="number"
+          name="calls"
+          min={retry ? 1 : 2}
+          max="50"
+          required
+        />
       </label>
       <label>
         <input type="checkbox" required /> Authorise up to this many Gemini
         calls to{" "}
         {retry
           ? "analyse saved advertisements"
-          : "interpret the request, select searches and analyse advertisements"}{" "}
-        for this brief. Verify the available allowance before proceeding.
+          : "interpret the request, select searches and assess advertisements"}{" "}
+        and prepare this brief, including any output repairs. Check the
+        available allowance first.
       </label>
     </div>
   ) : null;

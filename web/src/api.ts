@@ -51,8 +51,19 @@ async function send(path: string, token: string, body?: unknown, key?: string) {
         429: "Too many requests or active searches. Finish pending research or try again later.",
       };
       const info = await r.json().catch(() => null);
+      const reasons: Record<string, string> = {
+        budget_exhausted:
+          "Insufficient authorised calls. Check the saved allowances and lower the Gemini limit if appropriate.",
+        provider_configuration:
+          "Provider settings are incomplete. Check the backend credentials and model, then restart the service.",
+        live_disabled:
+          "Live research is disabled. Check operator access and the backend live setting.",
+        database_unavailable:
+          "Storage is unavailable. Check the database connection and try again.",
+      };
       throw new Failure(
-        message[r.status] ||
+        reasons[info?.code] ||
+          message[r.status] ||
           (info?.code && typeof info.message === "string" && r.status < 500
             ? info.message
             : "Research service unavailable. Check the server and try again."),

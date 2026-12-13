@@ -200,7 +200,9 @@ test("lost approval, no matches and a fresh identical request", async ({
   await expect(p.getByRole("alert")).toHaveCount(0);
   expect(approvals).toBe(1);
   await button(p, "Finish with current results").press("Enter");
-  await expect(p.getByText(/No relevant ads|Search declined/)).toBeVisible();
+  await expect(
+    p.getByText(/No relevant ads|no confirmed matches/),
+  ).toBeVisible();
   await start(p, "Marine Biologist in London");
   expect(p.url()).not.toBe(first);
   await click(p, "Cancel research");

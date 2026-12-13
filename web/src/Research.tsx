@@ -13,9 +13,9 @@ import { lazy, Suspense } from "react";
 const Report = lazy(() => import("./Report"));
 const stages = [
   ["Understanding requirements", "interpret", "queued"],
-  ["Preparing the search", "plan", "choose", "approve"],
+  ["Preparing the search", "plan", "review", "choose", "approve"],
   ["Retrieving advertisements", "fetch"],
-  ["Checking relevance", "classify"],
+  ["Checking relevance", "classify", "reassess"],
   ["Analysing skills and salaries", "analyse"],
   ["Preparing the market brief", "report", "finish"],
 ];
@@ -169,6 +169,10 @@ function Decision({
           ? "simulated search using synthetic advertisements"
           : "live Adzuna request"}
         .
+        {!job.synthetic &&
+          " Local allowance at proposal time was " +
+            p.remaining +
+            " requests. Check the provider balance separately."}
       </p>
       <div className="flex gap-3 flex-wrap">
         <button

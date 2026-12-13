@@ -44,21 +44,43 @@ def main():
         )
         try:
             env = os.environ.copy()
+            for key in list(env):
+                if key.startswith(
+                    (
+                        "GEMINI_",
+                        "ADZUNA_",
+                        "HIRESCOPE_OWNER_TOKEN",
+                        "GOOGLE_API_KEY",
+                        "DATABASE_URL",
+                    )
+                ):
+                    del env[key]
+            env.update(
+                HIRESCOPE_LIVE="disabled", LANGSMITH_TRACING="false", LANGCHAIN_TRACING_V2="false"
+            )
             env["HIRESCOPE_ISOLATED_TEST_DB"] = (
                 f"postgresql://hs_test:{password}@127.0.0.1:{port}/postgres"
             )
-            if sys.argv[1:] == ["--serve"]:
+            if sys.argv[1:] in (["--serve"], ["--browser"]):
+                browser = sys.argv[1] == "--browser"
+                web_port = 5176 if browser else 5173
                 env.update(
                     DATABASE_URL=env["HIRESCOPE_ISOLATED_TEST_DB"],
-                    HIRESCOPE_LIVE="disabled",
-                    FRONTEND_ORIGINS="http://localhost:5173,http://127.0.0.1:5173",
+                    FRONTEND_ORIGINS=f"http://localhost:{web_port},http://127.0.0.1:{web_port}",
                 )
-                for key in list(env):
-                    if key.startswith(("GEMINI_", "ADZUNA_", "HIRESCOPE_OWNER_TOKEN")):
-                        del env[key]
                 subprocess.run([sys.executable, "-m", "hirescope.persistence"], env=env, check=True)
                 return subprocess.call(
-                    [sys.executable, "-m", "uvicorn", "hirescope.api:app", "--no-access-log"],
+                    [
+                        sys.executable,
+                        "-m",
+                        "uvicorn",
+                        "hirescope.api:app",
+                        "--no-access-log",
+                        "--host",
+                        "127.0.0.1",
+                        "--port",
+                        "8016" if browser else "8000",
+                    ],
                     env=env,
                 )
             return subprocess.call(

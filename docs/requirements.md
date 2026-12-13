@@ -33,8 +33,8 @@ Sections and pages refer to the assessment. **M** means mandatory, **R** recomme
 | A23 | R | p4 good to have | Bounded structured-output recovery, workflow | Malformed output can be retried within approval or handled by documented fallback. | Invalid output then recovery | V |
 | A24 | B | p4 stretch | Owner-scoped LangGraph PostgresStore, persistence | Remember an opted-in preference across threads. An explicit new request overrides it. | PostgreSQL HTTP preference and owner tests | V |
 | S01 | M | p4 submission 1, p5 rules | Public, cloneable GitHub repo, root | Meaningful commits, clean structure, README covers purpose/setup/run/limitations, .env.example contains safe placeholders. No secrets or assessment in history. | Backend setup and safe env example present, publication pending | Partial |
-| S02 | M | p4 submission 2 | Two genuine sample runs, samples/ | One clear request skips clarification and one ambiguous request pauses. Each contains JSON, Markdown and questions if asked. Answers appear in run notes. | Open four exports and inspect both traces | P |
-| S03 | M | p5 submission 3 | One-page write-up, docs or shareable document | Explain graph/state rationale, pause/resume, actual failures and next improvements. Google Doc, Markdown or PDF accepted. | Read final page against implemented behaviour | P |
+| S02 | M | p4 submission 2 | Two genuine sample runs, samples/ | One clear request skips clarification and one ambiguous request pauses. Each contains JSON, Markdown and questions if asked. Answers appear in run notes. | [Clear](../samples/clear/) and [ambiguous](../samples/ambiguous/) instructions prepared. Four genuine exports pending. | Partial |
+| S03 | M | p5 submission 3 | One-page write-up, docs or shareable document | Explain graph/state rationale, pause/resume, actual failures and next improvements. Google Doc, Markdown or PDF accepted. | [Write-up](submission-writeup.pdf) rendered and checked as one page | V |
 | S04 | M | p5 submission 4 | Recorded 2–3 minute walkthrough, submission link | Show graph and code, explain key decisions. Reviewer can open unlisted YouTube, Loom or Drive link. | Time and open link signed out | P |
 | S05 | M | pp1,5 submission/interview | Individual project, submission and live walkthrough, candidate | Within three days of receipt send repo link, write-up link and walkthrough. Be ready to run an evaluator-chosen role/location and explain the decisions on screen. | Confirm receipt time, rehearse unseen request, check submission links | P |
 | S06 | R | p5 submission | Optional extra recording of the agent running and live link if deployed | Optional links open independently. | Link check | D |
@@ -62,6 +62,12 @@ The three-day daily breakdown on page 1 is suggested sequencing. Exact evaluatio
 | H05 | Responsive interface with real progress and evidence inspection. | All seven viewport sizes, keyboard-only flows, sparse states and both downloads pass. |
 | H06 | Provide a public no-key demonstration and protect private data. | Synthetic report clearly labelled in screen and exports. No provider credentials or private research needed to use demo. |
 | H07 | Build the smallest maintainable end-to-end system. | Headless graph tests, single report contract, offline CI, separately gated live validation and independently reviewed evaluation cases. |
+
+## Phase 6 verification
+
+[Operator integration](../backend/tests/test_operator.py) uses the installed SDK, in-memory HTTP transports and a separate disposable PostgreSQL database. It verifies structured request payloads, tool selection, operator isolation, approval replay, budget exhaustion, partial extraction repair and both exports. The browser suite exercises the synthetic workspace. A05, A07 and A12 still require genuine provider evidence.
+
+[Fixed regression pools](../backend/tests/test_evaluation.py) cover software engineering, data analysis, nursing, mechanical engineering and organ building. The five pools include 26 unique candidates and five duplicate rows. All 11 expected matches were selected and no other candidate was included. All 11 expected per-ad skill sets matched. These are author-labelled synthetic regression cases, not independent human evaluation or a measure of whole-market recall. The [workflow tests](../backend/tests/test_workflow.py) also cover ambiguity, missing evidence, mixed pay, 250 ads, model failures and all three outlooks.
 
 ## Open questions and working decisions
 

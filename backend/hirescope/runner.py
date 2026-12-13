@@ -228,10 +228,17 @@ def execute(db: Database, row: dict):
         return
     outcome = values.get("outcome", "execution_failed")
     if outcome == "provider_failed":
+        failures = " ".join(values["limitations"])
         if any("budget exhausted" in limit.lower() for limit in values["limitations"]):
             outcome = "budget_exhausted"
         elif any("uncertain" in limit.lower() for limit in values["limitations"]):
             outcome = "uncertain"
+        elif "HTTP 429" in failures:
+            outcome = "provider_rate"
+        elif "HTTP 401" in failures or "HTTP 403" in failures:
+            outcome = "provider_auth"
+        elif "HTTP 400" in failures:
+            outcome = "provider_rejected"
     retry = any(
         d["status"] == "unanalysed" or (d["status"] == "confirmed" and i not in values["analyses"])
         for i, d in values["decisions"].items()

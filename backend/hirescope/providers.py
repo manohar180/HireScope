@@ -80,9 +80,16 @@ def url_key(url: str) -> str:
             or parts.password
         ):
             return ""
+        pairs = parse_qsl(parts.query)
+        if any(
+            k.casefold()
+            in {"app_id", "app_key", "api_key", "apikey", "access_token", "authorization"}
+            for k, _ in pairs
+        ):
+            return ""
         keys = [
             (k, v)
-            for k, v in parse_qsl(parts.query)
+            for k, v in pairs
             if not k.lower().startswith("utm_") and k.lower() not in {"tracking", "ref", "gclid"}
         ]
         return urlunsplit(
@@ -126,7 +133,7 @@ def normalise(raw: dict, country: str) -> Posting:
     )
     raw_url = field("redirect_url")
     ident = raw.get("id")
-    if not isinstance(ident, (str, int)) or not str(ident).strip():
+    if type(ident) not in (str, int) or not str(ident).strip():
         fallback = url_key(raw_url)
         if not fallback and company and loc and len(desc) >= 80:
             fallback = digest([name, loc, company, desc, field("created")])

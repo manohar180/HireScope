@@ -6,7 +6,8 @@ from decimal import Decimal
 
 from .domain import Compensation, Distribution, Pay, Posting
 
-MONEY = r"(?:USD|CAD|GBP|EUR|INR|US\$|CA\$|[$₹£€])"
+CODES = r"USD|CAD|GBP|EUR|INR|AUD|NZD"
+MONEY = rf"(?:{CODES}|US\$|CA?\$|AU?\$|NZ\$|Rs\.?|[$₹£€])"
 NUMBER = r"\d+(?:,\d{2,3})*(?:\.\d+)?"
 SCALE = r"(?:lakhs?|lacs?|lpa|k)\b"
 AMOUNT = re.compile(
@@ -15,13 +16,26 @@ AMOUNT = re.compile(
     re.I,
 )
 UNITS = {
-    "annual": r"\b(?:annual(?:ly)?|yearly|per\s+(?:year|annum)|lpa)\b|/\s*(?:yr|year)\b|\bp\.a\.",
-    "monthly": r"\b(?:monthly|per\s+month)\b|/\s*(?:mo|month)\b",
-    "hourly": r"\b(?:hourly|per\s+hour)\b|/\s*(?:hr|hour)\b",
+    "annual": r"\b(?:annual(?:ly)?|yearly|(?:a|per)\s+(?:year|annum|yr))\b|(?<![a-z])lpa\b|/\s*(?:yr|year)\b|\bp\.a\.",
+    "monthly": r"\b(?:monthly|(?:a|per)\s+month)\b|/\s*(?:mo|month)\b",
+    "hourly": r"\b(?:hourly|(?:an|per)\s+(?:hour|hr))\b|/\s*(?:hr|hour)\b",
 }
 EXCLUDED = r"\b(?:bonus(?:es)?|equity|revenue|budget|funding|sales target|commission|stock options?|ote|sign.on)\b"
 BASE = r"\b(?:salary|salaries|base pay|base compensation|hourly rate|wage|pay)\b"
-CURRENCIES = {"₹": "INR", "£": "GBP", "€": "EUR", "US$": "USD", "CA$": "CAD", "$": ""}
+CURRENCIES = {
+    "₹": "INR",
+    "RS": "INR",
+    "RS.": "INR",
+    "£": "GBP",
+    "€": "EUR",
+    "US$": "USD",
+    "CA$": "CAD",
+    "C$": "CAD",
+    "AU$": "AUD",
+    "A$": "AUD",
+    "NZ$": "NZD",
+    "$": "",
+}
 
 
 def number(raw: str, scale: str) -> Decimal:
@@ -39,10 +53,10 @@ def text_pay(p: Posting) -> list[Pay]:
             c1, a, s1, c2, b, s2 = match.group("c1", "a", "s1", "c2", "b", "s2")
             before = clause[: match.start()].lower()
             after = clause[match.end() :].lower()
-            suffix = re.match(r"\s*(USD|CAD|GBP|EUR|INR)\b", after, re.I)
+            suffix = re.match(rf"\s*({CODES})\b", after, re.I)
             if not (c1 or c2 or suffix or s1 or s2 or re.search(BASE, before[-35:], re.I)):
                 continue
-            if not (c1 or c2 or s1 or s2) and (
+            if not (c1 or c2 or s1 or s2 or suffix) and (
                 re.match(
                     r"\s*(?:%|(?:years?|yrs?|people|ads|days?|months?|weeks?|hours?)\b)", after
                 )
@@ -59,10 +73,22 @@ def text_pay(p: Posting) -> list[Pay]:
                 continue
             symbol = (c1 or c2 or (suffix[1] if suffix else "")).upper()
             currency = CURRENCIES.get(symbol, symbol)
+            prefix = re.search(r"\b(USD|CAD|AUD|NZD)\s*$", before, re.I)
+            if symbol == "$" and prefix:
+                currency = prefix[1].upper()
+            if symbol == "$" and suffix and suffix[1].upper() in {"USD", "CAD", "AUD", "NZD"}:
+                currency = currency or suffix[1].upper()
+            if (
+                not symbol
+                and p.country == "in"
+                and any(scale and scale.lower().startswith("l") for scale in (s1, s2))
+            ):
+                currency = "INR"
             second_currency = CURRENCIES.get((c2 or "").upper(), (c2 or "").upper())
             # Explicit source currency (fixtures/other documented feeds) can resolve a bare $.
             if (
                 symbol == "$"
+                and not currency
                 and p.provider == "synthetic"
                 and p.currency in {"USD", "CAD", "AUD", "NZD"}
             ):
@@ -137,7 +163,13 @@ def observations(p: Posting) -> list[Pay]:
     rows.append(
         Pay(
             posting_id=p.id,
-            raw=f"salary_min={low}, salary_max={high}, predicted={p.predicted}",
+            raw=(
+                f"{low} – {high}"
+                if low is not None and high is not None
+                else f"Lower bound {low}"
+                if low is not None
+                else f"Upper bound {high}"
+            ),
             low=low,
             high=high,
             currency=p.currency,
@@ -152,17 +184,19 @@ def observations(p: Posting) -> list[Pay]:
 
 def format_pay(value: Decimal, currency: str, period: str) -> str:
     if currency == "INR":
-        digits = str(int(value.quantize(Decimal("1"))))
+        digits, fraction = format(value, ".2f").split(".")
         prefix, last = digits[:-3], digits[-3:]
         groups = []
         while prefix:
             groups.insert(0, prefix[-2:])
             prefix = prefix[:-2]
         amount = "₹" + ",".join([*groups, last])
+        if fraction != "00":
+            amount += "." + fraction
         if period == "annual":
             amount += f" ({value / 100000:g} LPA)"
         return amount
-    return f"{currency} {value:,.0f}"
+    return f"{currency} {value:,.2f}".removesuffix(".00")
 
 
 def summarise_pay(postings: list[Posting], currency: str, finding) -> Compensation:
@@ -181,10 +215,13 @@ def summarise_pay(postings: list[Posting], currency: str, finding) -> Compensati
         signatures = {(r.currency, r.period, r.low, r.high) for r in eligible}
         # An explicit text value can disambiguate identical structured endpoints of unknown unit.
         if len(signatures) > 1 or any(
-            r.low is not None
-            and r.high is not None
-            and eligible
-            and (r.low, r.high) != (eligible[0].low, eligible[0].high)
+            eligible
+            and (
+                (r.currency and r.currency != eligible[0].currency)
+                or (r.period != "unknown" and r.period != eligible[0].period)
+                or (r.low is not None and r.low != eligible[0].low)
+                or (r.high is not None and r.high != eligible[0].high)
+            )
             for r in rows
         ):
             for row in rows:
@@ -193,12 +230,26 @@ def summarise_pay(postings: list[Posting], currency: str, finding) -> Compensati
         if eligible:
             r = eligible[0]
             groups[(r.currency, r.period, r.basis)][pid] = r
+        else:
+            for row in rows:
+                if not row.reason:
+                    row.reason = (
+                        "Currency not verified"
+                        if not row.currency
+                        else "Pay period not verified"
+                        if row.period == "unknown"
+                        else "Only one endpoint supplied"
+                    )
     key = (
         min(groups, key=lambda k: (k[0] != currency, -len(groups[k]), k))
         if groups
         else ("", "unknown", "")
     )
     rows = groups.get(key, {})
+    for group, entries in groups.items():
+        if group != key:
+            for row in entries.values():
+                row.reason = "Different currency, period or employment basis"
     mids = {i: (r.low + r.high) / 2 for i, r in rows.items()}
     stats = Distribution.from_midpoints(mids)
     p25, p75 = stats.p25, stats.p75

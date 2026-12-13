@@ -61,12 +61,15 @@ export function Drawer({
               .filter((o) => o.posting_id === id)
               .map((o, i) => (
                 <p key={i}>
-                  {o.raw} · {o.currency} ·{" "}
+                  {o.raw} · {o.currency || "Currency unverified"} ·{" "}
                   {o.period === "unknown" ? "Period unverified" : o.period} ·{" "}
                   {o.status} {o.reason}
                 </p>
               ))}
-            {p.salary_min || p.salary_max ? (
+            {(p.salary_min || p.salary_max) &&
+            !b.compensation.observations.some(
+              (o) => o.posting_id === id && o.source === "structured",
+            ) ? (
               <p>
                 Source fields · {p.currency} {p.salary_min || "?"} –{" "}
                 {p.salary_max || "?"} · {p.period}{" "}

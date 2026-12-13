@@ -125,11 +125,20 @@ def build_brief(
         limited=pay_concentrated or bool(comp.outlier_ids),
     )
     skill_map = defaultdict(dict)
+    display_names = {}
     for i, a in sorted(analyses.items()):
         for m in a.mentions:
-            skill_map[(m.kind, m.name)][i] = m
+            group = (
+                "skill"
+                if m.kind in {"technical", "tool", "professional", "interpersonal"}
+                else m.kind
+            )
+            key = (group, m.name.casefold())
+            display_names.setdefault(key, (m.kind, m.name))
+            skill_map[key][i] = m
     ranked = []
-    for (kind, name), examples in skill_map.items():
+    for key, examples in skill_map.items():
+        kind, name = display_names[key]
         count = len(examples)
         quality = confidence(len(analyses), n, diversity(examples), limited=diversity(examples) < 3)
         if count < 5 or all(m.field == "title" for m in examples.values()):
@@ -167,11 +176,25 @@ def build_brief(
         comp.p25 is not None
         and (not request.currency or request.currency == comp.currency)
         and diversity(comp.midpoints) >= 2
+        and not pay_concentrated
         and comp.comparable.confidence.tag != "Low"
     ):
         band = f"{format_pay(comp.p25, comp.currency, comp.period)} – {format_pay(comp.p75, comp.currency, comp.period)} ({comp.period})"
     else:
-        limits.append("Comparable advertised pay does not support a recommended band.")
+        if not comp.disclosure.count:
+            limits.append(
+                "No verified numeric pay was advertised. Predictions cannot establish a hiring band."
+            )
+        elif len(comp.midpoints) < 5:
+            limits.append(
+                f"Only {len(comp.midpoints)} comparable ads. A band requires five closed pay observations in one currency, period and employment group."
+            )
+        elif request.currency and request.currency != comp.currency:
+            limits.append(
+                f"No supported band in {request.currency}. Observations remain in {comp.currency}."
+            )
+        else:
+            limits.append("Pay coverage or employer diversity is too low for a recommended band.")
     band_advice = Advice(
         value=band or "Insufficient comparable pay",
         ids=comp.comparable.ids,
@@ -224,6 +247,8 @@ def build_brief(
     ambiguous = category(pressure_low) != category(max(pressure_high, pressure_low))
     provisional = ambiguous or market_conf.tag == "Low"
     reason = f"{len(employers)} named employers and {len(recent_ids)} recent ads among {len(dates)} dated ads"
+    pressure = "uncertain" if ambiguous else ("lower", "moderate", "higher")[min(pressure_low, 2)]
+    reason += f" indicate {pressure} advertising pressure"
     outlook = Outlook(
         category="Competitive" if ambiguous else category(pressure_low),
         reason=reason + (" (provisional estimate)." if provisional else "."),
@@ -359,18 +384,25 @@ def markdown(brief: MarketBrief) -> str:
             if value is not None:
                 lines.append(f"{name}: {format_pay(value, c.currency, c.period)}")
     for row in c.observations:
-        if row.status == "advertised" and row.period == "unknown":
-            lines.append(f"Pay period unknown · {esc(row.posting_id)} · {esc(row.raw)}")
+        if row.status == "advertised" and (
+            row.period == "unknown" or c.comparable.count < 5 or row.reason
+        ):
+            unit = "Pay period unknown" if row.period == "unknown" else row.period
+            lines.append(
+                f"{unit} · {row.currency or 'Currency unknown'} · {esc(row.posting_id)} · {esc(row.raw)} {esc(row.reason)}"
+            )
     lines.extend(
         [
             "## Observed skills",
-            *(metric(s) + f" · {s.title_only_count} title-only" for s in brief.skills),
+            *(metric(s) + f" · {s.kind} · {s.title_only_count} title-only" for s in brief.skills),
             "## Recommendations",
             f"Suggested title: {esc(r.title.value)} ({len(r.title.ids)} ads, {r.title.confidence.tag}).",
             f"Salary band: {esc(r.salary_band.value)} ({len(r.salary_band.ids)} comparable ads, {r.salary_band.confidence.tag}).",
             "Priority skills: "
             + (
-                ", ".join(f"{esc(a.value)} ({len(a.ids)} ads)" for a in r.skills)
+                ", ".join(
+                    f"{esc(a.value)} ({len(a.ids)} ads, {a.confidence.tag})" for a in r.skills
+                )
                 or "Insufficient repeated evidence."
             ),
             *map(esc, r.next_steps),

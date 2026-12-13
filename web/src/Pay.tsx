@@ -137,9 +137,10 @@ export default function Compensation({
             {conf.tag} confidence · {conf.reason}
           </p>
           <p>
-            {c.comparable.count} comparable observations ·{" "}
-            {c.basis.replaceAll("_", " ")}. Statistics use midpoints of
-            comparable advertised pay.
+            {c.comparable.count} comparable observations
+            {c.basis && " · " + c.basis.replaceAll("_", " ")}. Statistics use
+            advertised range midpoints, with the lowest and highest endpoints
+            shown separately.
           </p>
           {b.limitations
             .filter((l) => /pay|salary|period/i.test(l))
@@ -162,7 +163,7 @@ export default function Compensation({
               }
             >
               <div>
-                {o.raw} · {o.currency} ·{" "}
+                {o.raw} · {o.currency || "Currency unverified"} ·{" "}
                 {o.period === "unknown" ? "Period unverified" : o.period}
                 <small>
                   {b.postings[o.posting_id].employer} · {o.status} {o.reason}{" "}

@@ -24,7 +24,7 @@ from .domain import (
     valid_date,
 )
 from .matching import classify, questions, skills
-from .models import contextual_decision
+from .models import contextual_decisions
 from .providers import Attempts, ProviderError, deduplicate, digest
 from .report import build_brief
 
@@ -342,36 +342,45 @@ def create_graph(
             "stage": "classify",
         }
 
-    def classify_page(s: State, config: RunnableConfig):
+    def classify_page(s: State, config: RunnableConfig, *, retry=False):
         r = HiringRequest(**s["request"])
         decisions = s["decisions"].copy()
         as_of = datetime.fromisoformat(s["as_of"])
         window = s["selected"]["days"]
+        needs_context = []
         for i, raw in s["postings"].items():
             if cancelled(config["configurable"]["thread_id"]):
                 break
             p = Posting(**raw)
-            if i in decisions and decisions[i]["reason"] != "Outside search date window":
+            if retry and decisions[i]["status"] != "unanalysed":
+                continue
+            if (
+                not retry
+                and i in decisions
+                and decisions[i]["reason"] != "Outside search date window"
+            ):
                 continue
             if (created := valid_date(p.created, as_of)) and created < as_of - timedelta(
                 days=window
             ):
                 d = Decision(status="irrelevant", reason="Outside search date window")
             else:
-                d = contextual_decision(model, r, p, classify(p, r))
+                d = classify(p, r)
+                if (
+                    d.reason == "Review occupational duties and seniority in context"
+                    and p.description
+                ):
+                    needs_context.append(p)
             decisions[i] = d.model_dump()
+        for offset in range(0, len(needs_context), 10):
+            if cancelled(config["configurable"]["thread_id"]):
+                break
+            checked = contextual_decisions(model, r, needs_context[offset : offset + 10])
+            decisions.update({i: d.model_dump() for i, d in checked.items()})
         return {"decisions": decisions}
 
-    def reassess(s: State):
-        request = HiringRequest(**s["request"])
-        decisions = dict(s["decisions"])
-        for i, d in decisions.items():
-            if d["status"] == "unanalysed":
-                p = Posting(**s["postings"][i])
-                decisions[i] = contextual_decision(
-                    model, request, p, classify(p, request)
-                ).model_dump()
-        return {"decisions": decisions, "outcome": ""}
+    def reassess(s: State, config: RunnableConfig):
+        return {**classify_page(s, config, retry=True), "outcome": "", "stage": "analyse"}
 
     def sufficient(s: State):
         history = [Attempt(**h) for h in s["history"]]
@@ -419,7 +428,7 @@ def create_graph(
             raw = dict(s["postings"][i])
             raw["description"] = raw["description"][:4000]
             length = len(str(raw))
-            if batch and (len(batch) >= 25 or chars + length > 20000):
+            if batch and (len(batch) >= 12 or chars + length > 20000):
                 work.append(batch)
                 batch, chars = [], 0
             batch.append(raw)
@@ -427,7 +436,7 @@ def create_graph(
         if batch:
             work.append(batch)
         return [Send("batch", {"batch": b, "key": digest([x["id"] for x in b])}) for b in work] or [
-            "finish"
+            "prepare"
         ]
 
     def batch_node(s: BatchWork, config: RunnableConfig):
@@ -444,7 +453,10 @@ def create_graph(
                 break
             attempts_made += 1
             try:
-                result = model.analyse(list(remaining.values()))
+                analyse = (
+                    getattr(model, "repair", model.analyse) if attempts_made > 1 else model.analyse
+                )
+                result = analyse(list(remaining.values()))
                 items = result.items if hasattr(result, "model_dump") else result["items"]
                 valid = []
                 for raw in items:
@@ -538,6 +550,7 @@ def create_graph(
         ("sufficient", sufficient),
         ("analyse", lambda _: {}),
         ("batch", batch_node),
+        ("prepare", lambda _: {"stage": "finish"}),
         ("finish", finish),
     ]:
         g.add_node(name, fn)
@@ -565,8 +578,9 @@ def create_graph(
         )
     g.add_edge("classify", "sufficient")
     g.add_edge("reassess", "analyse")
-    g.add_conditional_edges("analyse", dispatch_batches, ["batch", "finish"])
-    g.add_edge("batch", "finish")
+    g.add_conditional_edges("analyse", dispatch_batches, ["batch", "prepare"])
+    g.add_edge("batch", "prepare")
+    g.add_edge("prepare", "finish")
     g.add_edge("finish", END)
     graph = g.compile(checkpointer=checkpointer if checkpointer is not None else InMemorySaver())
     return graph.with_config({"max_concurrency": 2, "recursion_limit": 90})
@@ -577,7 +591,14 @@ def recover_analysis(graph, config: RunnableConfig):
     snap = graph.get_state(config)
     if (
         snap.next
-        or snap.values.get("outcome") not in {"limited", "classification_failed"}
+        or snap.values.get("outcome")
+        not in {
+            "limited",
+            "classification_failed",
+            "provider_failed",
+            "model_failed",
+            "budget_exhausted",
+        }
         or not any(
             d["status"] == "unanalysed"
             or (d["status"] == "confirmed" and i not in snap.values["analyses"])

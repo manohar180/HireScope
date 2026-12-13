@@ -51,7 +51,7 @@ def test_real_adapter_contract_mock_http():
     )
 
 
-@pytest.mark.parametrize("status", [302, 400, 401, 403, 429, 500])
+@pytest.mark.parametrize("status", [302, 400, 401, 403, 429, 500, 503])
 def test_http_failure_never_retries(status):
     count = []
 
@@ -203,14 +203,22 @@ def test_both_sdk_adapters_complete_graph_with_mock_transports():
     assert all(key not in json.dumps(out) for key in ("test-key", "fixture-key", "test-id"))
 
 
-def test_gemini_sdk_uses_one_authorised_http_attempt():
+@pytest.mark.parametrize("status", [429, 500])
+def test_gemini_sdk_uses_one_authorised_http_attempt(status):
     sent = []
     approvals = []
 
     def offline_http(request):
         sent.append(request)
         return httpx.Response(
-            500, json={"error": {"code": 500, "message": "fixture failure", "status": "INTERNAL"}}
+            status,
+            json={
+                "error": {
+                    "code": status,
+                    "message": "fixture failure",
+                    "status": "RESOURCE_EXHAUSTED" if status == 429 else "INTERNAL",
+                }
+            },
         )
 
     adapter = Gemini(
@@ -221,6 +229,8 @@ def test_gemini_sdk_uses_one_authorised_http_attempt():
     )
     with pytest.raises(ProviderError, match="Gemini could not complete"):
         adapter.focus({"band": None})
+    with pytest.raises(ProviderError, match="unavailable"):
+        adapter.focus({"band": "another batch"})
     assert len(sent) == len(approvals) == 1
 
 
@@ -242,6 +252,9 @@ def test_deduplication_keeps_distinct_vacancies():
     posts, aliases = deduplicate({}, {}, [base, base, duplicate, second])
     assert set(posts) == {base.id, "second"} and aliases["other"] == base.id
     assert url_key("javascript:evil") == ""
+    assert (
+        normalise(RAW | {"redirect_url": "https://example.test/ad?app_key=private"}, "us").url == ""
+    )
     p = normalise(
         RAW | {"salary_min": "invalid", "id": None, "redirect_url": "https://example.test/job/8"},
         "us",

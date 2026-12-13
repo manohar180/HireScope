@@ -5,7 +5,7 @@ import pytest
 
 from hirescope.domain import Posting, valid_date
 from hirescope.matching import classify, interpret, questions, skills
-from hirescope.models import OfflineModel, contextual_decision
+from hirescope.models import OfflineModel, contextual_decisions
 from hirescope.offline import AS_OF
 from hirescope.pay import format_pay, observations
 from hirescope.report import confidence
@@ -118,7 +118,10 @@ def test_labelled_occupations(name, status):
         if "Backend" in name
         else "Our company builds products.",
     )
-    assert contextual_decision(OfflineModel(), r, p, classify(p, r)).status == status
+    decision = classify(p, r)
+    if decision.reason == "Review occupational duties and seniority in context":
+        decision = contextual_decisions(OfflineModel(), r, [p])[p.id]
+    assert decision.status == status
 
 
 def test_relevance_constraints():
