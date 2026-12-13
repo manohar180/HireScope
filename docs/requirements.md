@@ -31,7 +31,7 @@ Sections and pages refer to the assessment. **M** means mandatory, **R** recomme
 | A21 | R | p4 good to have | Optional plan-review interrupt, workflow | User may approve or edit plan before fetching. Changes invalidate earlier proposed calls. | Edit/resume trace | V |
 | A22 | R | p4 good to have | Parallel batch analysis via LangGraph Send, workflow | Bounded fan-out merges each batch once, including out-of-order completion. | Sequential/parallel equality | V |
 | A23 | R | p4 good to have | Bounded structured-output recovery, workflow | Malformed output can be retried within approval or handled by documented fallback. | Invalid output then recovery | V |
-| A24 | B | p4 stretch | Owner-scoped LangGraph Store, persistence | Remember an opted-in preference across threads. An explicit new request overrides it. | Two runs, two owners | D |
+| A24 | B | p4 stretch | Owner-scoped LangGraph PostgresStore, persistence | Remember an opted-in preference across threads. An explicit new request overrides it. | PostgreSQL HTTP preference and owner tests | V |
 | S01 | M | p4 submission 1, p5 rules | Public, cloneable GitHub repo, root | Meaningful commits, clean structure, README covers purpose/setup/run/limitations, .env.example contains safe placeholders. No secrets or assessment in history. | Backend setup and safe env example present, publication pending | Partial |
 | S02 | M | p4 submission 2 | Two genuine sample runs, samples/ | One clear request skips clarification and one ambiguous request pauses. Each contains JSON, Markdown and questions if asked. Answers appear in run notes. | Open four exports and inspect both traces | P |
 | S03 | M | p5 submission 3 | One-page write-up, docs or shareable document | Explain graph/state rationale, pause/resume, actual failures and next improvements. Google Doc, Markdown or PDF accepted. | Read final page against implemented behaviour | P |
@@ -64,6 +64,8 @@ The three-day daily breakdown on page 1 is suggested sequencing. Exact evaluatio
 | H07 | Build the smallest maintainable end-to-end system. | Headless graph tests, single report contract, offline CI, separately gated live validation and independently reviewed evaluation cases. |
 
 ## Open questions and working decisions
+
+Phase 3 verification for H03–H04 covers the FastAPI contract, isolated PostgreSQL queue and checkpoint recovery, concurrent commands, replayed receipts, uncertain spending and owner-scoped preferences. See [HTTP integration tests](../backend/tests/test_api.py). Hosted Supabase, browser verification and authorised live evidence remain pending.
 
 - The assessment specifies neither a minimum sample nor confidence cutoffs. Use the provisional rules in the architecture and calibrate against independently reviewed cases. Evidence-free attempts return a run outcome without a fabricated market brief. Every issued brief uses exactly one required outlook.
 - The known historical trial use, actual remaining allowance and provider terms applicable to private model processing, retention and public sample exports need owner confirmation before live work. Genuine assessment samples and a fresh interview run require permitted data and budget. A synthetic demo demonstrates the interface only.

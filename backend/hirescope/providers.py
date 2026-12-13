@@ -28,7 +28,7 @@ def digest(value: object) -> str:
 
 
 class Authorise(Protocol):
-    def __call__(self, provider: str, purpose: str, payload_hash: str) -> None:
+    def __call__(self, provider: str, purpose: str, payload_hash: str) -> str | None:
         """Atomically consume one externally approved attempt or raise ProviderError."""
 
 

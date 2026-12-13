@@ -34,6 +34,7 @@ def merge_results(previous: dict, updates: dict) -> dict:
 
 
 class State(TypedDict, total=False):
+    currency_preference: str
     original: str
     as_of: str
     target: int
@@ -140,6 +141,8 @@ def create_graph(
                 "outcome": "intake_failed",
                 "limitations": ["Unable to interpret request. Check details or retry the model."],
             }
+        if not r.currency and s.get("currency_preference"):
+            r.currency = s["currency_preference"]
         qs = questions(r)
         stage = "clarify" if qs else "plan"
         if qs and s["exchanges"]:
@@ -339,12 +342,14 @@ def create_graph(
             "stage": "classify",
         }
 
-    def classify_page(s: State):
+    def classify_page(s: State, config: RunnableConfig):
         r = HiringRequest(**s["request"])
         decisions = s["decisions"].copy()
         as_of = datetime.fromisoformat(s["as_of"])
         window = s["selected"]["days"]
         for i, raw in s["postings"].items():
+            if cancelled(config["configurable"]["thread_id"]):
+                break
             p = Posting(**raw)
             if i in decisions and decisions[i]["reason"] != "Outside search date window":
                 continue
@@ -581,4 +586,4 @@ def recover_analysis(graph, config: RunnableConfig):
     ):
         raise ValueError("No eligible failed analysis on this completed thread")
     graph.update_state(config, {"stage": "reassess"}, as_node="sufficient")
-    return graph.invoke(None, config)
+    return graph.invoke(None, config, durability="sync")

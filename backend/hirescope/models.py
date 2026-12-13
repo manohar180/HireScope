@@ -49,7 +49,9 @@ class Gemini:
         authorise: Authorise = deny,
         *,
         transport: httpx.MockTransport | None = None,
+        settle=None,
     ):
+        self._settle = settle
         self._gate = authorise
         if not api_key.strip() or not model.strip():
             raise ValueError("Explicit server-side Gemini configuration is required.")
@@ -69,14 +71,21 @@ class Gemini:
         )
 
     def _invoke(self, purpose, runnable, instruction, data):
-        self._gate("Gemini", purpose, digest([self._model.model, purpose, instruction, data]))
+        operation = self._gate(
+            "Gemini", purpose, digest([self._model.model, purpose, instruction, data])
+        )
         try:
-            return runnable.invoke(
+            result = runnable.invoke(
                 [("system", instruction), ("human", json.dumps(data, ensure_ascii=False))]
             )
         except Exception:
+            if self._settle:
+                self._settle(operation, "uncertain")
             # SDK exceptions can contain request contents and account identifiers.
             raise ProviderError(f"Gemini could not complete {purpose}.") from None
+        if self._settle:
+            self._settle(operation, "received")
+        return result
 
     def intake(self, original: str, answers: list[Exchange]) -> HiringRequest:
         return self._invoke(
