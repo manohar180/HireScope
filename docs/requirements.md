@@ -26,7 +26,7 @@ Sections and pages refer to the assessment. **M** means mandatory, **R** recomme
 | A16 | M | p3 step 6 | Route recoverably across data and provider failures, workflow/providers | Exercise >200 ads, scarce local/niche results, vague request and vague reply, mixed hourly/annual or missing pay, rate limits, timeouts and API errors. Each ends or pauses intelligibly. | Offline fault matrix in [implementation plan](implementation-plan.md) | V |
 | A17 | M | p4 frameworks/data, p5 rules | Use LangGraph and LangChain, original agent logic, permitted public jobs API, private configuration | No prohibited scraping or off-the-shelf labour-market/salary engine. Keep keys in local .env or server secret configuration, outside repo. Candidate owns costs and explains every component, including AI-assisted work. | Dependency/code review, repository scan, live interview | Partial |
 | A18 | R | p4 language/data | Python preferred, Adzuna recommended, any LLM API allowed | Selected Python, Adzuna and Gemini have documented roles. Alternatives would need justification for language and permitted data access. | Architecture review | V |
-| A19 | R | p4 good to have | Minimal interactive UI, web | An ordinary user can answer a paused run and receive a brief. | Keyboard/browser journey | P |
+| A19 | R | p4 good to have | React workspace, web | An ordinary user can answer a paused run and receive a brief. | [Chrome journeys](../web/tests/workspace.spec.ts) | V |
 | A20 | R | p4 good to have | Accessible deployment, web/API | Reviewer can open the link and use the no-key demo. | Cold open from clean browser | D |
 | A21 | R | p4 good to have | Optional plan-review interrupt, workflow | User may approve or edit plan before fetching. Changes invalidate earlier proposed calls. | Edit/resume trace | V |
 | A22 | R | p4 good to have | Parallel batch analysis via LangGraph Send, workflow | Bounded fan-out merges each batch once, including out-of-order completion. | Sequential/parallel equality | V |
@@ -65,7 +65,9 @@ The three-day daily breakdown on page 1 is suggested sequencing. Exact evaluatio
 
 ## Open questions and working decisions
 
-Phase 3 verification for H03–H04 covers the FastAPI contract, isolated PostgreSQL queue and checkpoint recovery, concurrent commands, replayed receipts, uncertain spending and owner-scoped preferences. See [HTTP integration tests](../backend/tests/test_api.py). Hosted Supabase, browser verification and authorised live evidence remain pending.
+Phase 3 verification for H03–H04 covers the FastAPI contract, isolated PostgreSQL queue and checkpoint recovery, concurrent commands, replayed receipts, uncertain spending and owner-scoped preferences. See [HTTP integration tests](../backend/tests/test_api.py).
+
+Phases 4–5 add [component tests](../web/src/components.test.tsx) and [offline Chrome journeys](../web/tests/workspace.spec.ts) for H01–H06. These cover guided intake, explicit simulated search approvals, replay after network loss, history and refresh, evidence inspection, downloads, seven viewport sizes and demo isolation. H07 uses generated OpenAPI types and the same saved brief for display and export. Hosted Supabase, authorised live evidence and independent evaluation remain pending.
 
 - The assessment specifies neither a minimum sample nor confidence cutoffs. Use the provisional rules in the architecture and calibrate against independently reviewed cases. Evidence-free attempts return a run outcome without a fabricated market brief. Every issued brief uses exactly one required outlook.
 - The known historical trial use, actual remaining allowance and provider terms applicable to private model processing, retention and public sample exports need owner confirmation before live work. Genuine assessment samples and a fresh interview run require permitted data and budget. A synthetic demo demonstrates the interface only.

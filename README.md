@@ -2,7 +2,40 @@
 
 HireScope turns a hiring request into a market brief with posting-level evidence for demand, compensation, skills and recommendations. The headless Python engine uses LangGraph for routing, interruption and parallel batches, LangChain for model-selected search, and Pydantic for validated JSON and Markdown.
 
-## Run offline in PowerShell
+## Run the complete offline workspace
+
+Use two PowerShell windows from the repository root. Install uv, Node.js 22.13 or later and PostgreSQL command-line tools (`initdb` and `pg_ctl` on PATH). The first window creates a disposable loopback PostgreSQL cluster and starts FastAPI with live transports disabled. Stop it with Ctrl+C to discard this database.
+
+```powershell
+Set-Location backend
+uv sync --locked --python 3.12
+.\.venv\Scripts\python.exe tests/postgres_cluster.py --serve
+```
+
+In the second window install the locked packages and start Vite.
+
+```powershell
+Set-Location web
+npm.cmd ci
+$env:VITE_API_BASE_URL = 'http://127.0.0.1:8000/api/v1'
+npm.cmd run dev
+```
+
+Open [HireScope](http://127.0.0.1:5173/) and check [API readiness](http://127.0.0.1:8000/ready). The public API base above is the default and the only frontend configuration. Keep all credentials on the server. Choose an example, submit it and approve one simulated search. Each browser tab keeps a demo bearer token through refresh. History belongs to that session and disappears when the disposable cluster is removed. The demo supports listed scenarios only. Set the advertisement target above eight to explore additional approvals.
+
+With both services running, use a third window for validation. Playwright uses installed Chrome and writes ignored screenshots under `web/private/review/`. Regenerate `src/schema.d.ts` with `npm.cmd run types` after backend contract changes.
+
+```powershell
+Set-Location web
+npm.cmd run build
+npm.cmd run lint
+npm.cmd test
+npm.cmd run e2e
+```
+
+For persistent storage use the API setup below instead of the disposable server. The private route `/operator` accepts an existing operator credential in memory on a trusted installation. Refresh requires reauthentication. Connection alone never enables live calls. Live provider access, permission and budgets must be configured separately on the backend.
+
+## Run the offline engine in PowerShell
 
 From the repository root with [uv](https://docs.astral.sh/uv/) available, create the isolated environment once. The lockfile targets Python 3.12.
 
@@ -34,7 +67,7 @@ From `backend` in PowerShell, enter the URI at the masked prompt. Initialization
 ```powershell
 $dbSecret = Read-Host 'PostgreSQL URI' -AsSecureString
 $env:DATABASE_URL = [System.Net.NetworkCredential]::new('', $dbSecret).Password
-$env:FRONTEND_ORIGINS = 'http://localhost:5173'
+$env:FRONTEND_ORIGINS = 'http://127.0.0.1:5173,http://localhost:5173'
 $env:HIRESCOPE_LIVE = 'disabled'
 .\.venv\Scripts\python.exe -m hirescope.persistence
 .\.venv\Scripts\python.exe -m uvicorn hirescope.api:app --host 127.0.0.1 --port 8000

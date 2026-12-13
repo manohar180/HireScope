@@ -1,4 +1,4 @@
-"""Run pytest against a disposable PostgreSQL cluster, never a configured database."""
+"""Run pytest or serve the offline demo on a disposable PostgreSQL cluster."""
 
 import os
 import secrets
@@ -47,6 +47,20 @@ def main():
             env["HIRESCOPE_ISOLATED_TEST_DB"] = (
                 f"postgresql://hs_test:{password}@127.0.0.1:{port}/postgres"
             )
+            if sys.argv[1:] == ["--serve"]:
+                env.update(
+                    DATABASE_URL=env["HIRESCOPE_ISOLATED_TEST_DB"],
+                    HIRESCOPE_LIVE="disabled",
+                    FRONTEND_ORIGINS="http://localhost:5173,http://127.0.0.1:5173",
+                )
+                for key in list(env):
+                    if key.startswith(("GEMINI_", "ADZUNA_", "HIRESCOPE_OWNER_TOKEN")):
+                        del env[key]
+                subprocess.run([sys.executable, "-m", "hirescope.persistence"], env=env, check=True)
+                return subprocess.call(
+                    [sys.executable, "-m", "uvicorn", "hirescope.api:app", "--no-access-log"],
+                    env=env,
+                )
             return subprocess.call(
                 [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *sys.argv[1:]], env=env
             )
