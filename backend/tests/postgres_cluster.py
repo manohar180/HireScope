@@ -61,6 +61,23 @@ def main():
             env["HIRESCOPE_ISOLATED_TEST_DB"] = (
                 f"postgresql://hs_test:{password}@127.0.0.1:{port}/postgres"
             )
+            if sys.argv[1:] == ["--demo"]:
+                env["DEMO_DATABASE_URL"] = env["HIRESCOPE_ISOLATED_TEST_DB"]
+                return subprocess.call(
+                    [
+                        sys.executable,
+                        "-m",
+                        "uvicorn",
+                        "hirescope.demo:create_demo",
+                        "--factory",
+                        "--no-access-log",
+                        "--host",
+                        "127.0.0.1",
+                        "--port",
+                        "5176",
+                    ],
+                    env=env,
+                )
             if sys.argv[1:] in (["--serve"], ["--browser"]):
                 browser = sys.argv[1] == "--browser"
                 web_port = 5176 if browser else 5173

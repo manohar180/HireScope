@@ -13,7 +13,7 @@ from psycopg_pool import PoolTimeout
 from .domain import Page
 from .models import Gemini, OfflineModel
 from .offline import AS_OF, fixture
-from .persistence import Database
+from .persistence import Database, model_limit
 from .providers import Adzuna, ProviderError, digest
 from .workflow import create_graph, initial, recover_analysis
 
@@ -84,11 +84,16 @@ class Ledger:
                     raise ProviderError("Request does not match approval.")
                 return
             approval = self.row["input"]["model_approval"]
+            if conn.execute(
+                """SELECT 1 FROM attempts WHERE provider='gemini'
+                   AND (receipt->>'retry_at')::numeric > extract(epoch from now()) LIMIT 1"""
+            ).fetchone():
+                raise ProviderError("Gemini rate limit cooldown is active.")
             count = conn.execute(
-                "SELECT count(*) AS used FROM attempts WHERE run_id=%s AND provider='gemini' AND arguments->>'approval'=%s",
-                (run, approval),
+                "SELECT count(*) AS used FROM attempts WHERE run_id=%s AND provider='gemini'",
+                (run,),
             ).fetchone()["used"]
-            if count >= self.row["input"]["gemini_calls"]:
+            if count >= min(model_limit(), self.row["input"]["gemini_calls"]):
                 raise ProviderError("Approved model budget exhausted.")
             operation = digest([purpose, payload_hash, approval])
             if not conn.execute(
@@ -103,9 +108,14 @@ class Ledger:
             ).rowcount:
                 raise ProviderError("Model attempt already reserved.")
             self.reserve(conn, "gemini")
+            self.model_attempt = count + 1
             return operation
 
     def settle(self, operation, state, receipt=None):
+        if receipt and "category" in receipt:
+            receipt = dict(receipt, run_attempt=self.model_attempt)
+            if state != "received":
+                log.warning("Research %s Gemini %s", self.row["id"], receipt)
         with self.db.pool.connection() as conn:
             conn.execute(
                 """UPDATE attempts SET state=%s,receipt=%s

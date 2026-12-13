@@ -8,7 +8,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { active, api, useAction, type Job, type Schema } from "./api";
-import { Consent, Problem, Loading } from "./shared";
+import { Problem, Loading } from "./shared";
 import { lazy, Suspense } from "react";
 const Report = lazy(() => import("./Report"));
 const stages = [
@@ -216,6 +216,19 @@ export default function Research({ id }: { id: string }) {
   const pending = s.pending;
   const ready = s.actions.includes("report");
   const retry = s.actions.includes("retry-analysis");
+  const retryAnalysis = retry ? (
+    <button
+      className="quiet"
+      disabled={action.isPending}
+      onClick={() =>
+        action.mutate({ path: path + "/retry-analysis", body: { revision } })
+      }
+    >
+      {action.isPending
+        ? "Requesting analysis…"
+        : "Retry analysis with saved ads"}
+    </button>
+  ) : null;
   const request = s.request;
   return (
     <>
@@ -235,7 +248,7 @@ export default function Research({ id }: { id: string }) {
           }}
         />
       </div>
-      {(!ready || retry) && (
+      {!ready && (
         <section className="narrow page flow">
           <Link to="/history">
             <ArrowLeft /> Research history
@@ -249,7 +262,7 @@ export default function Research({ id }: { id: string }) {
                 request.location,
                 request.arrangement,
                 request.contract,
-                request.employment,
+                request.employment.replaceAll("_", "-"),
                 ...request.required_skills,
                 ...request.constraints,
               ]
@@ -294,28 +307,7 @@ export default function Research({ id }: { id: string }) {
               ) : (
                 <>
                   <h2>{s.message}</h2>
-                  {retry && (
-                    <form
-                      className="flow"
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        action.mutate({
-                          path: path + "/retry-analysis",
-                          body: {
-                            revision,
-                            gemini_calls: Number(
-                              new FormData(e.currentTarget).get("calls"),
-                            ),
-                          },
-                        });
-                      }}
-                    >
-                      <Consent retry />
-                      <button className="primary">
-                        Retry analysis with saved ads
-                      </button>
-                    </form>
-                  )}
+                  {retryAnalysis}
                   <Link to="/" state={{ edit: s.original }}>
                     Edit request <ArrowRight />
                   </Link>
@@ -341,7 +333,7 @@ export default function Research({ id }: { id: string }) {
       )}
       {ready && (
         <Suspense fallback={<Loading />}>
-          <Report job={s} key={revision} />
+          <Report job={s} key={revision} retryAnalysis={retryAnalysis} />
         </Suspense>
       )}
     </>

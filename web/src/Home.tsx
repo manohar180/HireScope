@@ -9,7 +9,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { live, useAction, usePrefs, type Schema } from "./api";
-import { HistoryList, Modal, Problem, Consent } from "./shared";
+import { HistoryList, Modal, Problem } from "./shared";
 import { City, Mesh } from "./Art";
 type Example = [Schema["Start"]["case"], string, string, string?];
 const examples: Example[] = [
@@ -90,9 +90,6 @@ export default function Home() {
               body: {
                 case: live() ? "live" : example![0],
                 original: live() ? text.trim() : label(example!),
-                gemini_calls: Number(
-                  new FormData(e.currentTarget).get("calls"),
-                ),
                 review,
                 target: Number(target),
               },
@@ -149,7 +146,6 @@ export default function Home() {
                 />
               </label>
             </div>
-            <Consent />
             {error && <div role="alert">{error}</div>}
             <Problem error={action.error} />
             <div className="row">

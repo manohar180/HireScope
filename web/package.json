@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:demo": "tsc --noEmit && vite build --mode demo --outDir build/demo",
     "lint": "eslint src tests",
     "test": "vitest run src",
     "e2e": "playwright test",

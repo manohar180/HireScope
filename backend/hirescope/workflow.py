@@ -23,8 +23,8 @@ from .domain import (
     Question,
     valid_date,
 )
-from .matching import classify, questions, skills
-from .models import contextual_decisions
+from .matching import classify, grounded_request, questions, skills
+from .models import Gemini, ModelFailure, contextual_decisions
 from .providers import Attempts, ProviderError, deduplicate, digest
 from .report import build_brief
 
@@ -63,6 +63,7 @@ class State(TypedDict, total=False):
 
 
 class BatchWork(TypedDict):
+    occupation: str
     batch: list[dict]
     key: str
 
@@ -132,9 +133,9 @@ def create_graph(
 
     def intake(s: State):
         try:
-            r = HiringRequest.model_validate(
-                model.intake(s["original"], [Exchange(**x) for x in s["exchanges"]])
-            )
+            exchanges = [Exchange(**x) for x in s["exchanges"]]
+            r = HiringRequest.model_validate(model.intake(s["original"], exchanges))
+            r = grounded_request(r, s["original"], exchanges)
         except (ValueError, ProviderError):
             return {
                 "stage": "stop",
@@ -224,6 +225,10 @@ def create_graph(
         return {"plan": p.model_dump(), "stage": "choose"}
 
     def choose(s: State, config: RunnableConfig):
+        plan = Plan(**s["plan"])
+        confirmed = sum(d["status"] == "confirmed" for d in s["decisions"].values())
+        if confirmed >= plan.target:
+            return {"stage": "analyse"}
         options = [Query(**q) for q in s["options"]]
         if attempts.remaining <= 0:
             return {
@@ -231,14 +236,25 @@ def create_graph(
                 "outcome": "budget_exhausted",
                 "limitations": s["limitations"] + ["Request budget exhausted."],
             }
-        for _ in range(2):
+        diagnostic = "Search model did not select a valid permitted tool call."
+        for attempt in range(2):
             try:
-                msg = model.select(options, search_jobs)
-                if len(msg.tool_calls) != 1 or msg.tool_calls[0]["name"] != search_jobs.name:
+                msg = (
+                    model.select(options, search_jobs, repair=True)
+                    if attempt and isinstance(model, Gemini)
+                    else model.select(options, search_jobs)
+                )
+                if (
+                    msg.invalid_tool_calls
+                    or len(msg.tool_calls) != 1
+                    or msg.tool_calls[0]["name"] != search_jobs.name
+                ):
+                    diagnostic = "Search model did not select a valid permitted tool call. Expected one search_jobs invocation."
                     continue
                 call = msg.tool_calls[0]
                 query = Query.model_validate(call["args"])
                 if query not in options:
+                    diagnostic = "Search model did not select a valid permitted tool call. Arguments differed from the approved plan."
                     continue
                 key = digest([config["configurable"]["thread_id"], s["as_of"], query.model_dump()])
                 return {
@@ -249,14 +265,25 @@ def create_graph(
                     "stage": "approve",
                 }
             except ValueError:
+                diagnostic = "Search model did not select a valid permitted tool call. Invalid search arguments."
                 continue
-            except ProviderError:
+            except ProviderError as exc:
+                diagnostic = (
+                    "Search selection stopped at the model allowance."
+                    if "budget" in str(exc).lower()
+                    else "Search selection was unavailable or interrupted."
+                )
                 break
+        message = (
+            f"Could not extend the search. The brief uses {confirmed} confirmed ads against a target of {plan.target}."
+            if confirmed
+            else "Could not prepare a search. Check the role and location, then try again."
+        )
         return {
             "stage": "analyse",
             "outcome": "model_failed",
             "limitations": s["limitations"]
-            + ["Search model did not select a valid permitted tool call."],
+            + ([message, diagnostic] if confirmed else [diagnostic, message]),
         }
 
     def approve(s: State):
@@ -290,7 +317,11 @@ def create_graph(
                 "stage": "analyse",
                 "history": s["history"] + [h.model_dump()],
                 "limitations": s["limitations"]
-                + ["Further retrieval was declined or approval did not match."],
+                + (
+                    ["Search stopped at your request."]
+                    if isinstance(value, dict) and value.get("approve") is False
+                    else ["The response did not match this search request."]
+                ),
             }
         return {"approved": s["operation"], "stage": "fetch"}
 
@@ -372,10 +403,10 @@ def create_graph(
                 ):
                     needs_context.append(p)
             decisions[i] = d.model_dump()
-        for offset in range(0, len(needs_context), 10):
+        for offset in range(0, len(needs_context), 15):
             if cancelled(config["configurable"]["thread_id"]):
                 break
-            checked = contextual_decisions(model, r, needs_context[offset : offset + 10])
+            checked = contextual_decisions(model, r, needs_context[offset : offset + 15])
             decisions.update({i: d.model_dump() for i, d in checked.items()})
         return {"decisions": decisions}
 
@@ -389,6 +420,9 @@ def create_graph(
         options = []
         expansions = s["expansions"]
         p = Plan(**s["plan"])
+        if any(d["status"] == "unanalysed" for d in s["decisions"].values()):
+            # Resolve the saved page before asking for more paid evidence.
+            return {"stage": "analyse"}
         if count < p.target:
             if latest.query.page == 1 and latest.total > latest.query.size and latest.received:
                 options.append(latest.query.model_copy(update={"page": 2}))
@@ -428,16 +462,25 @@ def create_graph(
             raw = dict(s["postings"][i])
             raw["description"] = raw["description"][:4000]
             length = len(str(raw))
-            if batch and (len(batch) >= 12 or chars + length > 20000):
+            # Three batches for a typical page of 50 short snippets. Keep the character cap.
+            if batch and (len(batch) >= 17 or chars + length > 20000):
                 work.append(batch)
                 batch, chars = [], 0
             batch.append(raw)
             chars += length
         if batch:
             work.append(batch)
-        return [Send("batch", {"batch": b, "key": digest([x["id"] for x in b])}) for b in work] or [
-            "prepare"
-        ]
+        return [
+            Send(
+                "batch",
+                {
+                    "batch": b,
+                    "occupation": s["request"]["occupation"],
+                    "key": digest([x["id"] for x in b]),
+                },
+            )
+            for b in work
+        ] or ["prepare"]
 
     def batch_node(s: BatchWork, config: RunnableConfig):
         remaining = {p["id"]: Posting(**p) for p in s["batch"]}
@@ -445,9 +488,9 @@ def create_graph(
         requested = list(remaining)
         attempts_made = 0
         issue = "invalid_or_missing_output"
-        for _ in range(2):
-            if not remaining:
-                break
+        queue = [list(remaining.values())]
+        while queue:
+            chunk = queue.pop(0)
             if cancelled(config["configurable"]["thread_id"]):
                 issue = "cancelled"
                 break
@@ -456,7 +499,7 @@ def create_graph(
                 analyse = (
                     getattr(model, "repair", model.analyse) if attempts_made > 1 else model.analyse
                 )
-                result = analyse(list(remaining.values()))
+                result = analyse(chunk)
                 items = result.items if hasattr(result, "model_dump") else result["items"]
                 valid = []
                 for raw in items:
@@ -465,11 +508,16 @@ def create_graph(
                     except ValueError:
                         continue
                 counts = Counter(v.id for v in valid)
+                requested_ids = {p.id for p in chunk}
                 for item in valid:
-                    if item.id not in remaining or counts[item.id] != 1:
+                    if (
+                        item.id not in remaining
+                        or item.id not in requested_ids
+                        or counts[item.id] != 1
+                    ):
                         continue
                     p = remaining.pop(item.id)
-                    item.mentions = skills(p, item.mentions)
+                    item.mentions = skills(p, item.mentions, s["occupation"])
                     if item.salary_excerpt not in p.description:
                         item.salary_excerpt = ""
                     if (
@@ -478,11 +526,21 @@ def create_graph(
                     ):
                         item.employer_excerpt = ""
                     parsed[item.id] = item.model_dump()
+                if remaining and attempts_made == 1:
+                    queue.append(list(remaining.values()))
+            except ModelFailure as exc:
+                if attempts_made == 1 and exc.repairable:
+                    size = (len(chunk) + 1) // 2 if exc.category == "truncated" else len(chunk)
+                    queue.extend(chunk[i : i + size] for i in range(0, len(chunk), size))
+                elif not exc.repairable:
+                    issue = "model_unavailable"
+                    break
             except ProviderError:
                 issue = "model_unavailable"
                 break
             except (ValueError, KeyError, TypeError):
-                continue
+                if attempts_made == 1:
+                    queue.append(list(remaining.values()))
         result = BatchResult(
             requested=requested,
             missing=sorted(remaining),

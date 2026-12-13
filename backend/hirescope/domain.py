@@ -137,6 +137,7 @@ class BatchResult(Record):
 
 
 class Pay(Record):
+    display: str = ""
     posting_id: Text
     raw: str
     status: Literal["advertised", "predicted", "unverified", "invalid", "excluded", "conflict"]
@@ -192,6 +193,7 @@ class Coverage(Record):
     irrelevant: int
     unanalysed: int
     skill_assessed: int
+    source_checked: int = 0
 
     @model_validator(mode="after")
     def reconcile(self) -> Self:
@@ -199,6 +201,7 @@ class Coverage(Record):
             self.unique != self.confirmed + self.uncertain + self.irrelevant + self.unanalysed
             or self.retrieved != self.malformed + self.duplicates + self.unique
             or self.skill_assessed > self.confirmed
+            or self.source_checked not in (0, self.confirmed)
         ):
             raise ValueError("Research counts do not reconcile")
         return self
@@ -230,6 +233,7 @@ class Distribution(Record):
 
 
 class Compensation(Distribution):
+    explanation: str = ""
     disclosure: Finding
     comparable: Finding
     observations: list[Pay]
@@ -289,7 +293,7 @@ class Recommendations(Record):
 
 
 class MarketBrief(Record):
-    schema_version: Literal["1"] = "1"
+    schema_version: Literal["1", "2"] = "1"
     provenance: Literal["synthetic", "adzuna"]
     original: str
     request: HiringRequest
@@ -342,7 +346,10 @@ class MarketBrief(Record):
                 for f in [*self.employers, comp.disclosure, comp.comparable]
             )
             or self.demand.denominator != len(self.postings)
-            or any(s.denominator != len(self.analyses) for s in self.skills)
+            or any(
+                s.denominator != (self.coverage.source_checked or len(self.analyses))
+                for s in self.skills
+            )
             or any(i != a.id for i, a in self.analyses.items())
             or not set(self.aliases.values()) <= self.postings.keys()
         ):
@@ -369,7 +376,9 @@ class MarketBrief(Record):
         if not set(refs) <= confirmed or set(comp.midpoints) != set(comp.comparable.ids):
             raise ValueError("Finding references unavailable evidence")
         for skill in self.skills:
-            if set(skill.ids) != set(skill.examples) or not set(skill.ids) <= self.analyses.keys():
+            if set(skill.ids) != set(skill.examples) or not set(skill.ids) <= (
+                confirmed if self.coverage.source_checked else self.analyses.keys()
+            ):
                 raise ValueError("Skill references missing analysis")
             for i, m in skill.examples.items():
                 if m.excerpt not in getattr(self.postings[i], m.field):

@@ -3,9 +3,12 @@ import type { components } from "./schema";
 export type Schema = components["schemas"];
 export type Job = Schema["Status"];
 export type Brief = Schema["MarketBrief"];
-const base = (
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/v1"
-).replace(/\/$/, "");
+export const demoOnly = import.meta.env.MODE === "demo";
+const base = demoOnly
+  ? "/api/v1"
+  : (
+      import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/v1"
+    ).replace(/\/$/, "");
 export class Failure extends Error {
   constructor(
     message: string,
@@ -27,7 +30,7 @@ export const cache = new QueryClient({
   },
 });
 let operator = "";
-export const live = () => Boolean(operator);
+export const live = () => !demoOnly && Boolean(operator);
 let session: Promise<string> | undefined;
 async function send(path: string, token: string, body?: unknown, key?: string) {
   try {
@@ -53,7 +56,7 @@ async function send(path: string, token: string, body?: unknown, key?: string) {
       const info = await r.json().catch(() => null);
       const reasons: Record<string, string> = {
         budget_exhausted:
-          "Insufficient authorised calls. Check the saved allowances and lower the Gemini limit if appropriate.",
+          "Research allowance exhausted. Check the saved allowances before trying again.",
         provider_configuration:
           "Provider settings are incomplete. Check the backend credentials and model, then restart the service.",
         live_disabled:
@@ -93,6 +96,8 @@ async function identity() {
     }));
 }
 export async function connect(token: string) {
+  if (demoOnly)
+    throw new Failure("This workspace uses synthetic examples only.");
   if (token.startsWith("demo_") || !token)
     throw new Failure("Enter an operator credential.");
   await send("/preferences", token);
@@ -149,8 +154,7 @@ export async function download(
 }
 type Action = {
   path: string;
-  body:
-    Schema["Start"] | Schema["Resume"] | Schema["Revision"] | Schema["Retry"];
+  body: Schema["Start"] | Schema["Resume"] | Schema["Revision"];
 };
 // A lost response may already have committed. Retain only the digest and key across reloads.
 const inflight = new Map<string, Promise<Job>>();

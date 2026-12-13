@@ -286,6 +286,11 @@ export interface components {
             p25: string | null;
             /** P75 */
             p75: string | null;
+            /**
+             * Explanation
+             * @default
+             */
+            explanation: string;
             disclosure: components["schemas"]["Finding"];
             comparable: components["schemas"]["Finding"];
             /** Observations */
@@ -342,6 +347,11 @@ export interface components {
             unanalysed: number;
             /** Skill Assessed */
             skill_assessed: number;
+            /**
+             * Source Checked
+             * @default 0
+             */
+            source_checked: number;
         };
         /** Decision */
         Decision: {
@@ -478,9 +488,9 @@ export interface components {
             /**
              * Schema Version
              * @default 1
-             * @constant
+             * @enum {string}
              */
-            schema_version: "1";
+            schema_version: "1" | "2";
             /**
              * Provenance
              * @enum {string}
@@ -585,6 +595,11 @@ export interface components {
         };
         /** Pay */
         Pay: {
+            /**
+             * Display
+             * @default
+             */
+            display: string;
             /** Posting Id */
             posting_id: string;
             /** Raw */
@@ -833,16 +848,6 @@ export interface components {
             /** Answer */
             answer: components["schemas"]["Clarification"] | components["schemas"]["Approval"] | components["schemas"]["PlanAnswer"];
         };
-        /** Retry */
-        Retry: {
-            /** Revision */
-            revision: number;
-            /**
-             * Gemini Calls
-             * @default 0
-             */
-            gemini_calls: number;
-        };
         /** Revision */
         Revision: {
             /** Revision */
@@ -889,11 +894,6 @@ export interface components {
             target?: number | null;
             /** Review */
             review?: boolean | null;
-            /**
-             * Gemini Calls
-             * @default 0
-             */
-            gemini_calls: number;
         };
         /** Status */
         Status: {
@@ -1592,7 +1592,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Retry"];
+                "application/json": components["schemas"]["Revision"];
             };
         };
         responses: {

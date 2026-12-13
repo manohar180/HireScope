@@ -253,28 +253,8 @@ export function Settings() {
     </div>
   );
 }
-export function Consent({ retry = false }: { retry?: boolean }) {
-  return live() ? (
-    <div className="flow">
-      <label>
-        Maximum Gemini calls
-        <input
-          type="number"
-          name="calls"
-          min={retry ? 1 : 2}
-          max="50"
-          required
-        />
-      </label>
-      <label>
-        <input type="checkbox" required /> Authorise up to this many Gemini
-        calls to{" "}
-        {retry
-          ? "analyse saved advertisements"
-          : "interpret the request, select searches and assess advertisements"}{" "}
-        and prepare this brief, including any output repairs. Check the
-        available allowance first.
-      </label>
-    </div>
-  ) : null;
+export function percent(value: number | null) {
+  return value == null
+    ? "Unknown"
+    : value.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "%";
 }

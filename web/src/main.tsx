@@ -14,7 +14,7 @@ import { QueryClientProvider, useMutation } from "@tanstack/react-query";
 import { History, Settings2, SquarePen, FlaskConical } from "lucide-react";
 import "@fontsource-variable/geist/index.css";
 import "./style.css";
-import { cache, live, connect, disconnect } from "./api";
+import { cache, live, connect, disconnect, demoOnly } from "./api";
 import { HistoryList, Settings, Problem } from "./shared";
 import Home from "./Home";
 import Research from "./Research";
@@ -64,6 +64,7 @@ function App() {
     window.scrollTo(0, 0);
   }, [pathname]);
   if (
+    !demoOnly &&
     !live() &&
     (pathname === "/operator" || sessionStorage.getItem("privateMode"))
   )

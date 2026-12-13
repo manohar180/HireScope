@@ -17,7 +17,7 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 import { api, download, type Job, type Brief, type Schema } from "./api";
-import { Problem, Loading, date, Modal } from "./shared";
+import { Problem, Loading, date, Modal, percent } from "./shared";
 import Compensation, { money } from "./Pay";
 import {
   Details,
@@ -72,8 +72,8 @@ function Ranking({
             b.coverage.confirmed +
             " relevant ads. Unnamed employers are excluded from ranking."
           : "Share of " +
-            b.coverage.skill_assessed +
-            " assessed ads mentioning each " +
+            b.coverage.confirmed +
+            " confirmed ads mentioning each " +
             (kind ? "requirement" : "skill") +
             "."}
       </p>
@@ -118,7 +118,7 @@ function Ranking({
           <span>
             {r.count} {r.count === 1 ? "ad" : "ads"}
           </span>
-          <strong>{r.percent}%</strong>
+          <strong>{percent(r.percent)}</strong>
         </button>
       ))}
       {!compact && rows.length > limit && (
@@ -193,7 +193,7 @@ function Overview(props: Props) {
     [
       ChartNoAxesCombined,
       "Pay disclosure",
-      c.disclosure.percent == null ? "Unknown" : c.disclosure.percent + "%",
+      percent(c.disclosure.percent),
       c.disclosure,
     ],
   ] as const;
@@ -225,7 +225,7 @@ function Overview(props: Props) {
               {o.category}
             </span>{" "}
             <b>{o.confidence.tag} confidence</b>
-            <p>{o.reason}</p>
+            <p>{o.reason} Candidate supply is unknown.</p>
           </button>
         </div>
         <div className="metrics">
@@ -249,7 +249,13 @@ function Overview(props: Props) {
     </div>
   );
 }
-export default function Report({ job }: { job: Job }) {
+export default function Report({
+  job,
+  retryAnalysis,
+}: {
+  job: Job;
+  retryAnalysis: React.ReactNode;
+}) {
   const [params] = useSearchParams();
   const view = params.get("view") || "Overview";
   const [selected, inspect] = useState<Selection>();
@@ -283,7 +289,7 @@ export default function Report({ job }: { job: Job }) {
           <div className="meta">
             <span>
               <MapPin />
-              {b.request.location}
+              <span className="capitalize">{b.request.location}</span>
             </span>
             <span>
               <CalendarDays />
@@ -319,11 +325,24 @@ export default function Report({ job }: { job: Job }) {
           </Link>
         ))}
       </nav>
-      {(job.status === "limited" || b.limitations.length > 0) && (
+      {retryAnalysis ? (
         <div className="caution">
-          Limited evidence · {b.limitations[0]}{" "}
-          <Link to="?view=Research+details">Review details</Link>
+          Partial analysis · Findings use verified evidence from{" "}
+          {b.coverage.confirmed} confirmed ads.{" "}
+          {view !== "Research details" && (
+            <Link to="?view=Research+details">Review details</Link>
+          )}
+          {retryAnalysis}
         </div>
+      ) : (
+        b.limitations.length > 0 &&
+        b.limitations[0] !== b.compensation.explanation &&
+        view !== "Research details" && (
+          <div className="caution">
+            Limited evidence · {b.limitations[0]}{" "}
+            <Link to="?view=Research+details">Review details</Link>
+          </div>
+        )
       )}
       {view === "Compensation" ? (
         <Compensation {...props} />
@@ -349,6 +368,7 @@ export default function Report({ job }: { job: Job }) {
       {open && (
         <Modal title="Export market brief" close={() => set(false)}>
           <Problem error={save.error} />
+          {save.isSuccess && <p role="status">Download started.</p>}
           {(["markdown", "json"] as const).map((f) => (
             <button
               key={f}
@@ -357,7 +377,9 @@ export default function Report({ job }: { job: Job }) {
               onClick={() => save.mutate(f)}
             >
               <Download />
-              Download {f === "json" ? "JSON" : "Markdown"}
+              {save.isPending && save.variables === f
+                ? "Preparing…"
+                : "Download " + (f === "json" ? "JSON" : "Markdown")}
             </button>
           ))}
         </Modal>

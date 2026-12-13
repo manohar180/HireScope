@@ -27,6 +27,13 @@ class Problem(Exception):
         super().__init__(message)
 
 
+def model_limit() -> int:
+    value = os.getenv("GEMINI_MAX_CALLS_PER_RUN", "16").strip()
+    if not value.isascii() or not value.isdecimal() or len(value) > 2 or not 2 <= int(value) <= 50:
+        raise Problem(503, "provider_configuration", "Configure a model limit between 2 and 50.")
+    return int(value)
+
+
 def configure(conn):
     conn.execute("SET search_path TO hirescope")
     conn.execute("SET statement_timeout TO '20s'")
@@ -120,6 +127,15 @@ class Database:
                     raise Problem(409, "key_conflict", "Use a new key for a different request.")
                 return owned(conn, owner, previous["run_id"])
             if action == "create":
+                if owner != "operator":
+                    # A fresh demo token must not bypass the shared queue limit.
+                    conn.execute("SELECT pg_advisory_xact_lock(3218002)")
+                    recent = conn.execute(
+                        """SELECT count(*) AS n FROM research WHERE owner <> 'operator'
+                        AND created_at > now()-interval '1 minute'"""
+                    ).fetchone()
+                    if recent["n"] >= 60:
+                        raise Problem(429, "demo_limit", "Demo busy. Try again in a minute.", True)
                 counts = conn.execute(
                     """SELECT count(*) FILTER (WHERE status IN ('processing','queued','waiting')) active,
                     count(*) FILTER (WHERE created_at>now()-interval '1 minute') recent
@@ -135,13 +151,12 @@ class Database:
                     balances = {
                         r["provider"]: r["remaining"] for r in conn.execute("SELECT * FROM budget")
                     }
-                    if (
-                        not balances.get("adzuna")
-                        or balances.get("gemini", 0) < body["gemini_calls"]
-                    ):
+                    ceiling = min(model_limit(), balances.get("gemini", 0))
+                    if not balances.get("adzuna") or ceiling < 2:
                         raise Problem(
                             409, "budget_exhausted", "Insufficient authorised provider allowance."
                         )
+                    body = {**body, "gemini_calls": ceiling}
                 payload = {
                     **body,
                     "currency": prefs.get("currency", ""),
@@ -155,6 +170,12 @@ class Database:
                 )
             else:
                 row = owned(conn, owner, run_id, lock=True)
+                if (
+                    row["input"]["case"] == "live"
+                    and action != "cancel"
+                    and os.getenv("HIRESCOPE_LIVE") != "enabled"
+                ):
+                    raise Problem(403, "live_disabled", "Live research is disabled.")
                 if row["revision"] != body["revision"]:
                     raise Problem(409, "stale_revision", "Refresh the research before continuing.")
                 if action == "cancel":
@@ -178,15 +199,11 @@ class Database:
                     else:
                         cmd["checkpoint"] = row["progress"]["checkpoint"]
                         if row["input"]["case"] == "live":
-                            if not body.get("gemini_calls"):
-                                raise Problem(
-                                    409,
-                                    "approval_required",
-                                    "Approve a model allowance for analysis recovery.",
-                                )
+                            ceiling = min(model_limit(), row["input"]["gemini_calls"])
                             if not conn.execute(
-                                "SELECT 1 FROM budget WHERE provider='gemini' AND remaining >= %s",
-                                (body["gemini_calls"],),
+                                """SELECT 1 FROM budget WHERE provider='gemini' AND remaining > 0
+                                   AND (SELECT count(*) FROM attempts WHERE run_id=%s AND provider='gemini') < %s""",
+                                (run_id, ceiling),
                             ).fetchone():
                                 raise Problem(
                                     409, "budget_exhausted", "Insufficient Gemini allowance."
@@ -194,7 +211,7 @@ class Database:
                             payload = {
                                 **row["input"],
                                 "model_approval": str(uuid4()),
-                                "gemini_calls": body["gemini_calls"],
+                                "gemini_calls": ceiling,
                             }
                             conn.execute(
                                 "UPDATE research SET input=%s WHERE id=%s", (Jsonb(payload), run_id)

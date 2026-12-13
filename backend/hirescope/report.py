@@ -21,9 +21,10 @@ from .domain import (
     Skill,
     valid_date,
 )
-from .matching import employer, norm
-from .models import Focus
-from .pay import format_pay, summarise_pay
+from .matching import SKILL_KINDS, classify, employer, grounded_request, norm
+from .matching import skills as verified_skills
+from .models import Focus, context_decision
+from .pay import display_range, format_pay, summarise_pay
 from .providers import ProviderError
 
 
@@ -63,6 +64,16 @@ def build_brief(
         raise ValueError("A market brief requires confirmed evidence")
     limits = list(dict.fromkeys(limitations))
 
+    def capitalized(value):
+        return " ".join(w.capitalize() if w.islower() else w for w in value.split())
+
+    request = request.model_copy(
+        update={
+            "occupation": capitalized(request.occupation),
+            "location": capitalized(request.location),
+        }
+    )
+
     def diversity(indices):
         return len({employer(postings[i].employer) for i in indices} - {""})
 
@@ -79,7 +90,9 @@ def build_brief(
 
     statuses = Counter(d.status for d in decisions.values())
     if statuses["unanalysed"]:
-        limits.append(f"Relevance classification failed for {statuses['unanalysed']} ads.")
+        limits.append(
+            f"Contextual relevance is unfinished for {statuses['unanalysed']} ads. These ads are excluded from the findings."
+        )
     if statuses["uncertain"]:
         limits.append(f"{statuses['uncertain']} ads had insufficient evidence of relevance.")
     retrieved = sum(h.received for h in history)
@@ -94,6 +107,7 @@ def build_brief(
         irrelevant=statuses["irrelevant"],
         unanalysed=statuses["unanalysed"],
         skill_assessed=len(analyses),
+        source_checked=n,
     )
     demand = finding("Confirmed relevant advertisements", ids, len(postings))
     grouped = defaultdict(list)
@@ -126,13 +140,14 @@ def build_brief(
     )
     skill_map = defaultdict(dict)
     display_names = {}
-    for i, a in sorted(analyses.items()):
-        for m in a.mentions:
-            group = (
-                "skill"
-                if m.kind in {"technical", "tool", "professional", "interpersonal"}
-                else m.kind
-            )
+    for i in ids:
+        mentions = (
+            analyses[i].mentions
+            if i in analyses
+            else verified_skills(postings[i], [], request.occupation)
+        )
+        for m in mentions:
+            group = "skill" if m.kind in SKILL_KINDS else m.kind
             key = (group, m.name.casefold())
             display_names.setdefault(key, (m.kind, m.name))
             skill_map[key][i] = m
@@ -140,15 +155,23 @@ def build_brief(
     for key, examples in skill_map.items():
         kind, name = display_names[key]
         count = len(examples)
-        quality = confidence(len(analyses), n, diversity(examples), limited=diversity(examples) < 3)
+        quality = confidence(
+            n,
+            len(postings),
+            diversity(examples),
+            limited=diversity(examples) < 3 or len(analyses) < n or bool(statuses["unanalysed"]),
+        )
         if count < 5 or all(m.field == "title" for m in examples.values()):
+            firms = diversity(examples)
             quality = Confidence(
                 tag="Low" if count == 1 or quality.tag == "Low" else "Medium",
-                reason=f"{count} supporting ads from {diversity(examples)} named employers; {len(analyses)}/{n} ads assessed.",
+                reason=f"{count} supporting {'ad' if count == 1 else 'ads'} from {firms} named "
+                f"{'employer' if firms == 1 else 'employers'}. {n} checked against source text, "
+                f"{len(analyses)} assessed by the model.",
             )
         ranked.append(
             Skill(
-                **finding(name, examples, len(analyses), quality).model_dump(),
+                **finding(name, examples, n, quality).model_dump(),
                 kind=kind,
                 examples=examples,
                 independent_employers=diversity(examples),
@@ -156,7 +179,7 @@ def build_brief(
             )
         )
     ranked.sort(key=lambda s: (-s.count, -s.independent_employers, s.label))
-    skills = [s for s in ranked if s.kind in {"technical", "tool", "professional", "interpersonal"}]
+    skills = [s for s in ranked if s.kind in SKILL_KINDS]
     recommended = [
         Advice(value=s.label, ids=s.ids, confidence=s.confidence)
         for s in skills
@@ -179,16 +202,10 @@ def build_brief(
         and not pay_concentrated
         and comp.comparable.confidence.tag != "Low"
     ):
-        band = f"{format_pay(comp.p25, comp.currency, comp.period)} – {format_pay(comp.p75, comp.currency, comp.period)} ({comp.period})"
+        band = f"{display_range(comp.p25, comp.p75, comp.currency, comp.period)} ({comp.period})"
     else:
-        if not comp.disclosure.count:
-            limits.append(
-                "No verified numeric pay was advertised. Predictions cannot establish a hiring band."
-            )
-        elif len(comp.midpoints) < 5:
-            limits.append(
-                f"Only {len(comp.midpoints)} comparable ads. A band requires five closed pay observations in one currency, period and employment group."
-            )
+        if comp.explanation:
+            limits.append(comp.explanation)
         elif request.currency and request.currency != comp.currency:
             limits.append(
                 f"No supported band in {request.currency}. Observations remain in {comp.currency}."
@@ -200,12 +217,14 @@ def build_brief(
         ids=comp.comparable.ids,
         confidence=comp.comparable.confidence,
     )
-    if comp.unknown_period_ids:
+    if comp.unknown_period_ids and not comp.explanation:
         limits.append(
             f"{len(comp.unknown_period_ids)} ads contain advertised pay with an unknown period."
         )
     if len(analyses) < n:
-        limits.append(f"Skill extraction completed for {len(analyses)} of {n} relevant ads.")
+        limits.append(
+            f"Source text checked for all {n} confirmed ads. Model skill analysis completed for {len(analyses)}. Unfamiliar skills may be missing."
+        )
     if any(not p.description for p in confirmed):
         limits.append(
             "Some relevant ads have only title evidence; body-only requirements may be missing."
@@ -222,8 +241,9 @@ def build_brief(
         )
     partial = (
         bool(limitations)
+        or len(analyses) < n
         or (concentration is not None and concentration > 50)
-        or len(dates) < n / 2
+        or len(dates) < n
         or known < n / 2
         or not recent_ids
         or statuses["uncertain"] + statuses["unanalysed"] > len(postings) / 5
@@ -240,6 +260,11 @@ def build_brief(
     employer_possible = len(employers) + (n - known) >= 5
     share_possible = len(dates) < 5 or (len(recent_ids) + n - len(dates)) / n >= 0.5
     pressure_high = sum((employer_possible, share_possible, len(recent_ids) + n - len(dates) >= 10))
+    # Two measures of recency alone cannot demonstrate broad employer competition.
+    if len(employers) < 5:
+        pressure_low = min(pressure_low, 1)
+    if not employer_possible:
+        pressure_high = min(pressure_high, 1)
 
     def category(score):
         return ("Favourable", "Competitive", "Hard to fill")[min(score, 2)]
@@ -265,7 +290,7 @@ def build_brief(
     if skills:
         lead = skills[0]
         headlines["leading_skill"] = (
-            f"{lead.label} appeared in {lead.count} of {lead.denominator} skill-assessed ads."
+            f"{lead.label} appeared in {lead.count} of {lead.denominator} confirmed ads."
         )
     if dates:
         headlines["recency"] = (
@@ -279,14 +304,17 @@ def build_brief(
         "skills": [a.value for a in recommended],
         "relevant": n,
     }
-    try:
-        focus = Focus.model_validate(model.focus(facts))
-        headline = headlines[focus.headline]
-        priorities = focus.priorities
-    except (KeyError, ValueError, ProviderError):
-        headline = next(iter(headlines.values()))
-        priorities = ["title", "pay", "skills"]
-        limits.append("Structured synthesis unavailable; steps use verified observations.")
+    headline = next(iter(headlines.values()))
+    priorities = ["title", "pay", "skills"]
+    if model is not None:
+        try:
+            focus = Focus.model_validate(model.focus(facts))
+            headline = headlines[focus.headline]
+            priorities = focus.priorities
+        except (KeyError, ValueError, ProviderError):
+            limits.append(
+                "The summary uses verified observations because the writing step was unavailable."
+            )
     steps = {
         "title": f"Use “{title_advice.value}” as the working title.",
         "pay": f"Review {band} against the role's responsibilities."
@@ -299,6 +327,7 @@ def build_brief(
     }
     max_days = max((h.query.days for h in history if h.status == "received"), default=request.days)
     return MarketBrief(
+        schema_version="2",
         provenance=confirmed[0].provider,
         original=original,
         request=request,
@@ -307,6 +336,13 @@ def build_brief(
         summary=[
             f"The search found {n} relevant ads for {requested} in {request.location} from {len(employers)} named employers.",
             headline,
+            (
+                "Confirm the pay period with employers before setting a budget."
+                if comp.unknown_period_ids and not comp.midpoints
+                else "Check the suggested band against the responsibilities before publishing."
+                if band
+                else "Collect more comparable pay disclosures before setting a range."
+            ),
         ],
         exchanges=exchanges,
         history=history,
@@ -337,6 +373,110 @@ def build_brief(
         analyses=analyses,
         analysis_failures=failures,
         aliases=aliases,
+    )
+
+
+WORK_REASONS = {
+    "Contract type differs or is unknown",
+    "Employment basis differs or is unknown",
+    "Work arrangement differs or is unknown",
+}
+
+
+def recheck_empty(state: dict) -> tuple[HiringRequest, dict[str, Decision], MarketBrief | None]:
+    """Read-only recovery for a finished page that never produced a brief."""
+    exchanges = [Exchange.model_validate(x) for x in state["exchanges"]]
+    request = grounded_request(
+        HiringRequest.model_validate(state["request"]), state["original"], exchanges
+    )
+    postings = {i: Posting.model_validate(p) for i, p in state["postings"].items()}
+    decisions = {i: Decision.model_validate(d) for i, d in state["decisions"].items()}
+    for pid, d in decisions.items():
+        # These records passed the date check before hitting an employment filter.
+        if d.reason in WORK_REASONS:
+            revised = classify(postings[pid], request)
+            if revised.reason == "Review occupational duties and seniority in context":
+                revised.reason = "The available evidence needs contextual review."
+            decisions[pid] = revised
+    confirmed = [i for i, d in decisions.items() if d.status == "confirmed"]
+    if not confirmed:
+        return request, decisions, None
+    brief = build_brief(
+        original=state["original"],
+        request=request,
+        as_of=datetime.fromisoformat(state["as_of"]),
+        exchanges=exchanges,
+        history=[Attempt.model_validate(h) for h in state["history"]],
+        postings=postings,
+        decisions=decisions,
+        aliases=state["aliases"],
+        analyses={},
+        failures={i: "not_assessed_by_model" for i in confirmed},
+        limitations=[
+            "Rechecked saved ads using only the work requirements you specified. Skills use source text only."
+        ],
+        model=None,
+    )
+    return request, decisions, brief
+
+
+def current_brief(state: dict) -> MarketBrief:
+    """Upgrade earlier saved evidence in memory without writing a checkpoint or invoking a model."""
+    b = MarketBrief.model_validate(state["report"]).model_copy(deep=True)
+    b.request = grounded_request(b.request, b.original, b.exchanges)
+    # Only promote previously uncertain rows. Keep exclusions, unfinished work
+    # and original model coverage intact, including the historical search window.
+    promoted = False
+    for pid, decision in b.decisions.items():
+        p = b.postings[pid]
+        if decision.status == "uncertain" or decision.reason in WORK_REASONS:
+            revised = classify(p, b.request)
+            created = valid_date(p.created, b.as_of)
+            if revised.status == "confirmed" and (not created or created >= b.window_start):
+                b.decisions[pid] = revised
+                b.analysis_failures[pid] = "not_assessed_by_model"
+                promoted = True
+                continue
+            if decision.reason in WORK_REASONS and revised.status != "confirmed":
+                b.decisions[pid] = revised
+                promoted |= revised.status != decision.status
+        if decision.status != "unanalysed" and " — " in decision.reason:
+            b.decisions[pid] = context_decision(decision.status)
+    if b.schema_version == "2" and b.coverage.source_checked and not promoted:
+        for skill in b.skills:
+            if skill.count == 1:
+                skill.confidence.reason = skill.confidence.reason.replace(
+                    "1 supporting ads", "1 supporting ad"
+                ).replace("1 named employers", "1 named employer")
+        return b
+    for pid, item in b.analyses.items():
+        item.mentions = verified_skills(b.postings[pid], item.mentions, b.request.occupation)
+    limits = list(state.get("limitations", b.limitations))
+    if promoted:
+        confirmed = sum(d.status == "confirmed" for d in b.decisions.values())
+        target = state.get("plan", {}).get("target")
+        limits = [note for note in limits if not re.match(r"Found \d+ of \d+ target ads", note)]
+        if target and confirmed < target:
+            limits.append(
+                f"Found {confirmed} of {target} target ads within the permitted queries and budget."
+            )
+    if any("valid permitted tool" in limit for limit in limits):
+        limits.insert(
+            0, "A further search could not be prepared. The brief uses the ads already collected."
+        )
+    return build_brief(
+        original=b.original,
+        request=b.request,
+        as_of=b.as_of,
+        exchanges=b.exchanges,
+        history=b.history,
+        postings=b.postings,
+        decisions=b.decisions,
+        aliases=b.aliases,
+        analyses=b.analyses,
+        failures=b.analysis_failures,
+        limitations=limits,
+        model=None,
     )
 
 
@@ -389,7 +529,7 @@ def markdown(brief: MarketBrief) -> str:
         ):
             unit = "Pay period unknown" if row.period == "unknown" else row.period
             lines.append(
-                f"{unit} · {row.currency or 'Currency unknown'} · {esc(row.posting_id)} · {esc(row.raw)} {esc(row.reason)}"
+                f"{esc(brief.postings[row.posting_id].employer or 'Unnamed employer')} · {esc(row.display)} · {unit} · {esc(row.posting_id)}"
             )
     lines.extend(
         [

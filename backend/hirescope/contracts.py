@@ -42,15 +42,10 @@ class Start(Record):
     original: str | None = Field(None, min_length=1, max_length=2000)
     target: int | None = Field(None, ge=1, le=300)
     review: bool | None = None
-    gemini_calls: int = Field(0, ge=0, le=50)
 
 
 class Revision(Record):
     revision: int = Field(ge=1)
-
-
-class Retry(Revision):
-    gemini_calls: int = Field(0, ge=0, le=50)
 
 
 class Clarification(Record):
@@ -143,7 +138,7 @@ MESSAGES = {
     "insufficient_evidence": "No relevant ads were confirmed. Try a different scope.",
     "declined": "Search stopped with no confirmed matches. Try another role or location.",
     "budget_exhausted": "The authorised request allowance is exhausted. Check remaining allowances before starting again.",
-    "model_failed": "Search selection failed. Check the model configuration and approved call limit.",
+    "model_failed": "Could not prepare a valid search. Check the role and location and try again. If this continues, check the model settings and allowance.",
     "provider_failed": "The jobs provider could not complete the request. Check its availability before a new search.",
     "provider_rejected": "Adzuna rejected the search. Check the location, title and search period before trying again.",
     "provider_auth": "Adzuna denied access. Check backend credentials and account permissions before a new search.",

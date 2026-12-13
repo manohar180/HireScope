@@ -69,6 +69,14 @@ The three-day daily breakdown on page 1 is suggested sequencing. Exact evaluatio
 
 [Fixed regression pools](../backend/tests/test_evaluation.py) cover software engineering, data analysis, nursing, mechanical engineering and organ building. The five pools include 26 unique candidates and five duplicate rows. All 11 expected matches were selected and no other candidate was included. All 11 expected per-ad skill sets matched. These are author-labelled synthetic regression cases, not independent human evaluation or a measure of whole-market recall. The [workflow tests](../backend/tests/test_workflow.py) also cover ambiguity, missing evidence, mixed pay, 250 ads, model failures and all three outlooks.
 
+The [41-ad regression fixture](../backend/tests/test_corrections.py) checks A06, A09–A11 and A13–A14 with synthetic data. Targets of 30 and 41 stop after one approved page. Failed expansion at 50 retains all 41 ads. Reopening a simulated older report removes 19 title mentions and keeps five disclosures with unknown periods out of annual benchmarks. This fixture cannot establish the cause of a specific live warning.
+
+For A05–A07, A10–A12 and A16, the [operator tests](../backend/tests/test_operator.py) exercise 50 synthetic ads with the pinned SDK and disposable PostgreSQL. Two simulated contextual timeouts leave 25 source-checked ads and 25 awaiting relevance review. Explicit recovery uses the same page. The [failure tests](../backend/tests/test_reliability.py) cover HTTP errors, invalid rows, truncation, concurrent batches and sanitized diagnostics. External provider behaviour remains unverified.
+
+The [occupational relevance regressions](../backend/tests/test_occupations.py) exercise A06, A08 and A11 with equivalent titles, incomplete snippets, conflicting duties, explicit constraints and saved evidence. Strong titles can confirm relevance without generating skill evidence. Reopening an eligible brief recalculates findings in memory and preserves the original model assessment count.
+
+The [eight-ad intake regression](../backend/tests/test_api.py) checks A01, A06 and A16. It injects unrequested employment, contract and workplace filters, declines expansion and verifies both a fresh search and read-only recovery from an older empty result. Four synthetic junior matches survive. The original checkpoint and provider ledger remain unchanged by reopening the result.
+
 ## Open questions and working decisions
 
 Phase 3 verification for H03–H04 covers the FastAPI contract, isolated PostgreSQL queue and checkpoint recovery, concurrent commands, replayed receipts, uncertain spending and owner-scoped preferences. See [HTTP integration tests](../backend/tests/test_api.py).

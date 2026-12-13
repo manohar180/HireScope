@@ -199,8 +199,23 @@ def format_pay(value: Decimal, currency: str, period: str) -> str:
     return f"{currency} {value:,.2f}".removesuffix(".00")
 
 
+def display_range(low, high, currency: str, period: str) -> str:
+    def amount(value):
+        return format_pay(value, currency, period).strip()
+
+    if low is None and high is None:
+        return "Amount unavailable"
+    if low is None:
+        return "Up to " + amount(high)
+    if high is None:
+        return "From " + amount(low)
+    return amount(low) if low == high else f"{amount(low)} – {amount(high)}"
+
+
 def summarise_pay(postings: list[Posting], currency: str, finding) -> Compensation:
     all_rows = [row for p in postings for row in observations(p)]
+    for row in all_rows:
+        row.display = display_range(row.low, row.high, row.currency, row.period)
     advertised = [r for r in all_rows if r.status == "advertised"]
     groups = defaultdict(dict)
     by_id = defaultdict(list)
@@ -257,7 +272,21 @@ def summarise_pay(postings: list[Posting], currency: str, finding) -> Compensati
     if p25 is not None:
         width = (p75 - p25) * Decimal("1.5")
         outliers = [i for i, v in mids.items() if v < p25 - width or v > p75 + width]
+    explanation = ""
+    if not advertised:
+        explanation = "No verified advertised pay. Ask employers for a range and pay period."
+    elif all(r.period == "unknown" for r in advertised):
+        explanation = (
+            f"{len(by_id)} of {len(postings)} advertisements disclosed pay. "
+            "Their pay periods could not be verified, so an annual salary benchmark is unavailable."
+        )
+    elif len(mids) < 5:
+        explanation = (
+            f"{len(mids)} comparable ads. A median needs three and quartiles need five "
+            "in one currency, pay period and employment group."
+        )
     return Compensation(
+        explanation=explanation,
         disclosure=finding("Disclosed numeric pay", list(by_id), len(postings)),
         comparable=finding("Comparable pay", list(mids), len(postings)),
         observations=all_rows,

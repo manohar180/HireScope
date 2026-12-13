@@ -2,6 +2,7 @@ import { Wallet, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import type { Schema } from "./api";
 import type { Props } from "./Evidence";
+import { percent } from "./shared";
 type Pay = Schema["Compensation"];
 export function money(value: string | null, c: Pay, full = false) {
   if (value == null) return "Unavailable";
@@ -107,7 +108,8 @@ export default function Compensation({
               <p>
                 Middle 50% ·{" "}
                 <strong>
-                  {money(c.p25, c)} – {money(c.p75, c)}
+                  {money(c.p25, c)}
+                  {Number(c.p25) !== Number(c.p75) && " – " + money(c.p75, c)}
                 </strong>
               </p>
             </>
@@ -116,44 +118,42 @@ export default function Compensation({
       ) : (
         <div className="scope">
           <h3>Too little comparable pay data</h3>
-          <p>
-            At least three comparable advertisements are needed for a median and
-            five for quartiles. Check individual ads or broaden the search.
-          </p>
+          <p>{c.explanation}</p>
         </div>
       )}
-      <button className="text" onClick={() => inspect(c.disclosure)}>
-        Pay disclosed in {c.disclosure.count} of {c.disclosure.denominator} ads{" "}
-        {c.disclosure.percent != null && "(" + c.disclosure.percent + "%)"}{" "}
-        <ArrowRight />
-      </button>
+      {c.disclosure.count > 0 && (
+        <button className="text" onClick={() => inspect(c.disclosure)}>
+          {c.median ? (
+            <>
+              Pay disclosed in {c.disclosure.count} of{" "}
+              {c.disclosure.denominator} ads ({percent(c.disclosure.percent)})
+            </>
+          ) : (
+            "Inspect disclosed pay"
+          )}
+          <ArrowRight />
+        </button>
+      )}
       {!compact && (
         <>
-          <div className="scope">
-            <h3>Suggested hiring band</h3>
-            <p>{b.recommendations.salary_band.value}</p>
-          </div>
-          <p>
-            {conf.tag} confidence · {conf.reason}
-          </p>
-          <p>
-            {c.comparable.count} comparable observations
-            {c.basis && " · " + c.basis.replaceAll("_", " ")}. Statistics use
-            advertised range midpoints, with the lowest and highest endpoints
-            shown separately.
-          </p>
-          {b.limitations
-            .filter((l) => /pay|salary|period/i.test(l))
-            .map((l) => (
-              <p key={l}>{l}</p>
-            ))}
-          <h3>Individual observations</h3>
-          {!c.observations.length && (
-            <p>
-              No numeric salary evidence was available. Ask employers to confirm
-              pay and period.
-            </p>
+          {c.median && (
+            <>
+              <div className="scope">
+                <h3>Suggested hiring band</h3>
+                <p>{b.recommendations.salary_band.value}</p>
+              </div>
+              <p>
+                {conf.tag} confidence · {conf.reason}
+              </p>
+              <p>
+                {c.comparable.count} comparable observations
+                {c.basis && " · " + c.basis.replaceAll("_", " ")}. Statistics
+                use advertised range midpoints, with the lowest and highest
+                endpoints shown separately.
+              </p>
+            </>
           )}
+          {c.observations.length > 0 && <h3>Individual observations</h3>}
           {c.observations.map((o, i) => (
             <button
               key={i}
@@ -163,10 +163,15 @@ export default function Compensation({
               }
             >
               <div>
-                {o.raw} · {o.currency || "Currency unverified"} ·{" "}
-                {o.period === "unknown" ? "Period unverified" : o.period}
+                {o.display}
+                {!o.currency && " · Currency unverified"}
+                {o.period !== "unknown" && " · " + o.period}
                 <small>
-                  {b.postings[o.posting_id].employer} · {o.status} {o.reason}{" "}
+                  {b.postings[o.posting_id].employer || "Unnamed employer"} ·{" "}
+                  {o.status}{" "}
+                  {o.reason === "Pay period not verified" && c.explanation
+                    ? ""
+                    : o.reason}{" "}
                   {c.outlier_ids.includes(o.posting_id) && "· Outlier"}
                 </small>
               </div>

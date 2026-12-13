@@ -28,7 +28,9 @@ export function Drawer({
 }) {
   return (
     <Modal drawer title={s.label} close={close}>
-      <p>{s.ids.length} supporting ads</p>
+      <p>
+        {s.ids.length} supporting {s.ids.length === 1 ? "ad" : "ads"}
+      </p>
       {s.confidence && (
         <p>
           {s.confidence.tag} confidence · {s.confidence.reason}
@@ -61,9 +63,11 @@ export function Drawer({
               .filter((o) => o.posting_id === id)
               .map((o, i) => (
                 <p key={i}>
-                  {o.raw} · {o.currency || "Currency unverified"} ·{" "}
+                  {o.display}
+                  {!o.currency && " · Currency unverified"} ·{" "}
                   {o.period === "unknown" ? "Period unverified" : o.period} ·{" "}
-                  {o.status} {o.reason}
+                  {o.status}{" "}
+                  {o.reason === "Pay period not verified" ? "" : o.reason}
                 </p>
               ))}
             {(p.salary_min || p.salary_max) &&
@@ -71,9 +75,18 @@ export function Drawer({
               (o) => o.posting_id === id && o.source === "structured",
             ) ? (
               <p>
-                Source fields · {p.currency} {p.salary_min || "?"} –{" "}
-                {p.salary_max || "?"} · {p.period}{" "}
-                {p.predicted && " · Predicted"}
+                Source fields · {p.currency}{" "}
+                {Number(p.salary_min || p.salary_max).toLocaleString(
+                  p.currency === "INR" ? "en-IN" : "en-US",
+                )}
+                {p.salary_min &&
+                  p.salary_max &&
+                  Number(p.salary_min) !== Number(p.salary_max) &&
+                  " – " +
+                    Number(p.salary_max).toLocaleString(
+                      p.currency === "INR" ? "en-IN" : "en-US",
+                    )}{" "}
+                · {p.period} {p.predicted && " · Predicted"}
               </p>
             ) : null}
             {d && (
@@ -177,7 +190,13 @@ export function Details({ b }: Pick<Props, "b">) {
         <div className="counts">
           {Object.entries(b.coverage).map(([k, v]) => (
             <div key={k}>
-              <small>{k.replaceAll("_", " ")}</small>
+              <small>
+                {k === "skill_assessed"
+                  ? "Model skill assessments"
+                  : k === "source_checked"
+                    ? "Source text checks"
+                    : k.replaceAll("_", " ")}
+              </small>
               <strong>{v}</strong>
             </div>
           ))}

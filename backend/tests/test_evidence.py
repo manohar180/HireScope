@@ -3,8 +3,8 @@ from decimal import Decimal
 
 import pytest
 
-from hirescope.domain import Posting, valid_date
-from hirescope.matching import classify, interpret, questions, skills
+from hirescope.domain import Exchange, HiringRequest, Posting, Question, valid_date
+from hirescope.matching import classify, grounded_request, interpret, questions, skills
 from hirescope.models import OfflineModel, contextual_decisions
 from hirescope.offline import AS_OF
 from hirescope.pay import format_pay, observations
@@ -99,6 +99,10 @@ def test_structured_period_and_currency():
         ("Sr. Software Engineer", "confirmed"),
         ("Software Engineer, Senior", "confirmed"),
         ("Senior Software Developer", "confirmed"),
+        ("Sr. Software Developer (Python / AWS)", "confirmed"),
+        ("Senior Software Engineer - PostgreSQL", "confirmed"),
+        ("Junior Software Developer (Python / AWS)", "irrelevant"),
+        ("Senior Software Engineer - Python Recruiter", "irrelevant"),
         ("Senior Software Engineer - Backend", "confirmed"),
         ("Software Engineer III", "uncertain"),
         ("Engineering Manager", "irrelevant"),
@@ -122,6 +126,39 @@ def test_labelled_occupations(name, status):
     if decision.reason == "Review occupational duties and seniority in context":
         decision = contextual_decisions(OfflineModel(), r, [p])[p.id]
     assert decision.status == status
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("junior software developer bangalore", ("", "", "")),
+        ("Full-time permanent junior developer on site", ("full_time", "permanent", "on-site")),
+        ("part time remote contract developer", ("part_time", "contract", "remote")),
+        ("junior software developer, remote preferred", ("", "", "")),
+        ("junior software developer, not permanent", ("", "", "")),
+    ],
+)
+def test_work_filters_require_user_evidence(text, expected):
+    proposed = HiringRequest(
+        occupation="Software Developer",
+        seniority="junior",
+        employment="full_time",
+        contract="permanent",
+        arrangement="on-site",
+        constraints=["full-time", "on-site", "permanent", "2 years"],
+        required_skills=["Python"],
+    )
+    checked = grounded_request(proposed, text, [])
+    assert (checked.employment, checked.contract, checked.arrangement) == expected
+    assert (
+        checked.constraints == ["2 years"]
+        and checked.required_skills == ["Python"]
+        and checked.seniority == "junior"
+    )
+    clarification = Exchange(
+        question=Question(field="constraint", prompt="Which arrangement?"), answer="Hybrid"
+    )
+    assert grounded_request(proposed, text, [clarification]).arrangement == "hybrid"
 
 
 def test_relevance_constraints():

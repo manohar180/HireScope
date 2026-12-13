@@ -21,6 +21,19 @@ def auth(client):
     return {"Authorization": "Bearer " + token}
 
 
+def test_public_demo_rejects_private_configuration(monkeypatch):
+    from hirescope.demo import create_demo
+
+    monkeypatch.delenv("DEMO_DATABASE_URL", raising=False)
+    for name in ("HIRESCOPE_LIVE", "HIRESCOPE_OWNER_TOKEN", "GEMINI_API_KEY", "ADZUNA_APP_ID"):
+        with monkeypatch.context() as env:
+            env.setenv(name, "enabled")
+            with pytest.raises(RuntimeError, match="private credentials"):
+                create_demo()
+    with pytest.raises(RuntimeError, match="DEMO_DATABASE_URL"):
+        create_demo()
+
+
 def post(client, path, body, key=None):
     return client.post(path, json=body, headers={"Idempotency-Key": key or uuid4().hex})
 
@@ -104,6 +117,78 @@ def create(api, case="software", **kwargs):
     response = post(api, ROOT, {"case": case, "target": 5, **kwargs})
     assert response.status_code == 202, response.text
     return ROOT + "/" + response.json()["id"]
+
+
+@pytest.mark.parametrize("legacy", [True, False])
+def test_junior_developer_unrequested_work_filters(db, api, monkeypatch, legacy):
+    from hirescope import runner, workflow
+    from hirescope.domain import HiringRequest, Page, Posting
+    from hirescope.models import OfflineModel
+    from hirescope.offline import FixtureJobs
+
+    class Intake(OfflineModel):
+        def intake(self, original, answers):
+            return HiringRequest(
+                occupation="Software Developer",
+                seniority="junior",
+                location="Bangalore",
+                country="in",
+                arrangement="on-site",
+                contract="permanent",
+                employment="full_time",
+            )
+
+    titles = [
+        "Junior Software Developer",
+        "Jr. Software Engineer",
+        "Jr. SDE",
+        "Junior Software Developer",
+        "Software Developer",
+        "Senior Software Engineer",
+        "Software Developer",
+        "Junior Software Developer",
+    ]
+    ads = [
+        Posting(
+            id=str(i),
+            provider="synthetic",
+            title=t,
+            employer=f"Firm {i}",
+            country="in",
+            location="Mumbai" if i == 7 else "Bengaluru",
+            description="Python required.",
+        )
+        for i, t in enumerate(titles)
+    ]
+    jobs = FixtureJobs({}, Page(postings=ads, total=80))
+    monkeypatch.setattr(runner, "components", lambda *_: (Intake(), jobs))
+    if legacy:
+        # Simulate the former graph accepting all model defaults, including the declined expansion.
+        monkeypatch.setattr(workflow, "grounded_request", lambda r, *_: r)
+    path = create(api, original="junior software developer bangalore", target=30)
+    pending = poll(api, path, db)
+    assert pending["pending"]["kind"] == "provider" and not jobs.calls
+    filters = ("arrangement", "contract", "employment")
+    assert all(bool(pending["request"][k]) == legacy for k in filters)
+    assert answer(api, path, pending, {"kind": "provider", "approve": True}).status_code == 202
+    more = poll(api, path, db)
+    assert more["confirmed"] == (0 if legacy else 4)
+    assert answer(api, path, more, {"kind": "provider", "approve": False}).status_code == 202
+    state = poll(api, path, db)
+    assert state["confirmed"] == 4 and state["retrieved"] == 8 and state["actions"] == ["report"]
+    assert not any(state["request"][k] for k in filters)
+    report = api.get(path + "/report").json()
+    assert report["coverage"]["skill_assessed"] == (0 if legacy else 4)
+    assert report["demand"]["ids"] == ["0", "1", "2", "3"]
+    assert report["skills"][0]["count"] == 4
+    assert api.get(path + "/export/json").json() == report
+    assert "Python" in api.get(path + "/export/markdown").text
+    assert api.get(path + "/report", headers=auth(api)).status_code == 404
+    assert len(jobs.calls) == 1
+    if legacy:
+        saved = db.saver.get({"configurable": {"thread_id": state["id"]}})["channel_values"]
+        assert saved["report"] is None and saved["request"]["contract"] == "permanent"
+        assert saved["outcome"] == "declined"
 
 
 def test_clear(db, api):
@@ -383,7 +468,7 @@ def test_demo_cannot_enable_providers_and_zero_budget_blocks_operator(db, api, m
     monkeypatch.setenv("HIRESCOPE_OWNER_TOKEN", token)
     for name in ("GEMINI_MODEL", "GEMINI_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY"):
         monkeypatch.setenv(name, "fixture")
-    payload = {"case": "live", "original": "Data Analyst in Bengaluru", "gemini_calls": 3}
+    payload = {"case": "live", "original": "Data Analyst in Bengaluru"}
     assert post(api, ROOT, payload).status_code == 403
     api.headers["Authorization"] = "Bearer " + token
     result = post(api, ROOT, payload)
@@ -397,13 +482,14 @@ def test_model_approval_is_single_use_and_bounded(db, api):
     create(api)
     with db.claim() as job:
         with db.pool.connection() as conn:
-            conn.execute("INSERT INTO budget VALUES ('gemini',2)")
+            conn.execute("INSERT INTO budget VALUES ('gemini',9)")
         job["input"].update(case="live", gemini_calls=2)
         ledger = Ledger(db, job)
         ledger.authorize("Gemini", "intake", "first")
         with pytest.raises(ProviderError):
             ledger.authorize("Gemini", "intake", "first")
         ledger.authorize("Gemini", "selection", "second")
-        with pytest.raises(ProviderError):
+        job["input"]["model_approval"] = "recovery"
+        with pytest.raises(ProviderError, match="Approved model budget exhausted"):
             ledger.authorize("Gemini", "analysis", "third")
         db.publish(job, "failed", {}, "failed", outcome="budget_exhausted")

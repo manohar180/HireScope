@@ -46,6 +46,26 @@ async function start(p: Page, request: string) {
   await click(p, "Research market");
   await expect(p).toHaveURL(/research\//);
 }
+test("public build stays in the synthetic workspace", async ({ page: p }) => {
+  test.skip(
+    process.env.HIRESCOPE_PUBLIC_DEMO !== "1",
+    "Only applies to the dedicated demo server",
+  );
+  await p.addInitScript(() => sessionStorage.setItem("privateMode", "1"));
+  await p.goto("/operator");
+  await expect(p.getByText("Demo workspace")).toBeVisible();
+  await expect(p.getByText("Operator token")).toHaveCount(0);
+  await click(p, "View all examples");
+  await expect(p.getByRole("dialog").locator(".pick")).toHaveCount(11);
+  await click(p, "Data Analyst");
+  await click(p, "Research market");
+  await click(p, "Approve one search");
+  await expect(p.getByText("Market summary")).toBeVisible();
+  await p.reload();
+  await expect(p.getByText("Synthetic demo", { exact: true })).toBeVisible();
+  await link(p, "Skills");
+  await expect(button(p, "SQL")).toBeVisible();
+});
 test("market brief and downloads", async ({ page: p, browser }) => {
   await p.goto("/");
   await expect(p.getByText("Example searches")).toBeVisible();
@@ -90,6 +110,14 @@ test("market brief and downloads", async ({ page: p, browser }) => {
       await p.locator(".pick").first().click();
     } else await click(p, row);
     await expect(p.getByRole("dialog")).toContainText("Example firm");
+    if (tab === "Evidence") {
+      await expect(
+        p.getByRole("dialog").getByText("1 supporting ad", { exact: true }),
+      ).toBeVisible();
+      await expect(p.getByRole("dialog")).toContainText(
+        "The title matches the requested occupation",
+      );
+    }
     if (tab === "Skills") await shot(p, "drawer");
     await p.keyboard.press("Escape");
   }
@@ -169,7 +197,18 @@ test("lost create response, cancellation, sparse pay and recovery", async ({
   await click(p, "Retry analysis");
   await click(p, "Research market");
   await click(p, "Approve one search");
+  await expect(p.getByText(/Partial analysis/)).toBeVisible();
+  await expect(p.locator("h1")).toHaveCount(1);
+  await expect(p.getByRole("link", { name: "Edit request" })).toHaveCount(1);
+  await expect(
+    p.getByRole("button", { name: "Retry analysis with saved ads" }),
+  ).toHaveCount(1);
+  await link(p, "Research details");
+  await expect(p.getByText("Source text checks")).toBeVisible();
+  await expect(p.getByText("Model skill assessments")).toBeVisible();
+  await link(p, "Overview");
   await click(p, "Retry analysis with saved ads");
+  await expect(p.getByText(/Partial analysis/)).toHaveCount(0);
   await expect(p.getByText("Market summary")).toBeVisible();
   await p.setViewportSize({ width: 360, height: 800 });
   await link(p, "Research history");

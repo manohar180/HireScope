@@ -22,7 +22,6 @@ from .contracts import (
     Error,
     Preferences,
     Resume,
-    Retry,
     Revision,
     Start,
     Status,
@@ -32,7 +31,7 @@ from .contracts import (
 from .domain import MarketBrief
 from .offline import fixture
 from .persistence import Database, Problem
-from .report import markdown
+from .report import current_brief, markdown, recheck_empty
 from .runner import run
 
 Key = Annotated[
@@ -60,7 +59,7 @@ def error(status, code, message, retry=False):
     )
 
 
-def create_app(database=None, *, worker=True):
+def create_app(database=None, *, worker=True, initialize=False):
     @asynccontextmanager
     async def lifespan(app):
         # HTTPX logs complete request URLs, including provider query credentials.
@@ -71,12 +70,15 @@ def create_app(database=None, *, worker=True):
         db = app.state.db
         stop = Event()
         thread = None
-        if db:
-            db.pool.open()
-            if worker:
-                thread = Thread(target=run, args=(db, stop), name="research-consumer")
-                thread.start()
         try:
+            if db:
+                db.pool.open()
+                if initialize:
+                    db.setup()
+                    db.ready()
+                if worker:
+                    thread = Thread(target=run, args=(db, stop), name="research-consumer")
+                    thread.start()
             yield
         finally:
             stop.set()
@@ -183,12 +185,8 @@ def create_app(database=None, *, worker=True):
                 raise Problem(
                     403, "live_disabled", "Live research requires an authorised operator."
                 )
-            if not data.original or data.gemini_calls < 2:
-                raise Problem(
-                    422,
-                    "approval_required",
-                    "Intake and search selection need at least two approved Gemini calls.",
-                )
+            if not data.original:
+                raise Problem(422, "invalid_request", "Enter a role and location.")
             if not all(
                 os.getenv(k, "").strip()
                 for k in ("GEMINI_MODEL", "GEMINI_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY")
@@ -209,9 +207,39 @@ def create_app(database=None, *, worker=True):
     ) -> list[Status]:
         return [status_view(row) for row in storage().history(user, limit, offset)]
 
+    def saved_page(db, row):
+        if row["outcome"] in ("declined", "insufficient_evidence") and row["progress"].get(
+            "retrieved", 0
+        ):
+            checkpoint = db.saver.get({"configurable": {"thread_id": str(row["id"])}})
+            if checkpoint:
+                return recheck_empty(checkpoint["channel_values"])
+        return None
+
     @router.get("/research/{id}")
     def status(id: UUID, user: Owner) -> Status:
-        return status_view(storage().get(user, id))
+        db = storage()
+        row = db.get(user, id)
+        view = status_view(row)
+        if saved := saved_page(db, row):
+            view.request, decisions, brief = saved
+            if brief:
+                view.confirmed = brief.coverage.confirmed
+                view.actions.append("report")
+                view.outcome = "limited"
+                view.issue = None
+                view.message = "Brief prepared from saved advertisements."
+            elif decisions:
+                uncertain = sum(d.status == "uncertain" for d in decisions.values())
+                excluded = sum(d.status == "irrelevant" for d in decisions.values())
+                view.message = (
+                    f"No relevant ads confirmed. {uncertain} uncertain · {excluded} excluded."
+                )
+                if view.request.seniority and uncertain:
+                    view.message += f" Keep the {view.request.seniority} requirement or edit the request to include other levels."
+                if view.issue:
+                    view.issue.message = view.message
+        return view
 
     @router.post("/research/{id}/resume", status_code=202)
     def resume(id: UUID, data: Resume, user: Owner, key: Key) -> Status:
@@ -224,17 +252,21 @@ def create_app(database=None, *, worker=True):
         return status_view(storage().submit(user, key, data.model_dump(), id, "cancel"))
 
     @router.post("/research/{id}/retry-analysis", status_code=202)
-    def retry(id: UUID, data: Retry, user: Owner, key: Key) -> Status:
+    def retry(id: UUID, data: Revision, user: Owner, key: Key) -> Status:
         return status_view(storage().submit(user, key, data.model_dump(), id, "retry"))
 
     @router.get("/research/{id}/report")
     def report(id: UUID, user: Owner) -> MarketBrief:
         db = storage()
         row = db.get(user, id)
+        if saved := saved_page(db, row):
+            _, _, brief = saved
+            if brief:
+                return brief
         if row["outcome"] not in ("limited", "completed"):
             raise Problem(409, "report_unavailable", "Check research status for the next action.")
         checkpoint = db.saver.get({"configurable": {"thread_id": str(id)}})
-        return MarketBrief.model_validate(checkpoint["channel_values"]["report"])
+        return current_brief(checkpoint["channel_values"])
 
     @router.get("/research/{id}/export/json", response_model=MarketBrief)
     def export_json(id: UUID, user: Owner):

@@ -7,6 +7,13 @@ from html import unescape
 from .domain import Decision, Exchange, HiringRequest, Mention, Posting, Question
 
 ALIASES = {
+    "C++": r"C\+\+",
+    "C#": r"C#",
+    "Business Intelligence": r"business intelligence",
+    "Data Analytics": r"data analytics",
+    "Data Analysis": r"data analysis",
+    "Power Query": r"power\s?query",
+    "AI": "AI|artificial intelligence",
     "JavaScript": "JavaScript|JS",
     "Python": "Python",
     "TypeScript": "TypeScript",
@@ -40,6 +47,9 @@ ALIASES = {
     "C": "C",
 }
 KINDS = {
+    "Business Intelligence": "professional",
+    "Data Analytics": "professional",
+    "Data Analysis": "professional",
     "Infection Control": "professional",
     "GD&T": "professional",
     "CPR": "certification",
@@ -50,6 +60,7 @@ KINDS = {
     "Triage": "professional",
 }
 TOOLS = {
+    "Power Query",
     "Excel",
     "AWS",
     "Azure",
@@ -177,13 +188,39 @@ def verified(text: str, field: str, match: re.Match, name: str) -> bool:
     return True
 
 
-def skills(p: Posting, proposals: list[Mention]) -> list[Mention]:
+SKILL_KINDS = {"technical", "professional", "tool", "interpersonal"}
+ROLE_END = re.compile(
+    r"\b(?:analyst|engineer|developer|nurse|manager|consultant|specialist|accountant|"
+    r"associate|officer|director|executive|representative|coordinator|technician|"
+    r"scientist|administrator|architect|designer|supervisor|assistant|recruiter)s?"
+    r"(?:\s+(?:[ivx]+|\d+))?$"
+)
+NON_SKILL = re.compile(
+    r"\b(?:years?|yrs?|experience required|degree|bachelor|master|diploma|phd|mba|"
+    r"certified|certification|licen[cs]e|responsible|responsibilities|candidate|"
+    r"apply|hiring|vacancy|job|salary|requirements?|benefits|opportunity|join (?:us|our)|"
+    r"we|you|will|must|looking for|full time|part time|immediate joiner)\b|"
+    r"^(?:develop|build|maintain|manage|provide|create|deliver|support|prepare|"
+    r"perform|ensure|work|coordinate|analyse|analyze|design and|report to|seeking)\s"
+)
+
+
+def skills(p: Posting, proposals: list[Mention], occupation: str = "") -> list[Mention]:
+    # Compare complete role phrases, never stems. Analysis and analyst are different.
+    roles = {title(occupation)[0], title(p.title)[0]}
+    roles.update(title(part)[0] for part in re.split(r"\s+[-–—]\s+|[|,(/]", p.title))
+    places = {geo(x) for x in [*p.areas, *p.location.split(",")]}
+    company = employer(p.employer)
+
+    def entity(name: str) -> bool:
+        return bool(company and employer(name) == company) or geo(name) in places
+
     found = {}
     for field in ("title", "description"):
         text = getattr(p, field)
         for name, pat in PATTERNS.items():
             for m in pat.finditer(text):
-                if verified(text, field, m, name):
+                if verified(text, field, m, name) and not entity(m[0]):
                     excerpt = text[max(0, m.start() - 35) : m.end() + 35].strip()
                     found[name.casefold()] = Mention(
                         name=name,
@@ -194,7 +231,7 @@ def skills(p: Posting, proposals: list[Mention]) -> list[Mention]:
                     break
     for item in proposals:
         body = getattr(p, item.field)
-        if item.excerpt not in body or len(item.name.split()) > 6:
+        if item.excerpt not in body or (item.kind in SKILL_KINDS and len(item.name.split()) > 6):
             continue
         name = next((k for k, r in PATTERNS.items() if r.fullmatch(item.name)), item.name)
         if name in PATTERNS:
@@ -206,18 +243,19 @@ def skills(p: Posting, proposals: list[Mention]) -> list[Mention]:
         m = token.search(body, pos, pos + len(item.excerpt))
         if not m or not verified(body, item.field, m, name):
             continue
-        if item.kind in {"technical", "tool"} and re.search(
-            r"\b(?:years?|degree|bachelor|master|diploma|responsible|certified|licen[cs]e)\b|[;.!?]$",
-            item.name,
-            re.I,
-        ):
-            continue
-        if item.kind in {"technical", "tool"} and re.match(
-            r"^(?:you |we |develop |build |maintain |manage |provide |create |deliver |support )",
-            item.name,
-            re.I,
-        ):
-            continue
+        if item.kind in SKILL_KINDS:
+            core = title(name)[0]
+            if (
+                not core
+                or core in roles
+                or ROLE_END.search(core)
+                or entity(name)
+                or NON_SKILL.search(norm(name))
+                or re.search(r"[;!?]|\.$", name)
+            ):
+                continue
+            if name.islower():
+                item = item.model_copy(update={"name": name.title()})
         if item.name.casefold() not in found or item.field == "description":
             found[item.name.casefold()] = item
     for mention in found.values():
@@ -341,6 +379,62 @@ def interpret(text: str, exchanges: list[Exchange]) -> HiringRequest:
     )
 
 
+WORK_FILTERS = {
+    "employment": {
+        "full_time": r"full ?time|ft",
+        "part_time": r"part ?time|pt",
+    },
+    "contract": {
+        "permanent": r"permanent|perm|indefinite",
+        "contract": r"contracts?|contractor|fixed term|freelance",
+    },
+    "arrangement": {
+        "on-site": r"on ?site|in (?:the )?office|office based|work from (?:the )?office|wfo",
+        "remote": r"remote(?:ly)?|work from home|wfh|home based",
+        "hybrid": r"hybrid",
+    },
+}
+
+
+def grounded_request(r: HiringRequest, original: str, exchanges: list[Exchange]) -> HiringRequest:
+    """Work filters require user evidence. Never use model defaults as hard exclusions."""
+    texts = [norm(t.replace("_", " ")) for t in [original, *(x.answer for x in exchanges)]]
+    updates = {}
+    for field, options in WORK_FILTERS.items():
+        if not getattr(r, field) and not any(
+            re.fullmatch(pattern, norm(c.replace("_", " ")))
+            for pattern in options.values()
+            for c in r.constraints
+        ):
+            continue
+        value = ""
+        for text in texts:
+            mentioned = []
+            for label, pattern in options.items():
+                match = re.search(rf"\b(?:{pattern})\b", text)
+                if (
+                    match
+                    and not re.search(
+                        r"\b(?:no|not|without|exclude|except) $", text[: match.start()]
+                    )
+                    and not re.match(r" (?:optional|preferred|not required)\b", text[match.end() :])
+                ):
+                    mentioned.append(label)
+            if mentioned:
+                value = (
+                    " / ".join(mentioned) if field == "arrangement" or len(mentioned) == 1 else ""
+                )
+        updates[field] = value
+    # Some model responses repeat typed defaults in the free-form constraint list.
+    patterns = [pattern for options in WORK_FILTERS.values() for pattern in options.values()]
+    updates["constraints"] = [
+        c
+        for c in r.constraints
+        if not any(re.fullmatch(pattern, norm(c.replace("_", " "))) for pattern in patterns)
+    ]
+    return r.model_copy(update=updates)
+
+
 def questions(r: HiringRequest) -> list[Question]:
     out = []
     if (
@@ -374,6 +468,49 @@ def questions(r: HiringRequest) -> list[Question]:
     return out[:3]
 
 
+def occupation_key(core: str) -> str:
+    """Compare role and specialty without discarding additional qualifications."""
+    core = re.sub(r"\b(back|front) end\b", r"\1end", core)
+    core = re.sub(r"\brn\b", "registered nurse", core)
+    core = re.sub(r"\b(backend|frontend) (?:engineering|development)\b", r"\1", core)
+    core = re.sub(
+        r"^(?:software )?(backend|frontend) (?:developer|engineer)$", r"software engineer \1", core
+    )
+    # Move a known occupational phrase as a unit. Never sort arbitrary title words.
+    match = re.fullmatch(
+        r"(.+) (software engineer|registered nurse|mechanical engineer|data analyst)", core
+    )
+    return f"{match[2]} {match[1]}" if match else core
+
+
+def requested_role(r: HiringRequest) -> str:
+    wanted = occupation_key(title(r.occupation)[0])
+    if wanted == "software engineer" and any(
+        norm(c) in {"backend", "back end"} for c in r.constraints
+    ):
+        return "software engineer backend"
+    return wanted
+
+
+def backend_duties(text: str) -> bool:
+    if re.match(r"\s*(?:we|our (?:team|company)|the company)\b", text, re.I):
+        return False
+    return bool(
+        re.search(
+            r"\b(?:build|design|develop|implement|maintain|operate|write|deploy)\w*\b"
+            r"[^.;!?]{0,55}\b(?:back[ -]?end|server[ -]?side|microservices?|(?:rest(?:ful)? |web )?apis?)\b",
+            text,
+            re.I,
+        )
+        and not re.search(
+            r"\b(?:no|not|without|never|partner with|collaborate with|consume|integrate with)\b"
+            r"[^.;!?]{0,50}\b(?:back[ -]?end|server[ -]?side|apis?|microservices?)\b",
+            text,
+            re.I,
+        )
+    )
+
+
 def classify(p: Posting, r: HiringRequest) -> Decision:
     def result(status, reason):
         return Decision(status=status, reason=reason)
@@ -393,7 +530,22 @@ def classify(p: Posting, r: HiringRequest) -> Decision:
     if not texas_city and not re.search(rf"\b{re.escape(area)}\b", place):
         return result("irrelevant", "Outside requested geography")
     core, level = title(p.title)
-    wanted = title(r.occupation)[0]
+    wanted = requested_role(r)
+    grade = r"\b(?:i{1,3}|iv|v)\b"
+    if not re.search(grade, wanted):
+        core = re.sub(r"\b(engineer|developer|nurse|analyst|builder) " + grade, r"\1", core)
+    core = occupation_key(core)
+    # Strip a trailing tool list only when the remaining occupation matches exactly.
+    parts = re.split(r"\s+[–—-]\s+|[|(]", p.title, maxsplit=1)
+    if len(parts) == 2 and parts[1].strip(" )"):
+        # A delimited specialty can precede the occupation in the request.
+        reordered = parts[1].strip(" )") + " " + parts[0]
+        if occupation_key(title(reordered)[0]) == wanted:
+            core = wanted
+    if len(parts) == 2 and occupation_key(title(parts[0])[0]) == wanted:
+        labels = re.split(r"[,/|&]", parts[1].rstrip(") "))
+        if all(any(pat.fullmatch(label.strip()) for pat in PATTERNS.values()) for label in labels):
+            core = wanted
     # Common suffixes describe a speciality or location, not a different job.
     if core.startswith(wanted + " "):
         suffix = core.removeprefix(wanted + " ")
@@ -439,6 +591,8 @@ def classify(p: Posting, r: HiringRequest) -> Decision:
                 "irrelevant" if available else "uncertain", "Work arrangement differs or is unknown"
             )
     for constraint in r.constraints:
+        if norm(constraint) in {"backend", "back end"} and core == "software engineer backend":
+            continue
         if norm(constraint) not in norm(p.description):
             return result("uncertain", "Explicit constraint needs evidence")
     for name in r.required_skills:
@@ -449,8 +603,24 @@ def classify(p: Posting, r: HiringRequest) -> Decision:
             for m in pat.finditer(text)
         ):
             return result("uncertain", "Required skill lacks affirmative evidence")
+    if wanted == "software engineer backend":
+        if core in {"software engineer frontend", "frontend", "pmo"}:
+            return result("irrelevant", "The advertised role is outside backend development.")
+        if re.search(
+            r"\b(?:(?:only|exclusively|solely|strictly|purely) (?:front end|frontend|ui)|"
+            r"(?:this is a|role is|position is) (?:front end|frontend|ui) (?:role|position|development)|"
+            r"(?:front end|frontend|ui) (?:development |work )?only|"
+            r"(?:no|not a) (?:backend|back end|server side) (?:role|work|duties|development|responsibilities|involvement))\b",
+            norm(p.description),
+        ):
+            return result("uncertain", "The stated duties conflict with backend development.")
     if wanted == core and (not r.seniority or r.seniority == level):
-        return result("confirmed", "Occupation, geography and supplied constraints match")
+        return result(
+            "confirmed",
+            "The title explicitly identifies backend engineering."
+            if wanted == "software engineer backend"
+            else "The title matches the requested occupation or a verified equivalent.",
+        )
     if (wanted, core) in {
         ("data analyst", "business analyst"),
         ("data analyst", "data engineer"),
@@ -475,4 +645,6 @@ def classify(p: Posting, r: HiringRequest) -> Decision:
         not set(core.split()) & set(wanted.split()) and set(core.split()) & other_heads
     ):
         return result("irrelevant", "Advertised occupation differs")
+    if not p.description:
+        return result("uncertain", "The title alone is inconclusive and duties are unavailable.")
     return result("uncertain", "Review occupational duties and seniority in context")

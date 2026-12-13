@@ -6,6 +6,16 @@
 
 ## Try the synthetic workspace
 
+For a **demo-only preview** with dependencies already installed, run these commands in PowerShell from the repository root. This uses temporary local PostgreSQL and serves both the interface and API on [127.0.0.1:5176](http://127.0.0.1:5176/). No operator login or provider credentials are needed. Closing the preview discards its history.
+
+```powershell
+npm.cmd --prefix web run build:demo
+Set-Location backend
+.\.venv\Scripts\python.exe tests/postgres_cluster.py --demo
+```
+
+### Development setup
+
 Use Windows PowerShell, Python 3.12 managed by uv, Node.js 22.13+ and PostgreSQL utilities (`initdb` and `pg_ctl` on PATH). Start two terminals from the repository root. The demo requires no credentials. It runs on temporary loopback PostgreSQL. Ctrl+C stops the API and discards its database.
 
 **Terminal 1** starts FastAPI. If uv is missing, install it with `winget install --id astral-sh.uv -e` and reopen PowerShell. An existing uv executable can also be used by assigning its full path to `$uv`.
@@ -57,7 +67,21 @@ For persistent demo use leave the live flag disabled. For authorised research on
 & $uv run --no-sync --env-file ..\.env python -m uvicorn hirescope.api:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Start Terminal 2 as above. Open [the operator workspace](http://127.0.0.1:5173/operator) and enter the owner token. It stays in memory and refresh requires reauthentication. Enter a request, specify the Gemini ceiling and consent to the listed purposes. Submitting can immediately consume model calls. Each Adzuna page requires separate confirmation. An uncertain delivery stays counted. Use **Finish with current results** to decline expansion. Analysis recovery accepts a new Gemini ceiling and reuses saved ads.
+With the existing Windows virtual environment and python-dotenv installed, you can also start the API directly from `backend` using `.\.venv\Scripts\python.exe -m uvicorn hirescope.api:app --env-file ..\.env --host 127.0.0.1 --port 8000 --no-access-log`.
+
+Start Terminal 2 as above. Open [the operator workspace](http://127.0.0.1:5173/operator) and enter the owner token. It stays in memory and refresh requires reauthentication. Clicking **Research market** authorizes Gemini processing immediately. The server defaults to `GEMINI_MAX_CALLS_PER_RUN=16` (optional, 2–50), capped by the remaining persistent allowance. Repairs and explicit analysis retries share the same run limit. Each Adzuna page requires separate confirmation. An uncertain delivery stays counted. Use **Finish with current results** to decline expansion.
+
+Reopen an older brief from History to refresh its analysis and exports from saved evidence in memory, free of provider calls. Previously downloaded files and stored checkpoints remain unchanged. Where offered, **Retry analysis** reuses saved ads and may spend remaining Gemini calls.
+
+**Partial analysis.** Research details separates source text checks on confirmed ads from completed model skill assessments. Ads awaiting contextual review remain unanalysed. The retry button rechecks unfinished evidence without a new jobs search. It does not reset either allowance.
+
+**Operator diagnostics.** Look for `Research <run ID> Gemini` in the API terminal. Failed attempts also store a sanitized summary in the existing `hirescope.attempts.receipt` JSON column for `provider='gemini'`. Check the stage, category, HTTP status, termination reason and delivery uncertainty. A `retry_at` value is the earliest permitted retry time in Unix seconds. Historical attempts without receipts cannot be diagnosed retroactively. Keep database access private.
+
+### Public synthetic demo
+
+Deploy the repository as one HTTPS web service with Python 3.12, Node.js 22.13+ and uv available at build time. Keep the built `web/build/demo` directory alongside `backend`. Set `DEMO_DATABASE_URL` to a separate TLS-enabled PostgreSQL database with schema creation permission. Leave `HIRESCOPE_LIVE=disabled`, omit the owner token and all provider credentials, and set `FRONTEND_ORIGINS` to the public origin. The demo uses same-origin API requests, redirects `/operator` to the examples and initializes its schema at startup. Use one worker and check `/ready` for readiness.
+
+Build from the repository root on a Linux host with `npm --prefix web ci && npm --prefix web run build:demo && cd backend && uv sync --locked --no-dev`. Start from the repository root with `cd backend && .venv/bin/python -m uvicorn hirescope.demo:create_demo --factory --host 0.0.0.0 --port "$PORT" --no-access-log`. The host must supply `PORT`. Set retention and request limits at the host before public release. The application limits synthetic starts per session and to 60 per minute across sessions.
 
 Before real use, confirm permission to store and process provider snippets and to share any exports. Review [clear](samples/clear/) and [ambiguous](samples/ambiguous/) sample instructions. Keep raw exports in an ignored private directory. Apply retention manually to checkpoints, receipts and research data while preserving non-content spending records.
 
