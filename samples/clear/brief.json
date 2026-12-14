@@ -1,0 +1,3896 @@
+{
+  "schema_version": "2",
+  "provenance": "adzuna",
+  "original": "data analyst in bangalore",
+  "request": {
+    "occupation": "Data Analyst",
+    "seniority": "",
+    "location": "Bangalore",
+    "country": "in",
+    "required_skills": [],
+    "constraints": [],
+    "employment": "",
+    "contract": "",
+    "arrangement": "",
+    "currency": "",
+    "days": 30,
+    "explicit_window": false,
+    "statewide": false
+  },
+  "as_of": "2026-12-13T12:30:10.456943Z",
+  "window_start": "2026-11-13T12:30:10.456943Z",
+  "summary": [
+    "The search found 41 relevant ads for Data Analyst in Bangalore from 35 named employers.",
+    "Business Intelligence appeared in 6 of 41 confirmed ads.",
+    "Confirm the pay period with employers before setting a budget."
+  ],
+  "exchanges": [],
+  "history": [
+    {
+      "tool_call_id": "call_6858116080973994370",
+      "query": {
+        "title": "data analyst",
+        "location": "bangalore",
+        "country": "in",
+        "days": 30,
+        "page": 1,
+        "size": 50
+      },
+      "operation": "fbd17bf046da3667e15cba4b8ea22807dc2ba5f97a52ebb63fab5e3a678662a2",
+      "reason": "Collect the initial role and location sample.",
+      "received": 50,
+      "malformed": 0,
+      "total": 199,
+      "status": "received",
+      "posting_ids": [
+        "adzuna:5969568911",
+        "adzuna:5983734064",
+        "adzuna:5989783492",
+        "adzuna:5987239980",
+        "adzuna:5972370915",
+        "adzuna:5982300432",
+        "adzuna:5964774530",
+        "adzuna:6000805227",
+        "adzuna:6002220974",
+        "adzuna:6001461608",
+        "adzuna:6002218969",
+        "adzuna:5972408749",
+        "adzuna:5979238099",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:5996767200",
+        "adzuna:5987233012",
+        "adzuna:5988869393",
+        "adzuna:5996252513",
+        "adzuna:5997996462",
+        "adzuna:5991319463",
+        "adzuna:5986177203",
+        "adzuna:5970531286",
+        "adzuna:5994548741",
+        "adzuna:5973111570",
+        "adzuna:5990723811",
+        "adzuna:5987462482",
+        "adzuna:5964494066",
+        "adzuna:5983333533",
+        "adzuna:6000814523",
+        "adzuna:6000805333",
+        "adzuna:5975254354",
+        "adzuna:5964782207",
+        "adzuna:5988869388",
+        "adzuna:5993508417",
+        "adzuna:6001429083",
+        "adzuna:5967974292",
+        "adzuna:5996926719",
+        "adzuna:5993596793",
+        "adzuna:5972595057",
+        "adzuna:5970562569",
+        "adzuna:5987835937",
+        "adzuna:5986479610",
+        "adzuna:5989786317",
+        "adzuna:5993356835",
+        "adzuna:5996255177",
+        "adzuna:5988271203",
+        "adzuna:5984919007",
+        "adzuna:5985833675",
+        "adzuna:5965395340"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Ads measure sampled advertiser demand. Candidate availability and time to hire are unobserved.",
+    "Search window covers up to 30 days. Recency uses the research timestamp."
+  ],
+  "limitations": [
+    "A further search could not be prepared. The brief uses the ads already collected.",
+    "Search model did not select a valid permitted tool call.",
+    "4 ads had insufficient evidence of relevance.",
+    "5 of 41 advertisements disclosed pay. Their pay periods could not be verified, so an annual salary benchmark is unavailable.",
+    "Adzuna provides description snippets. Disclosure and skill shares reflect the available text.",
+    "2 relevant ads have missing, invalid or future dates."
+  ],
+  "coverage": {
+    "retrieved": 50,
+    "malformed": 0,
+    "duplicates": 0,
+    "unique": 50,
+    "confirmed": 41,
+    "uncertain": 4,
+    "irrelevant": 5,
+    "unanalysed": 0,
+    "skill_assessed": 41,
+    "source_checked": 41
+  },
+  "demand": {
+    "label": "Confirmed relevant advertisements",
+    "ids": [
+      "adzuna:5964494066",
+      "adzuna:5964774530",
+      "adzuna:5964782207",
+      "adzuna:5967974292",
+      "adzuna:5969568911",
+      "adzuna:5970531286",
+      "adzuna:5970562569",
+      "adzuna:5972370915",
+      "adzuna:5972408749",
+      "adzuna:5972595057",
+      "adzuna:5975254354",
+      "adzuna:5979238099",
+      "adzuna:5982300432",
+      "adzuna:5983333533",
+      "adzuna:5983734064",
+      "adzuna:5986177203",
+      "adzuna:5986479610",
+      "adzuna:5987233012",
+      "adzuna:5987239980",
+      "adzuna:5987462482",
+      "adzuna:5988869388",
+      "adzuna:5988869393",
+      "adzuna:5989783492",
+      "adzuna:5990723811",
+      "adzuna:5991319463",
+      "adzuna:5993356835",
+      "adzuna:5993508417",
+      "adzuna:5993596793",
+      "adzuna:5994548741",
+      "adzuna:5995666089",
+      "adzuna:5996252513",
+      "adzuna:5996767200",
+      "adzuna:5997996462",
+      "adzuna:6000804540",
+      "adzuna:6000805227",
+      "adzuna:6000805333",
+      "adzuna:6000814523",
+      "adzuna:6001429083",
+      "adzuna:6001461608",
+      "adzuna:6002218969",
+      "adzuna:6002220974"
+    ],
+    "count": 41,
+    "denominator": 50,
+    "percent": 82.0,
+    "confidence": {
+      "tag": "High",
+      "reason": "41 usable of 50, covering 35 named employers."
+    }
+  },
+  "recent": {
+    "label": "Ads posted in the last seven days",
+    "ids": [
+      "adzuna:5993356835",
+      "adzuna:5993508417",
+      "adzuna:5993596793",
+      "adzuna:5994548741",
+      "adzuna:5995666089",
+      "adzuna:5996252513",
+      "adzuna:5996767200",
+      "adzuna:5997996462",
+      "adzuna:6000804540",
+      "adzuna:6000805227",
+      "adzuna:6000805333",
+      "adzuna:6000814523",
+      "adzuna:6001429083",
+      "adzuna:6001461608"
+    ],
+    "count": 14,
+    "denominator": 39,
+    "percent": 35.9,
+    "confidence": {
+      "tag": "High",
+      "reason": "39 usable of 41, covering 35 named employers."
+    }
+  },
+  "known_date_ids": [
+    "adzuna:5964494066",
+    "adzuna:5964774530",
+    "adzuna:5964782207",
+    "adzuna:5967974292",
+    "adzuna:5969568911",
+    "adzuna:5970531286",
+    "adzuna:5970562569",
+    "adzuna:5972370915",
+    "adzuna:5972408749",
+    "adzuna:5972595057",
+    "adzuna:5975254354",
+    "adzuna:5979238099",
+    "adzuna:5982300432",
+    "adzuna:5983333533",
+    "adzuna:5983734064",
+    "adzuna:5986177203",
+    "adzuna:5986479610",
+    "adzuna:5987233012",
+    "adzuna:5987239980",
+    "adzuna:5987462482",
+    "adzuna:5988869388",
+    "adzuna:5988869393",
+    "adzuna:5989783492",
+    "adzuna:5990723811",
+    "adzuna:5991319463",
+    "adzuna:5993356835",
+    "adzuna:5993508417",
+    "adzuna:5993596793",
+    "adzuna:5994548741",
+    "adzuna:5995666089",
+    "adzuna:5996252513",
+    "adzuna:5996767200",
+    "adzuna:5997996462",
+    "adzuna:6000804540",
+    "adzuna:6000805227",
+    "adzuna:6000805333",
+    "adzuna:6000814523",
+    "adzuna:6001429083",
+    "adzuna:6001461608"
+  ],
+  "employers": [
+    {
+      "label": "Eurofins GSC IT DC",
+      "ids": [
+        "adzuna:5969568911",
+        "adzuna:5988869388",
+        "adzuna:5988869393"
+      ],
+      "count": 3,
+      "denominator": 41,
+      "percent": 7.32,
+      "confidence": {
+        "tag": "Low",
+        "reason": "3 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Cisco",
+      "ids": [
+        "adzuna:6001461608",
+        "adzuna:6002218969"
+      ],
+      "count": 2,
+      "denominator": 41,
+      "percent": 4.88,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Euromonitor",
+      "ids": [
+        "adzuna:5986177203",
+        "adzuna:5993356835"
+      ],
+      "count": 2,
+      "denominator": 41,
+      "percent": 4.88,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Smiths Detection",
+      "ids": [
+        "adzuna:5983734064",
+        "adzuna:5996767200"
+      ],
+      "count": 2,
+      "denominator": 41,
+      "percent": 4.88,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Target",
+      "ids": [
+        "adzuna:5987462482",
+        "adzuna:6002220974"
+      ],
+      "count": 2,
+      "denominator": 41,
+      "percent": 4.88,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "3M",
+      "ids": [
+        "adzuna:5972595057"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "7-Eleven Global Solution Center – India",
+      "ids": [
+        "adzuna:5994548741"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Acme Services Private Limited",
+      "ids": [
+        "adzuna:5993596793"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Aditi Tech Consulting Private Limited",
+      "ids": [
+        "adzuna:5972408749"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "ascendion",
+      "ids": [
+        "adzuna:5987239980"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Danaher Corporation",
+      "ids": [
+        "adzuna:5995666089"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "eBay",
+      "ids": [
+        "adzuna:5970562569"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Epsilon",
+      "ids": [
+        "adzuna:5990723811"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Fam",
+      "ids": [
+        "adzuna:5964774530"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Future Standard",
+      "ids": [
+        "adzuna:6001429083"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Gururo",
+      "ids": [
+        "adzuna:5972370915"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "HyrHub",
+      "ids": [
+        "adzuna:5964494066"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "IBM",
+      "ids": [
+        "adzuna:5982300432"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "India’s first online school",
+      "ids": [
+        "adzuna:5989783492"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Insight Global",
+      "ids": [
+        "adzuna:6000804540"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "JPMorganChase",
+      "ids": [
+        "adzuna:5986479610"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Kyndryl",
+      "ids": [
+        "adzuna:6000805227"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Labcorp",
+      "ids": [
+        "adzuna:6000805333"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Lukka",
+      "ids": [
+        "adzuna:5975254354"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "MiQ",
+      "ids": [
+        "adzuna:5996252513"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Noora Health",
+      "ids": [
+        "adzuna:5970531286"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Paytm",
+      "ids": [
+        "adzuna:5991319463"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Sattva Consulting",
+      "ids": [
+        "adzuna:5993508417"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Scripbox",
+      "ids": [
+        "adzuna:5997996462"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Stanley Black and Decker",
+      "ids": [
+        "adzuna:6000814523"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Stripe",
+      "ids": [
+        "adzuna:5964782207"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Time Hack Consulting",
+      "ids": [
+        "adzuna:5987233012"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Wipro",
+      "ids": [
+        "adzuna:5983333533"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "WLEN WorldJobs LLP",
+      "ids": [
+        "adzuna:5967974292"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Zimmer Biomet",
+      "ids": [
+        "adzuna:5979238099"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 41, covering 1 named employers."
+      }
+    }
+  ],
+  "named_employers": 35,
+  "employer_concentration_pct": 7.32,
+  "compensation": {
+    "mean": null,
+    "median": null,
+    "p25": null,
+    "p75": null,
+    "explanation": "5 of 41 advertisements disclosed pay. Their pay periods could not be verified, so an annual salary benchmark is unavailable.",
+    "disclosure": {
+      "label": "Disclosed numeric pay",
+      "ids": [
+        "adzuna:5964494066",
+        "adzuna:5967974292",
+        "adzuna:5987233012",
+        "adzuna:5993596793",
+        "adzuna:5997996462"
+      ],
+      "count": 5,
+      "denominator": 41,
+      "percent": 12.2,
+      "confidence": {
+        "tag": "Low",
+        "reason": "5 usable of 41, covering 5 named employers."
+      }
+    },
+    "comparable": {
+      "label": "Comparable pay",
+      "ids": [],
+      "count": 0,
+      "denominator": 41,
+      "percent": 0.0,
+      "confidence": {
+        "tag": "Low",
+        "reason": "0 usable of 41, covering 0 named employers."
+      }
+    },
+    "observations": [
+      {
+        "display": "₹7,00,000 – ₹15,00,000",
+        "posting_id": "adzuna:5964494066",
+        "raw": "700000 – 1500000",
+        "status": "advertised",
+        "low": "700000",
+        "high": "1500000",
+        "currency": "INR",
+        "period": "unknown",
+        "basis": "full_time / unknown contract",
+        "source": "structured",
+        "reason": "Pay period not verified"
+      },
+      {
+        "display": "₹6,00,000",
+        "posting_id": "adzuna:5967974292",
+        "raw": "600000 – 600000",
+        "status": "advertised",
+        "low": "600000",
+        "high": "600000",
+        "currency": "INR",
+        "period": "unknown",
+        "basis": "full_time / unknown contract",
+        "source": "structured",
+        "reason": "Pay period not verified"
+      },
+      {
+        "display": "₹12,00,000 – ₹20,00,000",
+        "posting_id": "adzuna:5987233012",
+        "raw": "1200000 – 2000000",
+        "status": "advertised",
+        "low": "1200000",
+        "high": "2000000",
+        "currency": "INR",
+        "period": "unknown",
+        "basis": "full_time / permanent",
+        "source": "structured",
+        "reason": "Pay period not verified"
+      },
+      {
+        "display": "₹19,00,000 – ₹20,00,000",
+        "posting_id": "adzuna:5993596793",
+        "raw": "1900000 – 2000000",
+        "status": "advertised",
+        "low": "1900000",
+        "high": "2000000",
+        "currency": "INR",
+        "period": "unknown",
+        "basis": "unknown hours / unknown contract",
+        "source": "structured",
+        "reason": "Pay period not verified"
+      },
+      {
+        "display": "₹11,00,000 – ₹18,00,000",
+        "posting_id": "adzuna:5997996462",
+        "raw": "1100000 – 1800000",
+        "status": "advertised",
+        "low": "1100000",
+        "high": "1800000",
+        "currency": "INR",
+        "period": "unknown",
+        "basis": "full_time / unknown contract",
+        "source": "structured",
+        "reason": "Pay period not verified"
+      }
+    ],
+    "midpoints": {},
+    "currency": "",
+    "period": "unknown",
+    "basis": "",
+    "minimum": null,
+    "maximum": null,
+    "unknown_period_ids": [
+      "adzuna:5964494066",
+      "adzuna:5967974292",
+      "adzuna:5987233012",
+      "adzuna:5993596793",
+      "adzuna:5997996462"
+    ],
+    "outlier_ids": []
+  },
+  "skills": [
+    {
+      "label": "Business Intelligence",
+      "ids": [
+        "adzuna:5982300432",
+        "adzuna:5988869388",
+        "adzuna:5988869393",
+        "adzuna:6001461608",
+        "adzuna:6002218969",
+        "adzuna:6002220974"
+      ],
+      "count": 6,
+      "denominator": 41,
+      "percent": 14.63,
+      "confidence": {
+        "tag": "High",
+        "reason": "41 usable of 50, covering 4 named employers."
+      },
+      "kind": "professional",
+      "examples": {
+        "adzuna:5982300432": {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "dia activation, partner reporting, Business Intelligence, and client analytics. The analyst",
+          "demand": "mentioned"
+        },
+        "adzuna:5988869388": {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "rs Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and I",
+          "demand": "mentioned"
+        },
+        "adzuna:5988869393": {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "rs Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and I",
+          "demand": "mentioned"
+        },
+        "adzuna:6001461608": {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "et the Team The Global Process and Business Intelligence group is a core component of the P",
+          "demand": "mentioned"
+        },
+        "adzuna:6002218969": {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "et the Team The Global Process and Business Intelligence group is a core component of the P",
+          "demand": "mentioned"
+        },
+        "adzuna:6002220974": {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "environment focused on leveraging business intelligence and advanced analytics to solve re",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 4,
+      "title_only_count": 0
+    },
+    {
+      "label": "Data Analytics",
+      "ids": [
+        "adzuna:5986177203",
+        "adzuna:5988869388",
+        "adzuna:5988869393",
+        "adzuna:5993356835",
+        "adzuna:6000805227",
+        "adzuna:6002220974"
+      ],
+      "count": 6,
+      "denominator": 41,
+      "percent": 14.63,
+      "confidence": {
+        "tag": "High",
+        "reason": "41 usable of 50, covering 4 named employers."
+      },
+      "kind": "professional",
+      "examples": {
+        "adzuna:5986177203": {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "r International leads the world in data analytics and research into markets, industr",
+          "demand": "mentioned"
+        },
+        "adzuna:5988869388": {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "rience: 7–10 Years Core Expertise: Data Analytics, Business Intelligence, AI, Applic",
+          "demand": "mentioned"
+        },
+        "adzuna:5988869393": {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "rience: 7–10 Years Core Expertise: Data Analytics, Business Intelligence, AI, Applic",
+          "demand": "mentioned"
+        },
+        "adzuna:5993356835": {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "r International leads the world in data analytics and research into markets, industr",
+          "demand": "mentioned"
+        },
+        "adzuna:6000805227": {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "se in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves",
+          "demand": "mentioned"
+        },
+        "adzuna:6002220974": {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "About the Role Join the Data Analytics (DA) team at TII across domains su",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 4,
+      "title_only_count": 0
+    },
+    {
+      "label": "SQL",
+      "ids": [
+        "adzuna:5983734064",
+        "adzuna:5993596793",
+        "adzuna:5996767200",
+        "adzuna:6000805227"
+      ],
+      "count": 4,
+      "denominator": 41,
+      "percent": 9.76,
+      "confidence": {
+        "tag": "Medium",
+        "reason": "4 supporting ads from 3 named employers. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5983734064": {
+          "name": "SQL",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "fresh as per required frequencies. SQL & Data Handling Write and optimize",
+          "demand": "mentioned"
+        },
+        "adzuna:5993596793": {
+          "name": "SQL",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "or data pipelines using Python and SQL. Perform ETL/ELT operations, inclu",
+          "demand": "mentioned"
+        },
+        "adzuna:5996767200": {
+          "name": "SQL",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "ng. The role requires expertise in SQL, Power BI, data modelling,analytic",
+          "demand": "mentioned"
+        },
+        "adzuna:6000805227": {
+          "name": "SQL",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "nerating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 3,
+      "title_only_count": 0
+    },
+    {
+      "label": "AI",
+      "ids": [
+        "adzuna:5987239980",
+        "adzuna:5988869388",
+        "adzuna:5988869393"
+      ],
+      "count": 3,
+      "denominator": 41,
+      "percent": 7.32,
+      "confidence": {
+        "tag": "Medium",
+        "reason": "3 supporting ads from 2 named employers. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5987239980": {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Ascendion Ascendion is a leader in AI-Native platform driven software en",
+          "demand": "mentioned"
+        },
+        "adzuna:5988869388": {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Job Description Data, Analytics, AI & Digital Solutions Specialist Exp",
+          "demand": "mentioned"
+        },
+        "adzuna:5988869393": {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Job Description Data, Analytics, AI & Digital Solutions Specialist Exp",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 2,
+      "title_only_count": 0
+    },
+    {
+      "label": "Data Analysis",
+      "ids": [
+        "adzuna:5964494066",
+        "adzuna:5975254354"
+      ],
+      "count": 2,
+      "denominator": 41,
+      "percent": 4.88,
+      "confidence": {
+        "tag": "Medium",
+        "reason": "2 supporting ads from 2 named employers. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "professional",
+      "examples": {
+        "adzuna:5964494066": {
+          "name": "Data Analysis",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "–8 years of experience in Clinical Data Analysis, Clinical/R&D Analytics, Data Anal",
+          "demand": "mentioned"
+        },
+        "adzuna:5975254354": {
+          "name": "Data Analysis",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "will combine blockchain research, data analysis, Data Science and automation to tr",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 2,
+      "title_only_count": 0
+    },
+    {
+      "label": "Python",
+      "ids": [
+        "adzuna:5993596793",
+        "adzuna:6000805227"
+      ],
+      "count": 2,
+      "denominator": 41,
+      "percent": 4.88,
+      "confidence": {
+        "tag": "Medium",
+        "reason": "2 supporting ads from 2 named employers. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5993596793": {
+          "name": "Python",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": ", and monitor data pipelines using Python and SQL. Perform ETL/ELT operation",
+          "demand": "mentioned"
+        },
+        "adzuna:6000805227": {
+          "name": "Python",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "onable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based dat",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 2,
+      "title_only_count": 0
+    },
+    {
+      "label": "Power BI",
+      "ids": [
+        "adzuna:5983734064",
+        "adzuna:5996767200"
+      ],
+      "count": 2,
+      "denominator": 41,
+      "percent": 4.88,
+      "confidence": {
+        "tag": "Medium",
+        "reason": "2 supporting ads from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:5983734064": {
+          "name": "Power BI",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "Job Description Duties: Power BI Development Develop interactive, u",
+          "demand": "mentioned"
+        },
+        "adzuna:5996767200": {
+          "name": "Power BI",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "he role requires expertise in SQL, Power BI, data modelling,analytics, and dat",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Advanced Analytics",
+      "ids": [
+        "adzuna:6002220974"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:6002220974": {
+          "name": "Advanced Analytics",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "intelligence and advanced analytics to solve real-world problems",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Automotive Practice",
+      "ids": [
+        "adzuna:5990723811"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "professional",
+      "examples": {
+        "adzuna:5990723811": {
+          "name": "Automotive Practice",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "The Automotive Practice at Epsilon is a rapidly growing team",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Azure",
+      "ids": [
+        "adzuna:5967974292"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:5967974292": {
+          "name": "Azure",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "usiness Analyst with experience in Azure cloud technologies. In this role,",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Clinical Data Analysis",
+      "ids": [
+        "adzuna:5964494066"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5964494066": {
+          "name": "Clinical Data Analysis",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "experience in Clinical Data Analysis, Clinical/R&D Analytics",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Credit Risk",
+      "ids": [
+        "adzuna:6000805227"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "professional",
+      "examples": {
+        "adzuna:6000805227": {
+          "name": "Credit Risk",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "Credit Risk",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "DAX",
+      "ids": [
+        "adzuna:5983734064"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5983734064": {
+          "name": "DAX",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Build effective data models using DAX and Power Query",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Data Modelling",
+      "ids": [
+        "adzuna:5996767200"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5996767200": {
+          "name": "Data Modelling",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "data modelling",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Data Science",
+      "ids": [
+        "adzuna:5975254354"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5975254354": {
+          "name": "Data Science",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "blockchain research, data analysis, Data Science and automation",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Data-Led Decision-Making",
+      "ids": [
+        "adzuna:5987462482"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "professional",
+      "examples": {
+        "adzuna:5987462482": {
+          "name": "Data-Led Decision-Making",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "We bring together deep guest understanding, brand stewardship, and data-led decision-making",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Databricks",
+      "ids": [
+        "adzuna:5972408749"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:5972408749": {
+          "name": "Databricks",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "SAP to Databricks.",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "ETL/ELT operations",
+      "ids": [
+        "adzuna:5993596793"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5993596793": {
+          "name": "ETL/ELT operations",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Perform ETL/ELT operations",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Mining data",
+      "ids": [
+        "adzuna:5972370915"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5972370915": {
+          "name": "Mining data",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Mining data from different sources.",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Power Query",
+      "ids": [
+        "adzuna:5983734064"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:5983734064": {
+          "name": "Power Query",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "ffective data models using DAX and Power Query Maintain version control and docum",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Private Equity",
+      "ids": [
+        "adzuna:6001429083"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:6001429083": {
+          "name": "Private Equity",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "private equity, private credit and real estate",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Procurement",
+      "ids": [
+        "adzuna:6000814523"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:6000814523": {
+          "name": "Procurement",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "internal procurement strategies",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "PySpark",
+      "ids": [
+        "adzuna:6000805227"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:6000805227": {
+          "name": "PySpark",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "PySpark",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Risk Analytics",
+      "ids": [
+        "adzuna:6000805227"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "professional",
+      "examples": {
+        "adzuna:6000805227": {
+          "name": "Risk Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "Risk Analytics",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "SAP",
+      "ids": [
+        "adzuna:5972408749"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:5972408749": {
+          "name": "SAP",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "migration of Data Quality (DQ) rules from SAP to Databricks.",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "SAS",
+      "ids": [
+        "adzuna:6000805227"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:6000805227": {
+          "name": "SAS",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "SAS",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Software Engineering",
+      "ids": [
+        "adzuna:5987239980"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5987239980": {
+          "name": "Software Engineering",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI-Native platform driven software engineering company",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Supply Chain",
+      "ids": [
+        "adzuna:6000814523"
+      ],
+      "count": 1,
+      "denominator": 41,
+      "percent": 2.44,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 41 checked against source text, 41 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:6000814523": {
+          "name": "Supply Chain",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "programs across the supply chain",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    }
+  ],
+  "recommendations": {
+    "title": {
+      "value": "Data Analyst",
+      "ids": [
+        "adzuna:5964774530",
+        "adzuna:5969568911",
+        "adzuna:5972370915",
+        "adzuna:5972408749",
+        "adzuna:5979238099",
+        "adzuna:5982300432",
+        "adzuna:5983734064",
+        "adzuna:5987239980",
+        "adzuna:5989783492",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:6000805227",
+        "adzuna:6001461608",
+        "adzuna:6002218969",
+        "adzuna:6002220974"
+      ],
+      "confidence": {
+        "tag": "Low",
+        "reason": "15 usable of 41, covering 14 named employers."
+      }
+    },
+    "salary_band": {
+      "value": "Insufficient comparable pay",
+      "ids": [],
+      "confidence": {
+        "tag": "Low",
+        "reason": "0 usable of 41, covering 0 named employers."
+      }
+    },
+    "skills": [
+      {
+        "value": "Business Intelligence",
+        "ids": [
+          "adzuna:5982300432",
+          "adzuna:5988869388",
+          "adzuna:5988869393",
+          "adzuna:6001461608",
+          "adzuna:6002218969",
+          "adzuna:6002220974"
+        ],
+        "confidence": {
+          "tag": "High",
+          "reason": "41 usable of 50, covering 4 named employers."
+        }
+      },
+      {
+        "value": "Data Analytics",
+        "ids": [
+          "adzuna:5986177203",
+          "adzuna:5988869388",
+          "adzuna:5988869393",
+          "adzuna:5993356835",
+          "adzuna:6000805227",
+          "adzuna:6002220974"
+        ],
+        "confidence": {
+          "tag": "High",
+          "reason": "41 usable of 50, covering 4 named employers."
+        }
+      },
+      {
+        "value": "SQL",
+        "ids": [
+          "adzuna:5983734064",
+          "adzuna:5993596793",
+          "adzuna:5996767200",
+          "adzuna:6000805227"
+        ],
+        "confidence": {
+          "tag": "Medium",
+          "reason": "4 supporting ads from 3 named employers. 41 checked against source text, 41 assessed by the model."
+        }
+      },
+      {
+        "value": "AI",
+        "ids": [
+          "adzuna:5987239980",
+          "adzuna:5988869388",
+          "adzuna:5988869393"
+        ],
+        "confidence": {
+          "tag": "Medium",
+          "reason": "3 supporting ads from 2 named employers. 41 checked against source text, 41 assessed by the model."
+        }
+      },
+      {
+        "value": "Data Analysis",
+        "ids": [
+          "adzuna:5964494066",
+          "adzuna:5975254354"
+        ],
+        "confidence": {
+          "tag": "Medium",
+          "reason": "2 supporting ads from 2 named employers. 41 checked against source text, 41 assessed by the model."
+        }
+      }
+    ],
+    "next_steps": [
+      "Use “Data Analyst” as the working title.",
+      "Collect comparable advertised base pay before setting a band.",
+      "Lead the description with Business Intelligence, Data Analytics, SQL, AI, Data Analysis."
+    ]
+  },
+  "outlook": {
+    "category": "Hard to fill",
+    "reason": "35 named employers and 14 recent ads among 39 dated ads indicate higher advertising pressure.",
+    "confidence": {
+      "tag": "Medium",
+      "reason": "41 usable of 50, covering 35 named employers. Incomplete search or concentrated evidence limits inference."
+    },
+    "provisional": false
+  },
+  "market_confidence": {
+    "tag": "Medium",
+    "reason": "41 usable of 50, covering 35 named employers. Incomplete search or concentrated evidence limits inference."
+  },
+  "postings": {
+    "adzuna:5969568911": {
+      "id": "adzuna:5969568911",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Eurofins GSC IT DC",
+      "description": "Job Description About Eurofins IT Solutions India Pvt Ltd Eurofins IT Solutions India Pvt Ltd (A CMMI Level 3 Company) is a 100% full owned subsidiary of Eurofins. This young captive centre located in Bangalore was established in 2012 to be the largest IT Solutions group within Eurofins to cater to all the internal IT business needs. The primary focus of the IT Solutions group is to develop the next generation LIMS (Lab Information Management System), customer portals, e-commerce solutions, ERP...",
+      "url": "https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-18T06:48:50Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5983734064": {
+      "id": "adzuna:5983734064",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Smiths Detection",
+      "description": "Job Description Duties: Power BI Development Develop interactive, user-friendly dashboards and reports in Power BI Build effective data models using DAX and Power Query Maintain version control and documentation of dashboards Maintain / Troubleshoot existing Power BI reports/dashboards and making necessary arrangements for data refresh as per required frequencies. SQL & Data Handling Write and optimize SQL queries for data extraction, transformation, and validation Perform data validation and q...",
+      "url": "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-01T07:05:49Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5989783492": {
+      "id": "adzuna:5989783492",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "India’s first online school",
+      "description": "Job Title: Data Analyst Location: Onsite - Bengaluru, Karnataka Employment Type: Full-Time Experience: 2-4 years in a data analyst role About Us 21K School is an India-born, globally oriented online school delivering personalised and technology-enabled education to 7,500 students across 70 countries. We believe quality education should not be constrained by geography. Our model brings together academic excellence, innovative technology, and strong parent engagement to create a flexible, learner...",
+      "url": "https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-04T22:07:50Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5987239980": {
+      "id": "adzuna:5987239980",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "ascendion",
+      "description": "About Ascendion Ascendion is a leader in AI-Native platform driven software engineering company that underwrites outcomes, helping businesses innovate faster, smarter, and with greater impact. We partner with Global 2000 clients across North America, UK, Europe, and APAC to solve complex challenges in data, experience design, software product engineering, and workforce transformation. Powered by expert engineers, thousands of AI agents, and our Engineering to the Power of AITM (EngineeringAI) me...",
+      "url": "https://www.adzuna.in/details/5987239980?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-03T09:43:44Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5972370915": {
+      "id": "adzuna:5972370915",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Gururo",
+      "description": "Job Responsibilities: Determining organizational goals. Mining data from different sources. Managing master data by creating, updating, cleaning, and trimming data. Grant technical expertise on cleaning, trimming, and storage of data. Analyze and interpret results. Identify trends, correlations, and patterns in complicated data. Present findings and concise data reports which include management of data sources, security, and metadata. Design relational databases and data systems. Work with high...",
+      "url": "https://www.adzuna.in/details/5972370915?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-20T09:33:51Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5982300432": {
+      "id": "adzuna:5982300432",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "IBM",
+      "description": "Introduction Retail Media Data Operations Analyst: The Retail Media Data Operations Analyst is responsible for transforming fragmented reporting from retail media networks, third-party media partners, retailers, and measurement providers into standardized, validated, analysis-ready datasets. This role serves as the operational bridge between media activation, partner reporting, Business Intelligence, and client analytics. The analyst will manage the data preparation lifecycle from reporting int...",
+      "url": "https://www.adzuna.in/details/5982300432?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-29T09:41:51Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5964774530": {
+      "id": "adzuna:5964774530",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Fam",
+      "description": "About Fam (previously FamPay) Fam is India’s first payments app for everyone above 11. FamApp helps make online and offline payments through UPI and FamCard. We are on a mission to raise a new, financially aware generation, and drive 250 million young users in India to kickstart their financial journey super early in their life. We’re reimagining how the next generation experiences fintech—going beyond payments to build a lifestyle brand that blends money, identity, and everyday experiences int...",
+      "url": "https://www.adzuna.in/details/5964774530?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-13T22:20:16Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6000805227": {
+      "id": "adzuna:6000805227",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Kyndryl",
+      "description": "Your role We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves analyzing large datasets, developing risk controls, supporting regulatory reporting, automating workflows, and generating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms. What will you do * Participate in functional requirements analysis and provide precise knowledge on data modeling. * Explore data sources, comp...",
+      "url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-12T12:46:17Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6002220974": {
+      "id": "adzuna:6002220974",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Target",
+      "description": "About the Role Join the Data Analytics (DA) team at TII across domains such as Marketing and Digital, Merchandising, Supply Chain and Logistics, Store Operations, Finance and more . Here you'll collaborate with business leaders to turn data into insights that drive strategic decisions. You'll be part of a fast-moving, high-impact environment focused on leveraging business intelligence and advanced analytics to solve real-world problems. This role combines technical expertise with business under...",
+      "url": "https://www.adzuna.in/details/6002220974?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-13T12:48:43Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6001461608": {
+      "id": "adzuna:6001461608",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Cisco",
+      "description": "The application window is expected to close on: 12/16/2026&xa;&xa;Job posting may be removed earlier if the position is filled or if a sufficient number of applications are received.&xa; Job posting may be removed earlier if the position is filled or if a sufficient number of applications are received. Meet the Team The Global Process and Business Intelligence group is a core component of the Product Operations Central team, providing a centralized hub of multi-disciplinary expertise that stren...",
+      "url": "https://www.adzuna.in/details/6001461608?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-12T22:34:04Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6002218969": {
+      "id": "adzuna:6002218969",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Cisco",
+      "description": "The application window is expected to close on: 12/16/2026 Job posting may be removed earlier if the position is filled or if a sufficient number of applications are received. _Job posting may be removed earlier if the position is filled or if a sufficient number of applications are received._ Meet the Team The Global Process and Business Intelligence group is a core component of the Product Operations Central team, providing a centralized hub of multi-disciplinary expertise that strengthens th...",
+      "url": "https://www.adzuna.in/details/6002218969?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-13T12:45:28Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5972408749": {
+      "id": "adzuna:5972408749",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Aditi Tech Consulting Private Limited",
+      "description": "Summary: This position involves the identification, validation, and migration of Data Quality (DQ) rules from SAP to Databricks. The role requires a strong understanding of SAP data structures and Databricks platforms to ensure data quality and integrity throughout the migration process. Job Responsibilities: Data Discovery: Identify SAP tables and fields used for existing DQ rules and reports, and locate the corresponding data in Databricks. Data Validation: Validate data across all layers (br...",
+      "url": "https://www.adzuna.in/details/5972408749?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-20T09:41:04Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5979238099": {
+      "id": "adzuna:5979238099",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Zimmer Biomet",
+      "description": "At Zimmer Biomet, we believe in pushing the boundaries of innovation and driving our mission forward. As a global medical technology leader for nearly 100 years, a patient's mobility is enhanced by a Zimmer Biomet product or technology every 8 seconds. As a Zimmer Biomet team member, you will share in our commitment to providing mobility and renewed life to people around the world. To support our talent team, we focus on development opportunities, robust employee resource groups (ERGs), a flexi...",
+      "url": "https://www.adzuna.in/details/5979238099?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-26T12:42:37Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5995666089": {
+      "id": "adzuna:5995666089",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Danaher Corporation",
+      "description": "Bring more to life. Are you ready to accelerate your potential and make a real difference within life sciences, diagnostics and biotechnology? At Cytiva, one of Danaher's (https://danaher.com/our-businesses) 15 operating companies, our work saves lives-and we're all united by a shared commitment to innovate for tangible impact. You'll thrive in a culture of belonging where you and your unique viewpoint matter. And by harnessing Danaher's system of continuous improvement, you help turn ideas int...",
+      "url": "https://www.adzuna.in/details/5995666089?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-09T12:44:10Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6000804540": {
+      "id": "adzuna:6000804540",
+      "provider": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Insight Global",
+      "description": "Job Description Skills and Requirements We are a company committed to creating diverse and inclusive environments where people can bring their full, authentic selves to work every day. We are an equal employment opportunity/affirmative action employer that believes everyone matters. Qualified candidates will receive consideration for employment without regard to race, color, ethnicity, religion, sex (including pregnancy), sexual orientation, gender identity and expression, marital status, natio...",
+      "url": "https://www.adzuna.in/details/6000804540?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-12T12:46:12Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5996767200": {
+      "id": "adzuna:5996767200",
+      "provider": "adzuna",
+      "title": "Senior Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Smiths Detection",
+      "description": "Job Description Job Purpose: The Senior Data Analyst is responsible for transforming complex data into actionable business insights, developing scalable reporting solutions, ensuring data quality, and partnering with stakeholders to drive data-driven decision-making. The role requires expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts. Duties: Power BI & Reporting Design, develop, and maintain enterprise-scale Power BI dashboards and reporting solutions. Develop...",
+      "url": "https://www.adzuna.in/details/5996767200?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-10T07:20:23Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5987233012": {
+      "id": "adzuna:5987233012",
+      "provider": "adzuna",
+      "title": "Sr. Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Time Hack Consulting",
+      "description": "Key responsibilities • Own the Expected Credit Loss (ECL) computation and reporting process under Ind AS 109 including staging, PD, LGD and EAD inputs, and monthly / quarterly provisioning numbers. • Prepare ECL and portfolio reports for Finance, Risk, Auditors and Management; support statutory audits and regulatory reviews with clear documentation. • Track portfolio health across products – vintage curves, roll rates, delinquency buckets, collections efficiency and early warning signals. • Bui...",
+      "url": "https://www.adzuna.in/details/5987233012?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-03T09:40:21Z",
+      "employment": "full_time",
+      "contract": "permanent",
+      "arrangement": "",
+      "salary_min": "1200000",
+      "salary_max": "2000000",
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5988869393": {
+      "id": "adzuna:5988869393",
+      "provider": "adzuna",
+      "title": "Senior Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Eurofins GSC IT DC",
+      "description": "Job Description Data, Analytics, AI & Digital Solutions Specialist Experience: 7–10 Years Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation Role Overview We are looking for a technology-driven professional with strong expertise in Data Analytics, Artificial Intelligence and Digital Solutions to support business functions and leadership in developing data-driven solutions, intelligent applications and actionable business insights. The i...",
+      "url": "https://www.adzuna.in/details/5988869393?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-04T07:24:41Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5996252513": {
+      "id": "adzuna:5996252513",
+      "provider": "adzuna",
+      "title": "Data Analyst II",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "MiQ",
+      "description": "Job Description Role: Data Analyst II - PDS Location: Bengaluru What you’ll do We’re MiQ, a global programmatic media partner for marketers and agencies. Our people are at the heart of everything we do, so you will be too. No matter the role or the location, we’re all united in the vision to lead the programmatic industry and make it better. As a Data Analyst II in our data science department, you’ll have the chance to: ● Be a part of execution of Data science projects and a key player in promo...",
+      "url": "https://www.adzuna.in/details/5996252513?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-09T22:13:58Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5997996462": {
+      "id": "adzuna:5997996462",
+      "provider": "adzuna",
+      "title": "Senior Data Analyst",
+      "location": "Richmond Town, Bangalore",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore",
+        "Richmond Town"
+      ],
+      "country": "in",
+      "employer": "Scripbox",
+      "description": "Senior Data Analyst Job Title: Senior Data Analyst Experience Required: 5 to 8 years Location: Bangalore Job Type: Full-time We are seeking a highly skilled and detail-oriented Senior Data Analyst with 5-8 years of experience to join our team in Bangalore. This full-time role is crucial for our data-driven decision-making processes, where you will be instrumental in developing data pipelines, building insightful dashboards, and delivering actionable insights. You will also contribute to the dev...",
+      "url": "https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-10T20:50:04Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": "1100000",
+      "salary_max": "1800000",
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5991319463": {
+      "id": "adzuna:5991319463",
+      "provider": "adzuna",
+      "title": "Data Analyst- Finance",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Paytm",
+      "description": "About Paytm Paytm is India's leading mobile payments and financial services distribution company. As a pioneer of the mobile QR payments revolution in India, Paytm builds technologies that help small businesses with payments and commerce. Our mission is to serve half a billion Indians and bring them into the mainstream economy through technology. About the Role We are looking for a Data Analyst with prior experience in a Finance team to analyze financial data, track payments performance, and au...",
+      "url": "https://www.adzuna.in/details/5991319463?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T22:11:21Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5986177203": {
+      "id": "adzuna:5986177203",
+      "provider": "adzuna",
+      "title": "(Senior) Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Euromonitor",
+      "description": "About Euromonitor Euromonitor International leads the world in data analytics and research into markets, industries, economies and consumers. We provide truly global insight and data on thousands of products and services; we are the first destination for organisations seeking growth. With our guidance, our clients can make bold, strategic decisions with confidence. Overview of the role The Analytics team is currently looking for a data analyst and programmer to work on improving Analytics proce...",
+      "url": "https://www.adzuna.in/details/5986177203?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-02T18:18:10Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5970531286": {
+      "id": "adzuna:5970531286",
+      "provider": "adzuna",
+      "title": "Senior Data Analyst",
+      "location": "Indiranagar, Bangalore",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore",
+        "Indiranagar"
+      ],
+      "country": "in",
+      "employer": "Noora Health",
+      "description": "WHO WE ARE Noora Health India Private Limited is a key partner in Noora Health’s mission is to improve outcomes and strengthen health systems by equipping family caregivers with the skills they need to care for their loved ones. They develop content, technology platforms, new products, and strengthen other operational functions that support the scale and impact of Noora Health’s programs. Founded in 2014, Noora Health turns hospital hallways and waiting rooms into classrooms by tapping into the...",
+      "url": "https://www.adzuna.in/details/5970531286?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-18T22:11:44Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5994548741": {
+      "id": "adzuna:5994548741",
+      "provider": "adzuna",
+      "title": "Senior Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "7-Eleven Global Solution Center – India",
+      "description": "Role Description Why Join 7-Eleven Global Solution Center? When you join us, you'll embrace ownership as teams within specific product areas take responsibility for end-to-end solution delivery, supporting local teams and integrating new digital assets. Challenge yourself by contributing to products deployed across our extensive network of convenience stores, processing over a billion transactions annually. Build solutions for scale, addressing the diverse needs of our 84,000 stores in 19 count...",
+      "url": "https://www.adzuna.in/details/5994548741?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-08T18:22:15Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5973111570": {
+      "id": "adzuna:5973111570",
+      "provider": "adzuna",
+      "title": "AI Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Rockwell Automation",
+      "description": "Rockwell Automation is a global technology leader focused on helping the world’s manufacturers be more productive, sustainable, and agile. With more than 28,000 employees who make the world better every day, we know we have something special. Behind our customers - amazing companies that help feed the world, provide life-saving medicine on a global scale, and focus on clean water and green mobility - our people are energized problem solvers that take pride in how the work we do changes the worl...",
+      "url": "https://www.adzuna.in/details/5973111570?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-20T22:34:58Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5990723811": {
+      "id": "adzuna:5990723811",
+      "provider": "adzuna",
+      "title": "Senior Data Analyst",
+      "location": "Ramakrishna Hegde Nagar, Bangalore",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore",
+        "Ramakrishna Hegde Nagar"
+      ],
+      "country": "in",
+      "employer": "Epsilon",
+      "description": "Overview About Business Unit: The Automotive Practice at Epsilon is a rapidly growing team, driving growth for major players in the automotive industry - from Original Equipment Manufacturers (OEMs) to dealerships across North America. Part of a 1,600-member multinational team, the practice provides the automotive world's largest service reminder platform, alongside agency services and digital media solutions. A leader in the automotive space, the team supports over 50% of auto dealerships in N...",
+      "url": "https://www.adzuna.in/details/5990723811?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T12:41:12Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5987462482": {
+      "id": "adzuna:5987462482",
+      "provider": "adzuna",
+      "title": "Senior Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Target",
+      "description": "About us Target is an iconic brand, a Fortune 50 company and one of America's leading retailers. Fueling the continued success of one of the world's most beloved and recognized brands is a distinctly capable, creative, and innovative Marketing organization. Target Marketing is known for inspiring and surprising guests, and for connecting them to the products and experiences they expect and deserve. We bring together deep guest understanding, brand stewardship, and data-led decision-making to de...",
+      "url": "https://www.adzuna.in/details/5987462482?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-03T12:43:48Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5964494066": {
+      "id": "adzuna:5964494066",
+      "provider": "adzuna",
+      "title": "Clinical Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "HyrHub",
+      "description": "Required Qualifications & Skills • Bachelor's or Master's degree in Life Sciences, Pharmacy, Biotechnology, Clinical Research, Statistics, Data Science, Computer Science, Engineering, Business or a related field. • 5–8 years of experience in Clinical Data Analysis, Clinical/R&D Analytics, Data Analysis, Business Analysis, or related roles. • Proven experience working with Biopharma / Pharmaceutical / Life Sciences clients. • Strong understanding of Clinical/R&D processes, systems, and data. • E...",
+      "url": "https://www.adzuna.in/details/5964494066?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-13T18:33:17Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": "700000",
+      "salary_max": "1500000",
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5983333533": {
+      "id": "adzuna:5983333533",
+      "provider": "adzuna",
+      "title": "DATA ANALYST L3",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Wipro",
+      "description": "Job description: Job Description Role Purpose The purpose of this role is to interpret data and turn into information (reports, dashboards, interactive visualizations etc) which can offer ways to improve a business, thus affecting business decisions. ͏ Do 1. Managing the technical scope of the project in line with the requirements at all stages a. Gather information from various sources (data warehouses, database, data integration and modelling) and interpret patterns and trends b. Develop reco...",
+      "url": "https://www.adzuna.in/details/5983333533?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-30T18:17:20Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6000814523": {
+      "id": "adzuna:6000814523",
+      "provider": "adzuna",
+      "title": "Sr. Data Analyst",
+      "location": "Koramangala, Bangalore",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore",
+        "Koramangala"
+      ],
+      "country": "in",
+      "employer": "Stanley Black and Decker",
+      "description": "Pune, Pune District, Maharashtra, India Koramangala, Bengaluru South, Bangalore Urban District, Karnataka, India Full time REQ-1000053778 POSITION SUMMARY The Directed Buy Sr Analyst leads and executes directed buy programs across the supply chain, ensuring alignment between OEM/brand requirements, supplier capabilities, and internal procurement strategies. This role is the primary liaison between commodity teams, engineering, operations, and external suppliers - driving cost, quality, and deli...",
+      "url": "https://www.adzuna.in/details/6000814523?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-12T12:47:34Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6000805333": {
+      "id": "adzuna:6000805333",
+      "provider": "adzuna",
+      "title": "Clinical Data Analyst II",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Labcorp",
+      "description": "Labcorp is seeking a Clinical Data Analyst II to join our team at Yeshwantpur in Bengaluru, Karnataka Work Schedule Rotational Shift PM: 02:00 PM - 11:00 PM Night: 06:00PM - 03:00 AM The Clinical Data Analyst II is responsible for managing the end-to-end resolution of data discrepancies between clients (Sponsors, CROs, and Investigators) and Labcorp databases. This role partners closely with clients to understand their data management needs, develop and implement study-specific data cleaning st...",
+      "url": "https://www.adzuna.in/details/6000805333?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-12T12:46:18Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5975254354": {
+      "id": "adzuna:5975254354",
+      "provider": "adzuna",
+      "title": "Blockchain Reference Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Lukka",
+      "description": "Why This Role? At Lukka, accurate and comprehensive data is fundamental to making the digital asset ecosystem more transparent, reliable and accountable. As a Blockchain Reference Data Analyst, you will help build and maintain the structured reference data that enables Lukka's products to identify, classify, connect and interpret blockchain networks, digital assets, tokens, protocols and entities. You will combine blockchain research, data analysis, Data Science and automation to transform info...",
+      "url": "https://www.adzuna.in/details/5975254354?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-22T22:25:15Z",
+      "employment": "",
+      "contract": "contract",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5964782207": {
+      "id": "adzuna:5964782207",
+      "provider": "adzuna",
+      "title": "Finance and Strategy Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Stripe",
+      "description": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important ...",
+      "url": "https://www.adzuna.in/details/5964782207?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-13T22:28:07Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5988869388": {
+      "id": "adzuna:5988869388",
+      "provider": "adzuna",
+      "title": "BI/Data Analyst - Power Platform",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Eurofins GSC IT DC",
+      "description": "Job Description Data, Analytics, AI & Digital Solutions Specialist Experience: 7–10 Years Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation Role Overview We are looking for a technology-driven professional with strong expertise in Data Analytics, Artificial Intelligence and Digital Solutions to support business functions and leadership in developing data-driven solutions, intelligent applications and actionable business insights. The i...",
+      "url": "https://www.adzuna.in/details/5988869388?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-04T07:24:41Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5993508417": {
+      "id": "adzuna:5993508417",
+      "provider": "adzuna",
+      "title": "Data Analyst-IDI-CSR COE",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Sattva Consulting",
+      "description": "Position: Data Analyst - IDI Location: Bengaluru About Sattva We Partner to deliver social impact at scale Sattva Consulting is a global impact consulting firm from India. Since 2009 we have been engaging with communities, business and government to achieve societal impact at scale. We believe that Civil society, Business and Government all have a critical role to play in building an equitable and sustainable world, and we actively partner with all stakeholders to enable impact through our advi...",
+      "url": "https://www.adzuna.in/details/5993508417?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-07T22:08:56Z",
+      "employment": "",
+      "contract": "contract",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6001429083": {
+      "id": "adzuna:6001429083",
+      "provider": "adzuna",
+      "title": "Senior Analyst/Associate - Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Future Standard",
+      "description": "About Future Standard Future Standard (formerly FS Investments) is an alternative asset manager dedicated to delivering attractive returns across private equity, private credit and real estate. Following its 2023 acquisition of Portfolio Advisors, FS now manages over $86 billion for both institutional and wealth management clients around the world, drawing on 30 years of experience and operating across nine global offices. The firm’s investment professionals manage a wide range of differentiate...",
+      "url": "https://www.adzuna.in/details/6001429083?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-12T22:10:19Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5967974292": {
+      "id": "adzuna:5967974292",
+      "provider": "adzuna",
+      "title": "Business Analyst Data Analyst JobID JC0015828",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "WLEN WorldJobs LLP",
+      "description": "Job location : Bangalore Job Type: Full-Time Job Description: We are looking for a Technical Business Analyst with experience in Azure cloud technologies. In this role, you will play a pivotal role in shaping our digital transformation initiatives, ensuring that our operations leverage the full potential of Azure cloud services. You will collaborate with various stakeholders to analyze, define, and execute strategic projects aimed at enhancing our services and achieving operational excellence. ...",
+      "url": "https://www.adzuna.in/details/5967974292?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-16T22:16:20Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": "600000",
+      "salary_max": "600000",
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5996926719": {
+      "id": "adzuna:5996926719",
+      "provider": "adzuna",
+      "title": "Lead, Digital Governance and IT Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Schneider Electric",
+      "description": "Senior Analyst, IT Portfolio Management & Governance Function: IT Portfolio Management Office (PMO) Level: Senior Analyst Focus: Portfolio Governance, Process Compliance, Reporting & Analytics About the Role We are seeking an experienced and proactive Senior Analyst, IT Portfolio Management & Governance to support the effective oversight, governance and performance management of our enterprise IT portfolio. The role will ensure portfolio processes are consistently followed, maintain accurate po...",
+      "url": "https://www.adzuna.in/details/5996926719?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-10T09:55:36Z",
+      "employment": "full_time",
+      "contract": "permanent",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5993596793": {
+      "id": "adzuna:5993596793",
+      "provider": "adzuna",
+      "title": "Data Operation Analyst",
+      "location": "Richmond Town, Bangalore",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore",
+        "Richmond Town"
+      ],
+      "country": "in",
+      "employer": "Acme Services Private Limited",
+      "description": "Job Description: Develop, maintain, and monitor data pipelines using Python and SQL. Perform ETL/ELT operations, including data extraction, transformation, and loading. Integrate data from multiple sources into databases and cloud platforms. Perform data cleansing, validation, and quality checks. Write and optimize SQL queries for efficient data processing. Monitor data workflows, identify failures, and troubleshoot pipeline issues. Automate repetitive data processing tasks using Python scripts...",
+      "url": "https://www.adzuna.in/details/5993596793?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-08T00:28:53Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": "1900000",
+      "salary_max": "2000000",
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5972595057": {
+      "id": "adzuna:5972595057",
+      "provider": "adzuna",
+      "title": "Data Analyst and Auditor Support - Environment Health and Safety",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "3M",
+      "description": "On-site IN, BANGALORE Full time R01173875 3M has a long-standing reputation as a company committed to innovation. We provide the freedom to explore and encourage curiosity and creativity. We gain new insight from diverse thinking, and take risks on new ideas. Here, you can apply your talent in bold ways that matter. Job Description: Data Analyst and Auditor Support - Environment Health and Safety Collaborate with Innovative 3Mers Around the World Choosing where to start and grow your career has...",
+      "url": "https://www.adzuna.in/details/5972595057?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-20T12:35:39Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5970562569": {
+      "id": "adzuna:5970562569",
+      "provider": "adzuna",
+      "title": "Data Science Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "eBay",
+      "description": "At eBay, we're more than a global ecommerce leader — we’re changing the way the world shops and sells. Our platform empowers millions of buyers and sellers in more than 190 markets around the world. We’re committed to pushing boundaries and leaving our mark as we reinvent the future of ecommerce for enthusiasts. Our customers are our compass, authenticity thrives, bold ideas are welcome, and everyone can bring their unique selves to work — every day. We're in this together, sustaining the futur...",
+      "url": "https://www.adzuna.in/details/5970562569?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-18T22:33:07Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5987835937": {
+      "id": "adzuna:5987835937",
+      "provider": "adzuna",
+      "title": "Data Management Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Weekday AI",
+      "description": "This role is for one of Weekday’s clients Min Experience: 5 years Location: Bengaluru, Karnataka, India JobType: full-time This role is part of the Enterprise Data organization and is primarily focused on the overarching governance and architecture of all data across the enterprise. This position leads Bank initiatives that improve enterprise data quality, governance, reporting, and analytics at an advanced level of ability and technical expertise. Drives positive change across the Bank through...",
+      "url": "https://www.adzuna.in/details/5987835937?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-03T18:19:12Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5986479610": {
+      "id": "adzuna:5986479610",
+      "provider": "adzuna",
+      "title": "Data Visualization - Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "JPMorganChase",
+      "description": "Description You are a strategic thinker passionate about driving solutions in Data Visualization. You have found the right team. As a Data Visualization Specialist within the Business Management Analytics and Reporting team in Commercial Banking, you will own the full lifecycle of visualization and conversational analytics products from problem framing and data modeling to experience design, deployment, and adoption. You will partner closely with Sales, Finance, Product, Data Engineering, and p...",
+      "url": "https://www.adzuna.in/details/5986479610?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-02T22:25:57Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5989786317": {
+      "id": "adzuna:5989786317",
+      "provider": "adzuna",
+      "title": "Data Management Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Weekday",
+      "description": "This role is for one of our clients Seniority level: Mid-Senior Level Min Experience: 5 years Location: Bengaluru, Karnataka, India JobType: full-time ₹12,00,000 - ₹18,00,000 a year This role is part of the Enterprise Data organization and is primarily focused on the overarching governance and architecture of all data across the enterprise. This position leads Bank initiatives that improve enterprise data quality, governance, reporting, and analytics at an advanced level of ability and technica...",
+      "url": "https://www.adzuna.in/details/5989786317?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-04T22:10:07Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5993356835": {
+      "id": "adzuna:5993356835",
+      "provider": "adzuna",
+      "title": "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Euromonitor",
+      "description": "About Euromonitor Euromonitor International leads the world in data analytics and research into markets, industries, economies and consumers. We provide truly global insight and data on thousands of products and services; we are the first destination for organisations seeking growth. With our guidance, our clients can make bold, strategic decisions with confidence. Overview of the role We are hiring a Senior Data Analyst (6 months contract) to support the build and evolution of Euromonitor’s In...",
+      "url": "https://www.adzuna.in/details/5993356835?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-07T18:20:57Z",
+      "employment": "",
+      "contract": "contract",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5996255177": {
+      "id": "adzuna:5996255177",
+      "provider": "adzuna",
+      "title": "Salesforce Data & Reporting Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Cushman & Wakefield",
+      "description": "Job Title Salesforce Data & Reporting Analyst Job Description Summary The Salesforce Data & Reporting Lead will operate within the Global Enterprise Delivery & CRM team. This role is responsible for the end-to-end delivery of Salesforce data, reporting, and analytics across the EMEA region, ensuring business and project requirements are met in line with global standards. The role will work closely with the Product Owners, Data & Analytics teams and regional business stakeholders to ensure the o...",
+      "url": "https://www.adzuna.in/details/5996255177?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-09T22:16:01Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5988271203": {
+      "id": "adzuna:5988271203",
+      "provider": "adzuna",
+      "title": "Senior Data Governance Analyst",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Finastra Technology",
+      "description": "Who are we? At Finastra, we’re a global leader in financial services software, dedicated to expanding access to financial services and shaping what’s next for the industry. Our technology powers mission‐critical solutions across Lending, Payments and Universal Banking, supporting over 7,000 customers, including 80% of the world’s top 50 banks, in more than 110 countries. Who we are? At Finastra, we’re a global leader in financial services software, dedicated to expanding access to financial ser...",
+      "url": "https://www.adzuna.in/details/5988271203?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-03T22:12:52Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5984919007": {
+      "id": "adzuna:5984919007",
+      "provider": "adzuna",
+      "title": "Product Development Data Analyst and Client Reporting Specialist, Assistant Vice President",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "State Street",
+      "description": "Who we are looking for The Product Development Data Analyst and Client Reporting Specialist will lead the creation of reports for State Street’s Investment Services clients. This includes working closely with data experts in cash, custody data and other product teams to translate complex data into clear, actionable visualizations and reports. The ideal candidate is technically skilled in BI/reporting tools and data warehousing, with a strong capacity to manage stakeholder expectations and deliv...",
+      "url": "https://www.adzuna.in/details/5984919007?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-01T22:41:19Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5985833675": {
+      "id": "adzuna:5985833675",
+      "provider": "adzuna",
+      "title": "Data Science Analyst - Cigna Healthcare",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "The Cigna Group",
+      "description": "Data Science Analyst Job Objective We are seeking a data-driven and analytically minded professional to join the Data Science and AI Engineering team within International Health, Cigna Healthcare. Our team designs and delivers high-impact descriptive, predictive, and emerging AI-enabled analytics to address complex challenges across global and local healthcare markets. This role is primarily aligned to the Provider domain, supporting insights related to healthcare providers such as hospitals, p...",
+      "url": "https://www.adzuna.in/details/5985833675?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-02T12:45:09Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5965395340": {
+      "id": "adzuna:5965395340",
+      "provider": "adzuna",
+      "title": "Sr. Data Research Analyst II",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "RELX INC",
+      "description": "India-Bengaluru (Helios Business Park) Gurgaon Chennai Full time R120501 Senior Data Research Analyst II As a Data Discovery and Enrichment Expert II, you will operate at the intersection of data, AI, and domain knowledge. You will take ownership of complex data initiatives end-to-end, contribute to shaping how the team leverages AI and data science methods, and work closely with product and customer stakeholders to drive meaningful outcomes. This role is for someone with an execution mindset w...",
+      "url": "https://www.adzuna.in/details/5965395340?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-14T12:32:14Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    }
+  },
+  "decisions": {
+    "adzuna:5969568911": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5983734064": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5989783492": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5987239980": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5972370915": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5982300432": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5964774530": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:6000805227": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:6002220974": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:6001461608": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:6002218969": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5972408749": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5979238099": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5995666089": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:6000804540": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5996767200": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5987233012": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5988869393": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5996252513": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5997996462": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5991319463": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5986177203": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5970531286": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5994548741": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5973111570": {
+      "status": "uncertain",
+      "reason": "Insufficient verified title and duty evidence"
+    },
+    "adzuna:5990723811": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5987462482": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5964494066": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5983333533": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:6000814523": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:6000805333": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5975254354": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5964782207": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5988869388": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5993508417": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:6001429083": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5967974292": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5996926719": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5993596793": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5972595057": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5970562569": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5987835937": {
+      "status": "uncertain",
+      "reason": "Insufficient verified title and duty evidence"
+    },
+    "adzuna:5986479610": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5989786317": {
+      "status": "uncertain",
+      "reason": "Insufficient verified title and duty evidence"
+    },
+    "adzuna:5993356835": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5996255177": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    },
+    "adzuna:5988271203": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    },
+    "adzuna:5984919007": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    },
+    "adzuna:5985833675": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    },
+    "adzuna:5965395340": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    }
+  },
+  "analyses": {
+    "adzuna:5964494066": {
+      "id": "adzuna:5964494066",
+      "mentions": [
+        {
+          "name": "5–8 years of experience",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "5–8 years of experience in Clinical Data Analysis",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Bachelor's or Master's degree",
+          "kind": "qualification",
+          "field": "description",
+          "excerpt": "Bachelor's or Master's degree in Life Sciences",
+          "demand": "required"
+        },
+        {
+          "name": "Clinical Data Analysis",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "experience in Clinical Data Analysis, Clinical/R&D Analytics",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Data Analysis",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "–8 years of experience in Clinical Data Analysis, Clinical/R&D Analytics, Data Anal",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "HyrHub"
+    },
+    "adzuna:5964774530": {
+      "id": "adzuna:5964774530",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Fam"
+    },
+    "adzuna:5964782207": {
+      "id": "adzuna:5964782207",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Stripe"
+    },
+    "adzuna:5967974292": {
+      "id": "adzuna:5967974292",
+      "mentions": [
+        {
+          "name": "Azure",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "usiness Analyst with experience in Azure cloud technologies. In this role,",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "WLEN WorldJobs LLP"
+    },
+    "adzuna:5969568911": {
+      "id": "adzuna:5969568911",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Eurofins GSC IT DC"
+    },
+    "adzuna:5970531286": {
+      "id": "adzuna:5970531286",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Noora Health"
+    },
+    "adzuna:5970562569": {
+      "id": "adzuna:5970562569",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "eBay"
+    },
+    "adzuna:5972370915": {
+      "id": "adzuna:5972370915",
+      "mentions": [
+        {
+          "name": "Mining data",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Mining data from different sources.",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Gururo"
+    },
+    "adzuna:5972408749": {
+      "id": "adzuna:5972408749",
+      "mentions": [
+        {
+          "name": "Databricks",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "SAP to Databricks.",
+          "demand": "mentioned"
+        },
+        {
+          "name": "SAP",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "migration of Data Quality (DQ) rules from SAP to Databricks.",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Aditi Tech Consulting Private Limited"
+    },
+    "adzuna:5972595057": {
+      "id": "adzuna:5972595057",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "3M"
+    },
+    "adzuna:5975254354": {
+      "id": "adzuna:5975254354",
+      "mentions": [
+        {
+          "name": "Data Analysis",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "will combine blockchain research, data analysis, Data Science and automation to tr",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Data Science",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "blockchain research, data analysis, Data Science and automation",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Lukka"
+    },
+    "adzuna:5979238099": {
+      "id": "adzuna:5979238099",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Zimmer Biomet"
+    },
+    "adzuna:5982300432": {
+      "id": "adzuna:5982300432",
+      "mentions": [
+        {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "dia activation, partner reporting, Business Intelligence, and client analytics. The analyst",
+          "demand": "mentioned"
+        },
+        {
+          "name": "manage the data preparation lifecycle",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "manage the data preparation lifecycle from reporting int",
+          "demand": "mentioned"
+        },
+        {
+          "name": "transforming fragmented reporting",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "transforming fragmented reporting from retail media networks",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5983333533": {
+      "id": "adzuna:5983333533",
+      "mentions": [
+        {
+          "name": "Gather information from various sources",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "Gather information from various sources (data warehouses, database, data integration and modelling)",
+          "demand": "mentioned"
+        },
+        {
+          "name": "interpret data and turn into information",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "interpret data and turn into information (reports, dashboards, interactive visualizations etc)",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5983734064": {
+      "id": "adzuna:5983734064",
+      "mentions": [
+        {
+          "name": "DAX",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Build effective data models using DAX and Power Query",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Maintain version control",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "Maintain version control and documentation of dashboards",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Power BI",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "Job Description Duties: Power BI Development Develop interactive, u",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Power Query",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "ffective data models using DAX and Power Query Maintain version control and docum",
+          "demand": "mentioned"
+        },
+        {
+          "name": "SQL",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "fresh as per required frequencies. SQL & Data Handling Write and optimize",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5986177203": {
+      "id": "adzuna:5986177203",
+      "mentions": [
+        {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "r International leads the world in data analytics and research into markets, industr",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5986479610": {
+      "id": "adzuna:5986479610",
+      "mentions": [
+        {
+          "name": "problem framing and data modeling",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "own the full lifecycle of visualization and conversational analytics products from problem framing and data modeling",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5987233012": {
+      "id": "adzuna:5987233012",
+      "mentions": [
+        {
+          "name": "Prepare ECL and portfolio reports",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "Prepare ECL and portfolio reports for Finance, Risk, Auditors and Management",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5987239980": {
+      "id": "adzuna:5987239980",
+      "mentions": [
+        {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Ascendion Ascendion is a leader in AI-Native platform driven software en",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Software Engineering",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI-Native platform driven software engineering company",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5987462482": {
+      "id": "adzuna:5987462482",
+      "mentions": [
+        {
+          "name": "Data-Led Decision-Making",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "We bring together deep guest understanding, brand stewardship, and data-led decision-making",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5988869388": {
+      "id": "adzuna:5988869388",
+      "mentions": [
+        {
+          "name": "7–10 Years",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "Experience: 7–10 Years",
+          "demand": "mentioned"
+        },
+        {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Job Description Data, Analytics, AI & Digital Solutions Specialist Exp",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "rs Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and I",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "rience: 7–10 Years Core Expertise: Data Analytics, Business Intelligence, AI, Applic",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5988869393": {
+      "id": "adzuna:5988869393",
+      "mentions": [
+        {
+          "name": "7–10 Years",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "Experience: 7–10 Years",
+          "demand": "mentioned"
+        },
+        {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Job Description Data, Analytics, AI & Digital Solutions Specialist Exp",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "rs Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and I",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "rience: 7–10 Years Core Expertise: Data Analytics, Business Intelligence, AI, Applic",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5989783492": {
+      "id": "adzuna:5989783492",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5990723811": {
+      "id": "adzuna:5990723811",
+      "mentions": [
+        {
+          "name": "Automotive Practice",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "The Automotive Practice at Epsilon is a rapidly growing team",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": ""
+    },
+    "adzuna:5991319463": {
+      "id": "adzuna:5991319463",
+      "mentions": [
+        {
+          "name": "analyze financial data",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "analyze financial data",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Paytm"
+    },
+    "adzuna:5993356835": {
+      "id": "adzuna:5993356835",
+      "mentions": [
+        {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "r International leads the world in data analytics and research into markets, industr",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Euromonitor"
+    },
+    "adzuna:5993508417": {
+      "id": "adzuna:5993508417",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Sattva Consulting"
+    },
+    "adzuna:5993596793": {
+      "id": "adzuna:5993596793",
+      "mentions": [
+        {
+          "name": "develop, maintain, and monitor data pipelines",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "Develop, maintain, and monitor data pipelines",
+          "demand": "mentioned"
+        },
+        {
+          "name": "ETL/ELT operations",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Perform ETL/ELT operations",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Python",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": ", and monitor data pipelines using Python and SQL. Perform ETL/ELT operation",
+          "demand": "mentioned"
+        },
+        {
+          "name": "SQL",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "or data pipelines using Python and SQL. Perform ETL/ELT operations, inclu",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Acme Services Private Limited"
+    },
+    "adzuna:5994548741": {
+      "id": "adzuna:5994548741",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "7-Eleven Global Solution Center – India"
+    },
+    "adzuna:5995666089": {
+      "id": "adzuna:5995666089",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Danaher Corporation"
+    },
+    "adzuna:5996252513": {
+      "id": "adzuna:5996252513",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "MiQ"
+    },
+    "adzuna:5996767200": {
+      "id": "adzuna:5996767200",
+      "mentions": [
+        {
+          "name": "Data Modelling",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "data modelling",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Power BI",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "he role requires expertise in SQL, Power BI, data modelling,analytics, and dat",
+          "demand": "mentioned"
+        },
+        {
+          "name": "SQL",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "ng. The role requires expertise in SQL, Power BI, data modelling,analytic",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Smiths Detection"
+    },
+    "adzuna:5997996462": {
+      "id": "adzuna:5997996462",
+      "mentions": [
+        {
+          "name": "5 to 8 years",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "Experience Required: 5 to 8 years",
+          "demand": "required"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Scripbox"
+    },
+    "adzuna:6000804540": {
+      "id": "adzuna:6000804540",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Insight Global"
+    },
+    "adzuna:6000805227": {
+      "id": "adzuna:6000805227",
+      "mentions": [
+        {
+          "name": "Credit Risk",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "Credit Risk",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "se in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves",
+          "demand": "mentioned"
+        },
+        {
+          "name": "PySpark",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "PySpark",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Python",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "onable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based dat",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Risk Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "Risk Analytics",
+          "demand": "mentioned"
+        },
+        {
+          "name": "SAS",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "SAS",
+          "demand": "mentioned"
+        },
+        {
+          "name": "SQL",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "nerating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Kyndryl"
+    },
+    "adzuna:6000805333": {
+      "id": "adzuna:6000805333",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "Labcorp"
+    },
+    "adzuna:6000814523": {
+      "id": "adzuna:6000814523",
+      "mentions": [
+        {
+          "name": "Procurement",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "internal procurement strategies",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Supply Chain",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "programs across the supply chain",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Stanley Black and Decker"
+    },
+    "adzuna:6001429083": {
+      "id": "adzuna:6001429083",
+      "mentions": [
+        {
+          "name": "Private Equity",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "private equity, private credit and real estate",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Future Standard"
+    },
+    "adzuna:6001461608": {
+      "id": "adzuna:6001461608",
+      "mentions": [
+        {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "et the Team The Global Process and Business Intelligence group is a core component of the P",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Cisco"
+    },
+    "adzuna:6002218969": {
+      "id": "adzuna:6002218969",
+      "mentions": [
+        {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "et the Team The Global Process and Business Intelligence group is a core component of the P",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Cisco"
+    },
+    "adzuna:6002220974": {
+      "id": "adzuna:6002220974",
+      "mentions": [
+        {
+          "name": "Advanced Analytics",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "intelligence and advanced analytics to solve real-world problems",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Business Intelligence",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "environment focused on leveraging business intelligence and advanced analytics to solve re",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Data Analytics",
+          "kind": "professional",
+          "field": "description",
+          "excerpt": "About the Role Join the Data Analytics (DA) team at TII across domains su",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Target"
+    }
+  },
+  "analysis_failures": {},
+  "aliases": {}
+}

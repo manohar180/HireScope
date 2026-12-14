@@ -1,0 +1,2752 @@
+{
+  "schema_version": "2",
+  "provenance": "adzuna",
+  "original": "backend developer in bangalore",
+  "request": {
+    "occupation": "Software Backend Developer",
+    "seniority": "",
+    "location": "Bangalore",
+    "country": "in",
+    "required_skills": [],
+    "constraints": [],
+    "employment": "",
+    "contract": "",
+    "arrangement": "",
+    "currency": "",
+    "days": 30,
+    "explicit_window": false,
+    "statewide": false
+  },
+  "as_of": "2026-12-13T13:42:43.437669Z",
+  "window_start": "2026-11-13T13:42:43.437669Z",
+  "summary": [
+    "The search found 16 relevant ads for Software Backend Developer in Bangalore from 13 named employers.",
+    "Java appeared in 4 of 16 confirmed ads.",
+    "Confirm the pay period with employers before setting a budget."
+  ],
+  "exchanges": [
+    {
+      "question": {
+        "field": "occupation",
+        "prompt": "Which occupation or discipline are you hiring for?"
+      },
+      "answer": "software backend developer"
+    }
+  ],
+  "history": [
+    {
+      "tool_call_id": "call_16653548089418318514",
+      "query": {
+        "title": "software backend developer",
+        "location": "bangalore",
+        "country": "in",
+        "days": 30,
+        "page": 1,
+        "size": 50
+      },
+      "operation": "22d7e6c392601311d64eb3c2fbb99eb62716a04a3d72c4f45cd6aa80c75be25f",
+      "reason": "Collect the initial role and location sample.",
+      "received": 44,
+      "malformed": 0,
+      "total": 44,
+      "status": "received",
+      "posting_ids": [
+        "adzuna:5995667154",
+        "adzuna:5994548216",
+        "adzuna:5996003181",
+        "adzuna:5967007628",
+        "adzuna:5974351422",
+        "adzuna:5974353190",
+        "adzuna:5964199453",
+        "adzuna:5972599574",
+        "adzuna:5989662636",
+        "adzuna:5971231264",
+        "adzuna:5980687556",
+        "adzuna:5979705047",
+        "adzuna:5991325821",
+        "adzuna:5966885319",
+        "adzuna:5994801127",
+        "adzuna:5978647177",
+        "adzuna:5967989602",
+        "adzuna:5984617960",
+        "adzuna:5984730109",
+        "adzuna:5976089730",
+        "adzuna:5991314936",
+        "adzuna:5991336021",
+        "adzuna:5991346476",
+        "adzuna:5973673142",
+        "adzuna:5991341022",
+        "adzuna:5983333611",
+        "adzuna:5975266523",
+        "adzuna:5969569123",
+        "adzuna:5984917047",
+        "adzuna:6001446553",
+        "adzuna:5984917982",
+        "adzuna:5978299117",
+        "adzuna:5995981768",
+        "adzuna:5977341017",
+        "adzuna:5990727020",
+        "adzuna:5997830150",
+        "adzuna:5988266558",
+        "adzuna:5999173141",
+        "adzuna:5989812732",
+        "adzuna:5966074900",
+        "adzuna:5990726093",
+        "adzuna:5989224314",
+        "adzuna:5971230562",
+        "adzuna:5970270869"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Ads measure sampled advertiser demand. Candidate availability and time to hire are unobserved.",
+    "Search window covers up to 30 days. Recency uses the research timestamp."
+  ],
+  "limitations": [
+    "Found 16 of 30 target ads within the permitted queries and budget.",
+    "14 ads had insufficient evidence of relevance.",
+    "2 of 16 advertisements disclosed pay. Their pay periods could not be verified, so an annual salary benchmark is unavailable.",
+    "Source text checked for all 16 confirmed ads. Model skill analysis completed for 14. Unfamiliar skills may be missing.",
+    "Adzuna provides description snippets. Disclosure and skill shares reflect the available text."
+  ],
+  "coverage": {
+    "retrieved": 44,
+    "malformed": 0,
+    "duplicates": 0,
+    "unique": 44,
+    "confirmed": 16,
+    "uncertain": 14,
+    "irrelevant": 14,
+    "unanalysed": 0,
+    "skill_assessed": 14,
+    "source_checked": 16
+  },
+  "demand": {
+    "label": "Confirmed relevant advertisements",
+    "ids": [
+      "adzuna:5966885319",
+      "adzuna:5967007628",
+      "adzuna:5967989602",
+      "adzuna:5971231264",
+      "adzuna:5972599574",
+      "adzuna:5974351422",
+      "adzuna:5974353190",
+      "adzuna:5980687556",
+      "adzuna:5984617960",
+      "adzuna:5988266558",
+      "adzuna:5989224314",
+      "adzuna:5989662636",
+      "adzuna:5994548216",
+      "adzuna:5995667154",
+      "adzuna:5996003181",
+      "adzuna:6001446553"
+    ],
+    "count": 16,
+    "denominator": 44,
+    "percent": 36.36,
+    "confidence": {
+      "tag": "Low",
+      "reason": "16 usable of 44, covering 13 named employers."
+    }
+  },
+  "recent": {
+    "label": "Ads posted in the last seven days",
+    "ids": [
+      "adzuna:5994548216",
+      "adzuna:5995667154",
+      "adzuna:5996003181",
+      "adzuna:6001446553"
+    ],
+    "count": 4,
+    "denominator": 16,
+    "percent": 25.0,
+    "confidence": {
+      "tag": "Medium",
+      "reason": "16 usable of 16, covering 13 named employers."
+    }
+  },
+  "known_date_ids": [
+    "adzuna:5966885319",
+    "adzuna:5967007628",
+    "adzuna:5967989602",
+    "adzuna:5971231264",
+    "adzuna:5972599574",
+    "adzuna:5974351422",
+    "adzuna:5974353190",
+    "adzuna:5980687556",
+    "adzuna:5984617960",
+    "adzuna:5988266558",
+    "adzuna:5989224314",
+    "adzuna:5989662636",
+    "adzuna:5994548216",
+    "adzuna:5995667154",
+    "adzuna:5996003181",
+    "adzuna:6001446553"
+  ],
+  "employers": [
+    {
+      "label": "Alcon Research",
+      "ids": [
+        "adzuna:5974351422",
+        "adzuna:5974353190"
+      ],
+      "count": 2,
+      "denominator": 16,
+      "percent": 12.5,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Oracle",
+      "ids": [
+        "adzuna:5988266558",
+        "adzuna:5989224314"
+      ],
+      "count": 2,
+      "denominator": 16,
+      "percent": 12.5,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Zscaler",
+      "ids": [
+        "adzuna:5971231264",
+        "adzuna:5972599574"
+      ],
+      "count": 2,
+      "denominator": 16,
+      "percent": 12.5,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "AbleCredit",
+      "ids": [
+        "adzuna:5996003181"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "AngelOne",
+      "ids": [
+        "adzuna:6001446553"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "BU Consultants",
+      "ids": [
+        "adzuna:5967989602"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "IBM",
+      "ids": [
+        "adzuna:5995667154"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Natalie Consultants",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Schneider Electric",
+      "ids": [
+        "adzuna:5980687556"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "SIXT India",
+      "ids": [
+        "adzuna:5989662636"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "SupportYourApp",
+      "ids": [
+        "adzuna:5984617960"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "SurveyMonkey",
+      "ids": [
+        "adzuna:5967007628"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    },
+    {
+      "label": "Titan Email",
+      "ids": [
+        "adzuna:5994548216"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 usable of 16, covering 1 named employers."
+      }
+    }
+  ],
+  "named_employers": 13,
+  "employer_concentration_pct": 12.5,
+  "compensation": {
+    "mean": null,
+    "median": null,
+    "p25": null,
+    "p75": null,
+    "explanation": "2 of 16 advertisements disclosed pay. Their pay periods could not be verified, so an annual salary benchmark is unavailable.",
+    "disclosure": {
+      "label": "Disclosed numeric pay",
+      "ids": [
+        "adzuna:5966885319",
+        "adzuna:5967989602"
+      ],
+      "count": 2,
+      "denominator": 16,
+      "percent": 12.5,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 16, covering 2 named employers."
+      }
+    },
+    "comparable": {
+      "label": "Comparable pay",
+      "ids": [],
+      "count": 0,
+      "denominator": 16,
+      "percent": 0.0,
+      "confidence": {
+        "tag": "Low",
+        "reason": "0 usable of 16, covering 0 named employers."
+      }
+    },
+    "observations": [
+      {
+        "display": "₹25,00,000 – ₹46,00,000",
+        "posting_id": "adzuna:5966885319",
+        "raw": "2500000 – 4600000",
+        "status": "advertised",
+        "low": "2500000",
+        "high": "4600000",
+        "currency": "INR",
+        "period": "unknown",
+        "basis": "full_time / unknown contract",
+        "source": "structured",
+        "reason": "Pay period not verified"
+      },
+      {
+        "display": "₹6,00,000",
+        "posting_id": "adzuna:5967989602",
+        "raw": "600000 – 600000",
+        "status": "advertised",
+        "low": "600000",
+        "high": "600000",
+        "currency": "INR",
+        "period": "unknown",
+        "basis": "full_time / unknown contract",
+        "source": "structured",
+        "reason": "Pay period not verified"
+      }
+    ],
+    "midpoints": {},
+    "currency": "",
+    "period": "unknown",
+    "basis": "",
+    "minimum": null,
+    "maximum": null,
+    "unknown_period_ids": [
+      "adzuna:5966885319",
+      "adzuna:5967989602"
+    ],
+    "outlier_ids": []
+  },
+  "skills": [
+    {
+      "label": "Java",
+      "ids": [
+        "adzuna:5966885319",
+        "adzuna:5974353190",
+        "adzuna:5980687556",
+        "adzuna:5989662636"
+      ],
+      "count": 4,
+      "denominator": 16,
+      "percent": 25.0,
+      "confidence": {
+        "tag": "Low",
+        "reason": "4 supporting ads from 4 named employers. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Java",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "irements: 4 years of experience in Java, Spring, Hibernate, Springboot/mic",
+          "demand": "mentioned"
+        },
+        "adzuna:5974353190": {
+          "name": "Java",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "o. The role requires deep hands-on Java engineering experience and the abi",
+          "demand": "mentioned"
+        },
+        "adzuna:5980687556": {
+          "name": "Java",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Java Senior Backend developer - Senior",
+          "demand": "mentioned"
+        },
+        "adzuna:5989662636": {
+          "name": "Java",
+          "kind": "technical",
+          "field": "title",
+          "excerpt": "Software Development Engineer III (Java Backend)",
+          "demand": "title-only"
+        }
+      },
+      "independent_employers": 4,
+      "title_only_count": 1
+    },
+    {
+      "label": "AI",
+      "ids": [
+        "adzuna:5967007628",
+        "adzuna:5988266558",
+        "adzuna:5989224314"
+      ],
+      "count": 3,
+      "denominator": 16,
+      "percent": 18.75,
+      "confidence": {
+        "tag": "Low",
+        "reason": "3 supporting ads from 2 named employers. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5967007628": {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "th built-in research expertise and AI-powered technology, it’s like havi",
+          "demand": "mentioned"
+        },
+        "adzuna:5988266558": {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Senior Python Developer – Backend, AI/ML & RAG Experience: 8 years in so",
+          "demand": "mentioned"
+        },
+        "adzuna:5989224314": {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Senior Python Developer - Backend, AI/ML & RAG Experience: 8 years in so",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 2,
+      "title_only_count": 0
+    },
+    {
+      "label": "AI/ML",
+      "ids": [
+        "adzuna:5988266558",
+        "adzuna:5989224314"
+      ],
+      "count": 2,
+      "denominator": 16,
+      "percent": 12.5,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 supporting ads from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5988266558": {
+          "name": "AI/ML",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI/ML & RAG",
+          "demand": "mentioned"
+        },
+        "adzuna:5989224314": {
+          "name": "AI/ML",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI/ML & RAG",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "C",
+      "ids": [
+        "adzuna:5971231264",
+        "adzuna:5972599574"
+      ],
+      "count": 2,
+      "denominator": 16,
+      "percent": 12.5,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 supporting ads from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5971231264": {
+          "name": "C",
+          "kind": "technical",
+          "field": "title",
+          "excerpt": "evelopment Engineer (Backend Dev - C/Linux)",
+          "demand": "title-only"
+        },
+        "adzuna:5972599574": {
+          "name": "C",
+          "kind": "technical",
+          "field": "title",
+          "excerpt": "evelopment Engineer (Backend Dev - C/Linux)",
+          "demand": "title-only"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 2
+    },
+    {
+      "label": "Python",
+      "ids": [
+        "adzuna:5988266558",
+        "adzuna:5989224314"
+      ],
+      "count": 2,
+      "denominator": 16,
+      "percent": 12.5,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 supporting ads from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5988266558": {
+          "name": "Python",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Description Senior Python Developer – Backend, AI/ML & RAG E",
+          "demand": "mentioned"
+        },
+        "adzuna:5989224314": {
+          "name": "Python",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Job Description Senior Python Developer - Backend, AI/ML & RAG E",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "RAG",
+      "ids": [
+        "adzuna:5988266558",
+        "adzuna:5989224314"
+      ],
+      "count": 2,
+      "denominator": 16,
+      "percent": 12.5,
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 supporting ads from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5988266558": {
+          "name": "RAG",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI/ML & RAG",
+          "demand": "mentioned"
+        },
+        "adzuna:5989224314": {
+          "name": "RAG",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI/ML & RAG",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "AIX",
+      "ids": [
+        "adzuna:5995667154"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5995667154": {
+          "name": "AIX",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AIX is the leading open standards-based UNIX operating system",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "AWS",
+      "ids": [
+        "adzuna:5974351422"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:5974351422": {
+          "name": "AWS",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "g reliable enterprise solutions on AWS. This role works within establishe",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Algorithms",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Algorithms",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "algorithms & Problem Solving",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Data Structures",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Data Structures",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Strong command on Data Structures, algorithms",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Hibernate",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Hibernate",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Spring, Hibernate, Springboot/microservices",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "JMS",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "JMS",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "Kafka,JMS,...",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "JPA",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "JPA",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Spring boot,JPA,MVC",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Kafka",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "tool",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Kafka",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "Messaging platform (Kafka,JMS,...",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "MVC",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "MVC",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "JPA,MVC)",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Microservices",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Microservices",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Extensively worked on microservices based design architecture",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Multithreading Concepts",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Multithreading Concepts",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Good on Multithreading Concepts",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Oops Java Basic",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Oops Java Basic",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Very strong on Oops Java Basic",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Problem Solving",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "interpersonal",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Problem Solving",
+          "kind": "interpersonal",
+          "field": "description",
+          "excerpt": "algorithms & Problem Solving",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Spring",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Spring",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Spring, Hibernate, Springboot",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Spring Boot",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Spring Boot",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "rience in Java, Spring, Hibernate, Springboot/microservices Good understanding a",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    },
+    {
+      "label": "Spring framework",
+      "ids": [
+        "adzuna:5966885319"
+      ],
+      "count": 1,
+      "denominator": 16,
+      "percent": 6.25,
+      "confidence": {
+        "tag": "Low",
+        "reason": "1 supporting ad from 1 named employer. 16 checked against source text, 14 assessed by the model."
+      },
+      "kind": "technical",
+      "examples": {
+        "adzuna:5966885319": {
+          "name": "Spring framework",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "practical experience in Spring framework",
+          "demand": "mentioned"
+        }
+      },
+      "independent_employers": 1,
+      "title_only_count": 0
+    }
+  ],
+  "recommendations": {
+    "title": {
+      "value": "Senior Python Developer – Backend, AI/ML & RAG",
+      "ids": [
+        "adzuna:5988266558",
+        "adzuna:5989224314"
+      ],
+      "confidence": {
+        "tag": "Low",
+        "reason": "2 usable of 16, covering 1 named employers."
+      }
+    },
+    "salary_band": {
+      "value": "Insufficient comparable pay",
+      "ids": [],
+      "confidence": {
+        "tag": "Low",
+        "reason": "0 usable of 16, covering 0 named employers."
+      }
+    },
+    "skills": [
+      {
+        "value": "Java",
+        "ids": [
+          "adzuna:5966885319",
+          "adzuna:5974353190",
+          "adzuna:5980687556",
+          "adzuna:5989662636"
+        ],
+        "confidence": {
+          "tag": "Low",
+          "reason": "4 supporting ads from 4 named employers. 16 checked against source text, 14 assessed by the model."
+        }
+      },
+      {
+        "value": "AI",
+        "ids": [
+          "adzuna:5967007628",
+          "adzuna:5988266558",
+          "adzuna:5989224314"
+        ],
+        "confidence": {
+          "tag": "Low",
+          "reason": "3 supporting ads from 2 named employers. 16 checked against source text, 14 assessed by the model."
+        }
+      }
+    ],
+    "next_steps": [
+      "Use “Senior Python Developer – Backend, AI/ML & RAG” as the working title.",
+      "Collect comparable advertised base pay before setting a band.",
+      "Lead the description with Java, AI."
+    ]
+  },
+  "outlook": {
+    "category": "Competitive",
+    "reason": "13 named employers and 4 recent ads among 16 dated ads indicate moderate advertising pressure (provisional estimate).",
+    "confidence": {
+      "tag": "Low",
+      "reason": "16 usable of 44, covering 13 named employers. Incomplete search or concentrated evidence limits inference."
+    },
+    "provisional": true
+  },
+  "market_confidence": {
+    "tag": "Low",
+    "reason": "16 usable of 44, covering 13 named employers. Incomplete search or concentrated evidence limits inference."
+  },
+  "postings": {
+    "adzuna:5995667154": {
+      "id": "adzuna:5995667154",
+      "provider": "adzuna",
+      "title": "Software Backend Developer",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "IBM",
+      "description": "Introduction AIX is the leading open standards-based UNIX operating system from IBM that provides scalable, secure, and robust infrastructure solution for enterprise customers. As a Operating System Security Developer, you will be responsible for * Design, development & support of new feature functions, adopting new security policies/standards for AIX Operating System. * Work with Product Managers, Senior leaders, and customers to understand the Business needs and implement the same in AIX. * A...",
+      "url": "https://www.adzuna.in/details/5995667154?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-09T12:45:12Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5994548216": {
+      "id": "adzuna:5994548216",
+      "provider": "adzuna",
+      "title": "Software Development Engineer (Backend)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Titan Email",
+      "description": "About Titan At Titan, we’re redefining email for entrepreneurs, innovators, and creators—transforming it into a powerful tool for business growth. Built by a team that deeply cares about helping businesses succeed, Titan is more than just an email platform. Founded by Bhavin Turakhia, who also founded Directi, Radix, and Zeta, with a combined enterprise value exceeding $2 billion—Titan is backed by a strong legacy of innovation. Today, Titan powers millions of conversations, with 2.4 million em...",
+      "url": "https://www.adzuna.in/details/5994548216?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-08T18:22:12Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5996003181": {
+      "id": "adzuna:5996003181",
+      "provider": "adzuna",
+      "title": "Software Development Engineer (Backend)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "AbleCredit",
+      "description": "About AbleCredit: AbleCredit is on a mission to solve the Credit Gap of emerging economies. In India alone, the Credit Gap is over USD 5T (Trillion!). This is the single largest contributor to poverty, poor genie index and lack of opportunities. Ablecredit is a rare startup because we are probably the only revenue generating GenAI startup in India. Key Responsibilities: ● Solving highly complex technical challenges and driving large-scale projects; developing robust and scalable web application...",
+      "url": "https://www.adzuna.in/details/5996003181?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-09T18:43:01Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5967007628": {
+      "id": "adzuna:5967007628",
+      "provider": "adzuna",
+      "title": "Senior Software Engineer II - Backend Development",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "SurveyMonkey",
+      "description": "SurveyMonkey is the world’s most popular platform for surveys and forms, built for business—loved by users. We combine powerful capabilities with intuitive design, effectively serving every use case, from customer experience to employee engagement, market research to payment and registration forms. With built-in research expertise and AI-powered technology, it’s like having a team of expert researchers at your fingertips. Trusted by millions—from startups to Fortune 500 companies—SurveyMonkey h...",
+      "url": "https://www.adzuna.in/details/5967007628?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-15T22:19:15Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5974351422": {
+      "id": "adzuna:5974351422",
+      "provider": "adzuna",
+      "title": "Sr. Associate II, Software Engineering (Senior Backend Developer)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Alcon Research",
+      "description": "Summary of Position: The Senior Backend Developer designs, develops, and supports secure, scalable backend services for the ISS digital product portfolio. The role requires strong hands-on engineering skills and experience delivering reliable enterprise solutions on AWS. This role works within established enterprise architecture, security, and engineering guardrails. The developer partners with Product, Enterprise Architecture, DevOps, Quality Engineering, and other technical teams to translate...",
+      "url": "https://www.adzuna.in/details/5974351422?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-21T22:34:25Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5974353190": {
+      "id": "adzuna:5974353190",
+      "provider": "adzuna",
+      "title": "Sr. Associate I, Software Engineering (Senior Backend Developer)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Alcon Research",
+      "description": "Summary of Position: The Senior Backend Developer designs, develops, and supports backend capabilities for rules-based decisioning, workflow execution, event processing, and enterprise integrations within the ISS digital product portfolio. The role requires deep hands-on Java engineering experience and the ability to work effectively in an existing, production, regulated environment. This role owns implementation across assigned backend workstreams while partnering with Enterprise Architecture ...",
+      "url": "https://www.adzuna.in/details/5974353190?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-21T22:36:11Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5964199453": {
+      "id": "adzuna:5964199453",
+      "provider": "adzuna",
+      "title": "Sr. Software Development Engineer (Backend Dev - C)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Zscaler",
+      "description": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 200 public data centers globally and thousands of private sites at the edge, the SASE-based Zero Trust Exchange is the world's largest in-line cloud security platform. We believe t...",
+      "url": "https://www.adzuna.in/details/5964199453?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-13T12:33:17Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5972599574": {
+      "id": "adzuna:5972599574",
+      "provider": "adzuna",
+      "title": "Staff Software Development Engineer (Backend Dev - C/Linux)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Zscaler",
+      "description": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 200 public data centers globally and thousands of private sites at the edge, the SASE-based Zero Trust Exchange is the world's largest in-line cloud security platform. We believe t...",
+      "url": "https://www.adzuna.in/details/5972599574?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-20T12:40:42Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5989662636": {
+      "id": "adzuna:5989662636",
+      "provider": "adzuna",
+      "title": "Software Development Engineer III (Java Backend)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "SIXT India",
+      "description": "Job Description At SIXT, we are engineering the future of mobility, one system at a time. As a Senior Backend Engineer in our BranchOps team, you will engineer the systems that power the full vehicle turnaround lifecycle and branch-level fleet orchestration, with deep integration into our IoT-connected fleet infrastructure. This is a role where backend engineering meets real-world operations at scale, in a team that builds with purpose and moves with pace. If this sounds like your next move, ap...",
+      "url": "https://www.adzuna.in/details/5989662636?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-04T19:15:33Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5971231264": {
+      "id": "adzuna:5971231264",
+      "provider": "adzuna",
+      "title": "Sr. Staff Software Development Engineer (Backend Dev - C/Linux)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Zscaler",
+      "description": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 200 public data centers globally and thousands of private sites at the edge, the SASE-based Zero Trust Exchange is the world's largest in-line cloud security platform. We believe t...",
+      "url": "https://www.adzuna.in/details/5971231264?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-19T12:44:52Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5980687556": {
+      "id": "adzuna:5980687556",
+      "provider": "adzuna",
+      "title": "Java Backend Developer - Senior Software Engineer I",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Schneider Electric",
+      "description": "Java Senior Backend developer - Senior Software Engineer Experience Level: 5 to 8 years Location - Bangalore (Hybrid - 3 days at office) Responsibilities: Design and develop key application features and technical components, ensuring scalability, maintainability, performance, and reliability. Creation of HLD/LLD and reviews at agreed points throughout the project life cycle and conduct code reviews and ensure adherence to coding standards, secure coding practices, and engineering best practices...",
+      "url": "https://www.adzuna.in/details/5980687556?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-27T18:17:42Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5979705047": {
+      "id": "adzuna:5979705047",
+      "provider": "adzuna",
+      "title": "Data Engineer II",
+      "location": "Kenchanahalli, Bangalore",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore",
+        "Kenchanahalli"
+      ],
+      "country": "in",
+      "employer": "Kavi Software Technologies Private Limited",
+      "description": "Data Engineering II Experience: 5-7yrs Location: Bengaluru Work Mode: Hybrid (2days-WFO, 3days-WFH) Role Description: As a Data Engineer II, you will develop and maintain server-side applications for shaping, managing, and transforming data on a large geographically distributed infrastructure for Sony. Your work will include developing JVM based applications using Kotlin, Scala, or Java, Flink jobs, and APIs to provide real time data and insights across the Cloud Streaming ecosystem to ensure s...",
+      "url": "https://www.adzuna.in/details/5979705047?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-26T18:58:19Z",
+      "employment": "",
+      "contract": "permanent",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5991325821": {
+      "id": "adzuna:5991325821",
+      "provider": "adzuna",
+      "title": "Python Developer",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "CSC",
+      "description": "Description Senior Python Developer CSC is seeking a talented and motivated Python Developer to join the Application Development Team within our Funds business unit. This valued candidate will join a team focused on building and strengthening the product under development. They will work on new features, collaborate closely with our Product group, on a sprint team. Python Developer Skills, knowledge and qualifications Core Language: Python (3.x), Object-Oriented Programming (OOP), asynchronous ...",
+      "url": "https://www.adzuna.in/details/5991325821?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T22:16:27Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5966885319": {
+      "id": "adzuna:5966885319",
+      "provider": "adzuna",
+      "title": "Technical Lead - BigBasket",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Natalie Consultants",
+      "description": "Location: Bangalore Function: Software Engineering → Backend Development Requirements: 4 years of experience in Java, Spring, Hibernate, Springboot/microservices Good understanding and practical experience in Spring framework ( Spring boot,JPA,MVC) Extensively worked on microservices based design architecture Strong command on Data Structures, algorithms & Problem Solving Very strong on Oops Java Basic, Good on Multithreading Concepts Should have good exposure on Messaging platform (Kafka,JMS,...",
+      "url": "https://www.adzuna.in/details/5966885319?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-15T19:00:07Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": "2500000",
+      "salary_max": "4600000",
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5994801127": {
+      "id": "adzuna:5994801127",
+      "provider": "adzuna",
+      "title": "PMO",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "BSR & Co",
+      "description": "Description Job Description • Design, deploy, and support cloud-native applications and platform services across Google Cloud Platform and containerized environments. • Build, manage, and enhance CI/CD pipelines in Azure DevOps to enable secure and efficient software releases. • Develop and maintain backend services, APIs, and automation solutions using Python and Flask. • Monitor platform and application performance, resolve incidents, and maintain operational reliability across environments. ...",
+      "url": "https://www.adzuna.in/details/5994801127?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-08T22:25:02Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5978647177": {
+      "id": "adzuna:5978647177",
+      "provider": "adzuna",
+      "title": "Senior Software Engineer - Algorithms",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "ZEISS",
+      "description": "ZEISS in India ZEISS in India is headquartered in Bengaluru and present in the fields of Industrial Quality Solutions, Research Microscopy Solutions, Medical Technology, Vision Care and Sports & Cine Optics. ZEISS India has 3 production facilities, R&D center, Global IT services and about 40 Sales & Service offices in almost all Tier I and Tier II cities in India. With 2200 employees and continued investments over 25 years in India, ZEISS’ success story in India is continuing at a rapid pace. F...",
+      "url": "https://www.adzuna.in/details/5978647177?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-25T22:34:37Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5967989602": {
+      "id": "adzuna:5967989602",
+      "provider": "adzuna",
+      "title": "Sde 2",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "BU Consultants",
+      "description": "We're Hiring: SDE 2 / SDE 3 – Backend Specialist | 7 Years Experience Are you passionate about building scalable backend systems, working with cutting-edge technologies, and solving real-world challenges through clean and efficient code? We’re looking for a seasoned Software Development Engineer (SDE 2 / SDE 3) with 7 years of experience to join our high-performing team. This role is ideal for backend experts ready to lead impactful projects and drive engineering excellence. Key Responsibiliti...",
+      "url": "https://www.adzuna.in/details/5967989602?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-16T22:27:40Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": "600000",
+      "salary_max": "600000",
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5984617960": {
+      "id": "adzuna:5984617960",
+      "provider": "adzuna",
+      "title": "(Fluent English) L2 Backend Developer and Support Engineer (Remote)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "SupportYourApp",
+      "description": "Who are we? SupportYourApp is a global Intelligent Support-as-a-Service leader, partnering with tech companies and industry leaders like MasterCard, Calm and MacPaw in 30 countries since 2010 to deliver secure customer and technical support. We operate globally, supporting clients in 60 languages across diverse industries. So what if you had a chance to be a part of the world’s leading SaaS, software, or hardware solutions? Join our community as an L2 Backend Developer and Support Engineer toda...",
+      "url": "https://www.adzuna.in/details/5984617960?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-01T18:25:21Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5984730109": {
+      "id": "adzuna:5984730109",
+      "provider": "adzuna",
+      "title": "Senior Backend Developer – Go (Golang) & PostgreSQL – Full Remote",
+      "location": "Richmond Town, Bangalore",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore",
+        "Richmond Town"
+      ],
+      "country": "in",
+      "employer": "Be Consultancy Group BV",
+      "description": "This is a remote position. For an international organisation, we are looking for a Senior Backend Developer with strong hands-on experience in Go (Golang), PostgreSQL, REST APIs and enterprise system integration for a fully remote position. You will design, develop and maintain secure backend services, APIs and data-processing components supporting automated data exchange between enterprise applications. The role focuses on backend architecture, database development, system integration, authent...",
+      "url": "https://www.adzuna.in/details/5984730109?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-01T18:59:06Z",
+      "employment": "full_time",
+      "contract": "contract",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5976089730": {
+      "id": "adzuna:5976089730",
+      "provider": "adzuna",
+      "title": "SDE III",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "SourcingXPress",
+      "description": "Company: AI Accountant Website: Visit Website Business Type: Small/Medium Business Company Type: Product Business Model: B2B Funding Stage: Series A Industry: Fintech SaaS Salary Range: ₹ 30-50 Lacs PA Job Description About Us At AI Accountant, we're building the future of fintech. By blending deep financial expertise with cutting-edge automation, we simplify bookkeeping, compliance, and financial operations for India's fastest-growing businesses. Backed by global investors like Y Combinator, w...",
+      "url": "https://www.adzuna.in/details/5976089730?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-23T18:16:43Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": "300000",
+      "salary_max": "300000",
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5991314936": {
+      "id": "adzuna:5991314936",
+      "provider": "adzuna",
+      "title": "Principal Software Engineer - IT",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Dell Technologies",
+      "description": "Description Senior Full Stack & AI Agent Engineer (Java) Be a part of a team that’s ensuring Dell Technologies' product integrity and customer satisfaction. Our IT Software Engineer team turns business requirements into technology solutions by designing, coding and testing/debugging applications, as well as documenting procedures for use and constantly seeking quality improvements. What you’ll achieve As a Sr Full Stack & AI Agent Engineer (Java) , you will be responsible for architecting, buil...",
+      "url": "https://www.adzuna.in/details/5991314936?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T22:08:17Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5991336021": {
+      "id": "adzuna:5991336021",
+      "provider": "adzuna",
+      "title": "Principal Software Engineer - IT",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Dell Technologies",
+      "description": "Description Senior Full Stack & AI Agent Engineer (.NET) Be a part of a team that’s ensuring Dell Technologies' product integrity and customer satisfaction. Our IT Software Engineer team turns business requirements into technology solutions by designing, coding and testing/debugging applications, as well as documenting procedures for use and constantly seeking quality improvements. What you’ll achieve As a Sr Full Stack & AI Agent Engineer (.NET) , you will be responsible for architecting, buil...",
+      "url": "https://www.adzuna.in/details/5991336021?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T22:23:36Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5991346476": {
+      "id": "adzuna:5991346476",
+      "provider": "adzuna",
+      "title": "Principal Software Engineer - IT",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Dell Technologies",
+      "description": "Description Senior Full Stack & AI Agent Engineer (Java) Be a part of a team that’s ensuring Dell Technologies' product integrity and customer satisfaction. Our IT Software Engineer team turns business requirements into technology solutions by designing, coding and testing/debugging applications, as well as documenting procedures for use and constantly seeking quality improvements. What you’ll achieve As a Senior Full Stack & AI Agent Engineer (Java) , you will be responsible for architecting, ...",
+      "url": "https://www.adzuna.in/details/5991346476?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T22:32:51Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5973673142": {
+      "id": "adzuna:5973673142",
+      "provider": "adzuna",
+      "title": "Senior Forward Deployed Engineer, AI",
+      "location": "Agram, Bangalore",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore",
+        "Agram"
+      ],
+      "country": "in",
+      "employer": "Atlassian",
+      "description": "Working at Atlassian Atlassians can choose where they work – whether in an office, from home, or a combination of the two. That way, Atlassians have more control over supporting their family, personal goals, and other priorities. We can hire people in any country where we have a legal entity. Your future team As a Senior Forward Deployed Engineer (FDE) at Atlassian, you’ll be at the forefront of applied AI, working directly with customers and cross-functional teams to deliver innovative, AI-pow...",
+      "url": "https://www.adzuna.in/details/5973673142?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-21T12:26:28Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5991341022": {
+      "id": "adzuna:5991341022",
+      "provider": "adzuna",
+      "title": "Web Solutions Engineer I, YouTube",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Google",
+      "description": "Minimum qualifications: Bachelor's degree in Computer Science, Electrical Engineering, Math, a related quantitative field, or equivalent practical experience in software development. 2 years of experience in full-stack software development. Experience with backend languages (e.g. Java, Python, or C++). Experience with front end languages (e.g. JavaScript or TypeScript). Experience working with database technologies (e.g. SQL, NoSQL). Experience programming in Java for software development, incl...",
+      "url": "https://www.adzuna.in/details/5991341022?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T22:26:59Z",
+      "employment": "",
+      "contract": "contract",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5983333611": {
+      "id": "adzuna:5983333611",
+      "provider": "adzuna",
+      "title": "Software Development Team Lead",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Duruper",
+      "description": "Job Summary We are looking for an experienced Team Lead - Development with strong Java development expertise and hands-on knowledge of full-stack development and infrastructure management. The candidate will lead the development team, oversee technical delivery, manage development workflows and drive engineering productivity through effective use of AI tools and technologies. The ideal candidate should have experience building collaborative team cultures preferably in startups or fast-paced ser...",
+      "url": "https://www.adzuna.in/details/5983333611?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-30T18:17:20Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5975266523": {
+      "id": "adzuna:5975266523",
+      "provider": "adzuna",
+      "title": "API Developer",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Capco",
+      "description": "Job Title: API Engineer About Us “Capco, a Wipro company, is a global technology and management consulting firm. Awarded with Consultancy of the year in the British Bank Award and has been ranked Top 100 Best Companies for Women in India 2022 by Avtar & Seramount . With our presence across 32 cities across globe, we support 100 clients across banking, financial and Energy sectors. We are recognized for our deep transformation execution and delivery. WHY JOIN CAPCO? You will work on engaging pro...",
+      "url": "https://www.adzuna.in/details/5975266523?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-22T22:37:12Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5969569123": {
+      "id": "adzuna:5969569123",
+      "provider": "adzuna",
+      "title": "Senior Platform Engineer (Associate Architect)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "SAP IT Business Systeme",
+      "description": "Job Description Senior Platform Engineer (Associate Architect) – SAP AI Foundation Location: Bangalore (Whitefield) Job Family: Platform Engineering Where You'll Belong SAP AI Product & Engineering is a key driver of the Autonomous Enterprise, bringing AI capabilities to enterprise applications and helping customers unlock the value of their business data. Our foundational products—including SAP Generative AI Hub, AI Core, and AI Launchpad—enable application developers to embed AI into enterpri...",
+      "url": "https://www.adzuna.in/details/5969569123?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-18T06:48:51Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5984917047": {
+      "id": "adzuna:5984917047",
+      "provider": "adzuna",
+      "title": "Software Engineer (Java React)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "BYOC",
+      "description": "Software Engineer About Zeliot At Zeliot, we are redefining the future of real-time data streaming, empowering enterprises and developers to unlock the full potential of their data with speed, simplicity, and scale. We envision a world where data moves seamlessly, insights are delivered instantly, and innovation happens at the speed of thought. To bring this vision to life, we created Condense, a next-generation all-in-one data streaming platform that radically simplifies how real-time applicat...",
+      "url": "https://www.adzuna.in/details/5984917047?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-01T22:36:54Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:6001446553": {
+      "id": "adzuna:6001446553",
+      "provider": "adzuna",
+      "title": "SDE 2 Backend",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "AngelOne",
+      "description": "About Us: For three decades, Angel One has been making investing and wealth creation more accessible and engaging for Indians. Today, millions of customers trust Angel One across investing, trading, wealth creation, and credit. We are one of the best fintech platforms building simple, intelligent and seamless financial experiences for millions of users across the country. From investing and trading to wealth creation and credit, everything we build is focused on making financial journeys easier...",
+      "url": "https://www.adzuna.in/details/6001446553?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-12T22:22:09Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5984917982": {
+      "id": "adzuna:5984917982",
+      "provider": "adzuna",
+      "title": "Tech Lead",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "BYOC",
+      "description": "Tech Lead About Zeliot At Zeliot, we are redefining the future of real-time data streaming, empowering enterprises and developers to unlock the full potential of their data with speed, simplicity, and scale. We envision a world where data moves seamlessly, insights are delivered instantly, and innovation happens at the speed of thought. To bring this vision to life, we created Condense, a next-generation all-in-one data streaming platform that radically simplifies how real-time applications are...",
+      "url": "https://www.adzuna.in/details/5984917982?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-01T22:39:12Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5978299117": {
+      "id": "adzuna:5978299117",
+      "provider": "adzuna",
+      "title": "Software Development Engineer II",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "AI Accountant",
+      "description": "About Us AI Accountant (AiA) is building an AI-native platform transforming accounting and bookkeeping workflows. We simplify compliance, automate financial operations, and help businesses operate with clarity and confidence. Backed by global investors like Y Combinator, we are scaling fast and building a team that combines speed, ownership, and sharp execution. We’re not building a feature company. We’re building a category. Our Mission and Vision Mission: Simplify and automate financial workf...",
+      "url": "https://www.adzuna.in/details/5978299117?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-25T18:16:03Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5995981768": {
+      "id": "adzuna:5995981768",
+      "provider": "adzuna",
+      "title": "Lead Engineer",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Weekday AI",
+      "description": "This role is for one of Weekday’s clients Salary range: Rs 2500000 - Rs 5000000 (ie INR 25 - 50 LPA) Min Experience: 4 years Location: NCR, Bengaluru, Karnataka, India JobType: full-time Eligibility: Graduates from IITs with a specialization in Computer Science, Information Technology, or Electronics. Role Overview We are looking for a hands-on Lead Engineer to take ownership of backend development, deployment, and production reliability for an AI-powered molecular discovery platform. The role ...",
+      "url": "https://www.adzuna.in/details/5995981768?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-09T18:21:32Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5977341017": {
+      "id": "adzuna:5977341017",
+      "provider": "adzuna",
+      "title": "Sr. Software Engineer",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "6sense",
+      "description": "Our Mission: 6sense's mission is to multiply what matters: growth, retention, and efficiency. We envision a future where companies, teams and people reach their full potential. Our People: People are the heart and soul of 6sense. We serve with passion and purpose. We live by our Being 6sense values of Win as One Team, Stay Curious, Do The Right Thing, Own the Outcome, and Create Belonging. Every 6sensor plays a part in defining the future of our industry-leading technology. 6sense is a place whe...",
+      "url": "https://www.adzuna.in/details/5977341017?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-24T22:33:43Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5990727020": {
+      "id": "adzuna:5990727020",
+      "provider": "adzuna",
+      "title": "Web Solutions Engineer I, YouTube",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Google",
+      "description": "Web Solutions Engineer I, YouTube Share Web Solutions Engineer I, YouTube _corporate_fare_ YouTube _place_ Bengaluru, Karnataka, India Early Experience completing work as directed, and collaborating with teammates; developing knowledge of relevant concepts and processes. Share Web Solutions Engineer I, YouTube Minimum qualifications: Bachelor's degree in Computer Science, Electrical Engineering, Math, a related quantitative field, or equivalent practical experience in software development. 2 ...",
+      "url": "https://www.adzuna.in/details/5990727020?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T12:42:49Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5997830150": {
+      "id": "adzuna:5997830150",
+      "provider": "adzuna",
+      "title": "SDE II",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Bright Money",
+      "description": "About Bright Bright Money is a Consumer FinTech for middle-income consumers. It brings together SaaS products to help consumers build credit, manage their debt, and get access to suitable loans and credit cards. These are the major financial needs of middle-income consumers living paycheck-to-paycheck. Bright is a profitable, India-built, U.S.-market Consumer FinTech, with revenue trajectory to $100M in the coming 6 months. The business model combines subscription revenue with a financial servi...",
+      "url": "https://www.adzuna.in/details/5997830150?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-10T18:22:27Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5988266558": {
+      "id": "adzuna:5988266558",
+      "provider": "adzuna",
+      "title": "Senior Python Developer – Backend, AI/ML & RAG",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Oracle",
+      "description": "Description Senior Python Developer – Backend, AI/ML & RAG Experience: 8 years in software development, with strong Python backend expertise and hands-on experience delivering AI/ML applications. About Team Our team builds enterprise applications that combine robust backend engineering with AI-powered experiences. We develop intelligent assistants, knowledge-retrieval solutions, and workflow automation that integrate with enterprise platforms and services. We are looking for a senior developer ...",
+      "url": "https://www.adzuna.in/details/5988266558?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-03T22:10:47Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5999173141": {
+      "id": "adzuna:5999173141",
+      "provider": "adzuna",
+      "title": "Sr Staff Engineer Software (Wildfire) - NetSec - Bangalore",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Palo Alto Networks",
+      "description": "Our Mission At Palo Alto Networks®, we're united by a shared mission-to protect our digital way of life. We thrive at the intersection of innovation and impact, solving real-world problems with cutting-edge technology and bold thinking. Here, everyone has a voice, and every idea counts. If you're ready to do the most meaningful work of your career alongside people who are just as passionate as you are, you're in the right place. Who We Are In order to be the cybersecurity partner of choice, we ...",
+      "url": "https://www.adzuna.in/details/5999173141?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-11T12:46:43Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5989812732": {
+      "id": "adzuna:5989812732",
+      "provider": "adzuna",
+      "title": "Software Engineer - Python, RAG, LLM, AI/Gen AI, Snowflake",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Cisco",
+      "description": "Meet the Team Join the Supply Chain Plan IT at Cisco and help drive innovation in our Supply Chain IT systems. We’re seeking creative, passionate individuals ready for new challenges and eager to make a significant impact. As part of the team, you’ll work with modern technologies, influence global operations, and help build the future of Cisco’s supply chain. We value fresh perspectives, foster a culture of collaboration and continuous learning, and prioritize work-life balance. If you’re ready...",
+      "url": "https://www.adzuna.in/details/5989812732?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-04T22:30:44Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5966074900": {
+      "id": "adzuna:5966074900",
+      "provider": "adzuna",
+      "title": "SDET- QA Engineer",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "CUBE",
+      "description": "CUBE are a global RegTech business defining and implementing the gold standard of regulatory intelligence for the financial services industry. We deliver our services through intuitive SaaS solutions, powered by AI, to simplify the complex and everchanging world of compliance for our clients. Why us? CUBE is a globally recognized brand at the forefront of Regulatory Technology. Our industry-leading SaaS solutions are trusted by the world’s top financial institutions globally. In 2024, we achi...",
+      "url": "https://www.adzuna.in/details/5966074900?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-14T22:09:27Z",
+      "employment": "full_time",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5990726093": {
+      "id": "adzuna:5990726093",
+      "provider": "adzuna",
+      "title": "Software Engineer - Python, RAG, LLM, AI/Gen AI, Snowflake",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Cisco",
+      "description": "Meet the Team Join the Supply Chain Plan IT at Cisco and help drive innovation in our Supply Chain IT systems. We're seeking creative, passionate individuals ready for new challenges and eager to make a significant impact. As part of the team, you'll work with modern technologies, influence global operations, and help build the future of Cisco's supply chain. We value fresh perspectives, foster a culture of collaboration and continuous learning, and prioritize work-life balance. If you're ready...",
+      "url": "https://www.adzuna.in/details/5990726093?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-05T12:42:14Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5989224314": {
+      "id": "adzuna:5989224314",
+      "provider": "adzuna",
+      "title": "Senior Python Developer - Backend, AI/ML & RAG",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Oracle",
+      "description": "Job Description Senior Python Developer - Backend, AI/ML & RAG Experience: 8 years in software development, with strong Python backend expertise and hands-on experience delivering AI/ML applications. About Team Our team builds enterprise applications that combine robust backend engineering with AI-powered experiences. We develop intelligent assistants, knowledge-retrieval solutions, and workflow automation that integrate with enterprise platforms and services. We are looking for a senior develo...",
+      "url": "https://www.adzuna.in/details/5989224314?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-12-04T12:43:38Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5971230562": {
+      "id": "adzuna:5971230562",
+      "provider": "adzuna",
+      "title": "Senior Platform Engineer (Associate Architect)",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "SAP",
+      "description": "Job Description Senior Platform Engineer (Associate Architect) - SAP AI Foundation Location: Bangalore (Whitefield) Job Family: Platform Engineering Where You'll Belong SAP AI Product & Engineering is a key driver of the Autonomous Enterprise, bringing AI capabilities to enterprise applications and helping customers unlock the value of their business data. Our foundational products-including SAP Generative AI Hub, AI Core, and AI Launchpad-enable application developers to embed AI into enterpri...",
+      "url": "https://www.adzuna.in/details/5971230562?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-19T12:42:58Z",
+      "employment": "",
+      "contract": "",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    },
+    "adzuna:5970270869": {
+      "id": "adzuna:5970270869",
+      "provider": "adzuna",
+      "title": "Full-Stack Network Engineer",
+      "location": "Bangalore, Karnataka",
+      "areas": [
+        "India",
+        "Karnataka",
+        "Bangalore"
+      ],
+      "country": "in",
+      "employer": "Weekday AI",
+      "description": "This role is for one of Weekday’s clients Salary range: Rs 900000 - Rs 2000000 (ie INR 9 - 20 LPA) Min Experience: 3 years Location: Bengaluru, Karnataka, India JobType: full-time We are looking for a hands-on Full-Stack & Network Engineer to manage production infrastructure, hospital network deployments, and healthcare technology integrations. The role involves deploying and scaling applications across multiple hospital locations, managing network infrastructure, and integrating healthcare pla...",
+      "url": "https://www.adzuna.in/details/5970270869?utm_medium=api&utm_source=fedc838f",
+      "created": "2026-11-18T18:14:01Z",
+      "employment": "full_time",
+      "contract": "permanent",
+      "arrangement": "",
+      "salary_min": null,
+      "salary_max": null,
+      "predicted": false,
+      "currency": "INR",
+      "period": "unknown"
+    }
+  },
+  "decisions": {
+    "adzuna:5995667154": {
+      "status": "confirmed",
+      "reason": "Occupation, geography and supplied constraints match"
+    },
+    "adzuna:5994548216": {
+      "status": "confirmed",
+      "reason": "The title explicitly identifies backend engineering."
+    },
+    "adzuna:5996003181": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5967007628": {
+      "status": "confirmed",
+      "reason": "The title explicitly identifies backend engineering."
+    },
+    "adzuna:5974351422": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5974353190": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5964199453": {
+      "status": "irrelevant",
+      "reason": "Outside search date window"
+    },
+    "adzuna:5972599574": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5989662636": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5971231264": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5980687556": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5979705047": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    },
+    "adzuna:5991325821": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5966885319": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5994801127": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5978647177": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5967989602": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5984617960": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5984730109": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    },
+    "adzuna:5976089730": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5991314936": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    },
+    "adzuna:5991336021": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    },
+    "adzuna:5991346476": {
+      "status": "irrelevant",
+      "reason": "The advertised occupation and duties differ from the request."
+    },
+    "adzuna:5973673142": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    },
+    "adzuna:5991341022": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    },
+    "adzuna:5983333611": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5975266523": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5969569123": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    },
+    "adzuna:5984917047": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:6001446553": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5984917982": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5978299117": {
+      "status": "uncertain",
+      "reason": "Insufficient verified title and duty evidence"
+    },
+    "adzuna:5995981768": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    },
+    "adzuna:5977341017": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5990727020": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    },
+    "adzuna:5997830150": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5988266558": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5999173141": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5989812732": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5966074900": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    },
+    "adzuna:5990726093": {
+      "status": "uncertain",
+      "reason": "The title and available duties do not establish an occupational match."
+    },
+    "adzuna:5989224314": {
+      "status": "confirmed",
+      "reason": "The title and verified duties support the requested occupation."
+    },
+    "adzuna:5971230562": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    },
+    "adzuna:5970270869": {
+      "status": "irrelevant",
+      "reason": "Advertised occupation differs"
+    }
+  },
+  "analyses": {
+    "adzuna:5966885319": {
+      "id": "adzuna:5966885319",
+      "mentions": [
+        {
+          "name": "4 years of experience",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "4 years of experience in Java",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Algorithms",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "algorithms & Problem Solving",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Backend Development",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "Software Engineering → Backend Development",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Data Structures",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Strong command on Data Structures, algorithms",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Hibernate",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Spring, Hibernate, Springboot/microservices",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Java",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "irements: 4 years of experience in Java, Spring, Hibernate, Springboot/mic",
+          "demand": "mentioned"
+        },
+        {
+          "name": "JMS",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "Kafka,JMS,...",
+          "demand": "mentioned"
+        },
+        {
+          "name": "JPA",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Spring boot,JPA,MVC",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Kafka",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "Messaging platform (Kafka,JMS,...",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Microservices",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Extensively worked on microservices based design architecture",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Multithreading Concepts",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Good on Multithreading Concepts",
+          "demand": "mentioned"
+        },
+        {
+          "name": "MVC",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "JPA,MVC)",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Oops Java Basic",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Very strong on Oops Java Basic",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Problem Solving",
+          "kind": "interpersonal",
+          "field": "description",
+          "excerpt": "algorithms & Problem Solving",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Spring",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Spring, Hibernate, Springboot",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Spring Boot",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "rience in Java, Spring, Hibernate, Springboot/microservices Good understanding a",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Spring framework",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "practical experience in Spring framework",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Natalie Consultants"
+    },
+    "adzuna:5967989602": {
+      "id": "adzuna:5967989602",
+      "mentions": [
+        {
+          "name": "building scalable backend systems",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "building scalable backend systems",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "BU Consultants"
+    },
+    "adzuna:5971231264": {
+      "id": "adzuna:5971231264",
+      "mentions": [
+        {
+          "name": "C",
+          "kind": "technical",
+          "field": "title",
+          "excerpt": "evelopment Engineer (Backend Dev - C/Linux)",
+          "demand": "title-only"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Zscaler"
+    },
+    "adzuna:5972599574": {
+      "id": "adzuna:5972599574",
+      "mentions": [
+        {
+          "name": "C",
+          "kind": "technical",
+          "field": "title",
+          "excerpt": "evelopment Engineer (Backend Dev - C/Linux)",
+          "demand": "title-only"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Zscaler"
+    },
+    "adzuna:5974351422": {
+      "id": "adzuna:5974351422",
+      "mentions": [
+        {
+          "name": "AWS",
+          "kind": "tool",
+          "field": "description",
+          "excerpt": "g reliable enterprise solutions on AWS. This role works within establishe",
+          "demand": "mentioned"
+        },
+        {
+          "name": "designs, develops, and supports secure, scalable backend services",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "designs, develops, and supports secure, scalable backend services",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Alcon Research"
+    },
+    "adzuna:5974353190": {
+      "id": "adzuna:5974353190",
+      "mentions": [
+        {
+          "name": "designs, develops, and supports backend capabilities",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "designs, develops, and supports backend capabilities",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Java",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "o. The role requires deep hands-on Java engineering experience and the abi",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Alcon Research"
+    },
+    "adzuna:5980687556": {
+      "id": "adzuna:5980687556",
+      "mentions": [
+        {
+          "name": "5 to 8 years",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "5 to 8 years",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Design and develop key application features",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "Design and develop key application features and technical components",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Java",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Java Senior Backend developer - Senior",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Schneider Electric"
+    },
+    "adzuna:5984617960": {
+      "id": "adzuna:5984617960",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "SupportYourApp"
+    },
+    "adzuna:5988266558": {
+      "id": "adzuna:5988266558",
+      "mentions": [
+        {
+          "name": "8 years",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "8 years in software development",
+          "demand": "mentioned"
+        },
+        {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Senior Python Developer – Backend, AI/ML & RAG Experience: 8 years in so",
+          "demand": "mentioned"
+        },
+        {
+          "name": "AI/ML",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI/ML & RAG",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Python",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Description Senior Python Developer – Backend, AI/ML & RAG E",
+          "demand": "mentioned"
+        },
+        {
+          "name": "RAG",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI/ML & RAG",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Oracle"
+    },
+    "adzuna:5989224314": {
+      "id": "adzuna:5989224314",
+      "mentions": [
+        {
+          "name": "8 years",
+          "kind": "experience",
+          "field": "description",
+          "excerpt": "8 years in software development",
+          "demand": "mentioned"
+        },
+        {
+          "name": "AI",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Senior Python Developer - Backend, AI/ML & RAG Experience: 8 years in so",
+          "demand": "mentioned"
+        },
+        {
+          "name": "AI/ML",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI/ML & RAG",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Python",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "Job Description Senior Python Developer - Backend, AI/ML & RAG E",
+          "demand": "mentioned"
+        },
+        {
+          "name": "RAG",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AI/ML & RAG",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "Oracle"
+    },
+    "adzuna:5989662636": {
+      "id": "adzuna:5989662636",
+      "mentions": [
+        {
+          "name": "Java",
+          "kind": "technical",
+          "field": "title",
+          "excerpt": "Software Development Engineer III (Java Backend)",
+          "demand": "title-only"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "SIXT India"
+    },
+    "adzuna:5995667154": {
+      "id": "adzuna:5995667154",
+      "mentions": [
+        {
+          "name": "AIX",
+          "kind": "technical",
+          "field": "description",
+          "excerpt": "AIX is the leading open standards-based UNIX operating system",
+          "demand": "mentioned"
+        },
+        {
+          "name": "Design, development & support of new feature functions",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "Design, development & support of new feature functions",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "IBM"
+    },
+    "adzuna:5996003181": {
+      "id": "adzuna:5996003181",
+      "mentions": [
+        {
+          "name": "Solving highly complex technical challenges",
+          "kind": "responsibility",
+          "field": "description",
+          "excerpt": "Solving highly complex technical challenges and driving large-scale projects",
+          "demand": "mentioned"
+        }
+      ],
+      "salary_excerpt": "",
+      "employer_excerpt": "AbleCredit"
+    },
+    "adzuna:6001446553": {
+      "id": "adzuna:6001446553",
+      "mentions": [],
+      "salary_excerpt": "",
+      "employer_excerpt": "AngelOne"
+    }
+  },
+  "analysis_failures": {
+    "adzuna:5994548216": "not_assessed_by_model",
+    "adzuna:5967007628": "not_assessed_by_model"
+  },
+  "aliases": {}
+}
